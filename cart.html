@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv12"><link rel="icon" href="/favicon.ico?v=gadmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v12"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="/manifest.json">
+  
   <meta name="theme-color" content="#0a7d4f">
-  <link rel="apple-touch-icon" href="/icon-180.png">
+  
 <title>Your Cart — GADMS</title><meta name="description" content="Your Cart — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
 <script src="/lang.js?v=gadms9"></script>
 <script src="/conn.js?v=gadms9"></script>
@@ -614,7 +614,7 @@ function downloadInvoice(id, type, amount, status, created){
   const html = '<html><head><title>Invoice</title><style>body{font-family:Arial;padding:40px;color:#1c2b24}h1{color:#0a7d4f}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:12px;text-align:left}</style></head><body>' +
     '<h1>GADMS — Invoice</h1><p>Invoice ID: ' + id + '<br>Date: ' + new Date(created).toLocaleString() + '<br>Customer: ' + ((myBusiness && myBusiness.name) || "") + ' (' + ((myBusiness && myBusiness.email) || "") + ')</p>' +
     '<table><tr><th>Item</th><th>Amount</th><th>Status</th></tr><tr><td>' + type + '</td><td>$' + amount + '</td><td>' + status + '</td></tr></table>' +
-    '<p style="margin-top:24px;color:#666;">Refund policy: unused balance returned within 1 week with invoice. Used services are non-refundable. Full Terms: /terms.html</p></body></html>';
+    '<p style="margin-top:24px;color:#666;">Refund policy: unused balance returned within 1 week with invoice. Used services are non-refundable. Full Terms: /terms.html</p><script src="branleash-hub.js" defer></script></body></html>';
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
   a.download = "invoice-" + String(id).slice(0,8) + ".html"; a.click(); URL.revokeObjectURL(a.href);

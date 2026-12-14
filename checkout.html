@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link rel="manifest" href="/manifest.json?v=gadmsv12"><link rel="icon" href="/favicon.ico?v=gadmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/manifest.json">
+  
   <meta name="theme-color" content="#0a7d4f">
-  <link rel="apple-touch-icon" href="/icon-180.png">
+  
 <title>Checkout — GADMS</title><meta name="description" content="Checkout — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
 <script src="/lang.js?v=gadms9"></script>
 <script src="/conn.js?v=gadms9"></script>
@@ -300,6 +300,18 @@ async function confirmOrder() {
   const upd = { plan_tier: tier, plan_choice: billing, plan: 'trial' };
   if (!biz.trial_started_at) upd.trial_started_at = new Date().toISOString();
   await sb.from('businesses').update(upd).eq('id', biz.id);
+  /* Per-software subscription: only GADMS opens with this order, baaki chaar lock rehte hain.
+     Payment processor aane tak status 'trial' (14 din) rehta hai; billing order 'pending' hai. */
+  try {
+    const _now = new Date();
+    const { error: _subErr } = await sb.from('software_subscriptions').upsert({
+      business_id: biz.id, app: 'GADMS', plan: tier, status: 'trial',
+      started_at: _now.toISOString(),
+      expires_at: new Date(_now.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+      updated_at: _now.toISOString()
+    }, { onConflict: 'business_id,app' });
+    if (_subErr) console.warn('[Branleash] GADMS subscription row not saved — run branleash-link-subscription-v1.sql once in Supabase.', _subErr);
+  } catch (_e) { console.warn('[Branleash] GADMS subscription row not saved (fail-soft, order still confirmed).', _e); }
   msg.textContent = '✅ Order confirmed! ' + (TIER_NAMES[tier] || 'Base') + ' (' + billing + ') — 14-day trial started.';
   loadOrders();
 }
@@ -478,5 +490,5 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
 async function logout(){ await sb.auth.signOut(); window.location.href = "/index.html"; }
 </script>
 <script src="/gadms-ui.js?v=gadms9" defer></script>
-</body>
+<script src="branleash-hub.js" defer></script></body>
 </html>
