@@ -50,7 +50,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -125,6 +125,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="card">
@@ -138,17 +139,17 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </select>
   </div>
   <div class="brandmark">B</div><h1 id="welcome">Welcome</h1>
-  <p class="sub" id="subText">GADMS — Design, Build, Test, Publish, Monetize, Manage & Market Your Game</p>
+  <p class="sub" id="subText">GADMS — Design, Build, Test, Publish, Monetise, Manage & Market Your Game</p>
   <p class="price" id="priceBox" style="display:none;"></p>
   <p class="trust" id="trustText">✓ Safe growth system (anti-block)<br>✓ Your data is yours — export anytime<br>✓ 15 languages • Mobile friendly</p>
 
   <div id="authBox">
-    <button class="gbtn" id="googleBtn" onclick="signInGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.002,0.003-0.003l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg> <span id="googleBtnText">Continue with Google</span></button>
+    <button type="button" class="gbtn" id="googleBtn" onclick="signInGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.002,0.003-0.003l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg> <span id="googleBtnText">Continue with Google</span></button>
     <div class="divider"><span id="orEmailText">or continue with email</span></div>
 
     <div class="tabs">
-      <button id="tabIn" class="active" onclick="showTab('in')">Sign In</button>
-      <button id="tabUp" onclick="showTab('up')">Sign Up</button>
+      <button type="button" id="tabIn" class="active" onclick="showTab('in')">Sign In</button>
+      <button type="button" id="tabUp" onclick="showTab('up')">Sign Up</button>
     </div>
 
     <div id="signinForm">
@@ -160,7 +161,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       </div>
       <p style="text-align:center;margin-top:12px;"><a href="/partner.html" style="color:#0a7d4f;font-weight:bold;">🤝 Referral Business? Register as Partner & Earn Commission</a></p>
       <label><input type="checkbox" onclick="togglePass('inPass',this)" style="width:auto"> <span id="showPass1">Show password</span></label>
-      <button class="main" id="loginBtn" onclick="signIn()">Sign In</button>
+      <button type="button" class="main" id="loginBtn" onclick="signIn()">Sign In</button>
     </div>
 
     <div id="signupForm" style="display:none">
@@ -171,19 +172,19 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <input id="upPass2" type="password" placeholder="Confirm password" autocomplete="new-password">
       <label><input type="checkbox" onclick="togglePass('upPass',this);togglePass('upPass2',this)" style="width:auto"> <span id="showPass2">Show password</span></label><br>
       <label><input type="checkbox" id="terms" style="width:auto"> <span id="termsText">I agree to the Terms & Privacy Policy</span></label> <a href="/terms.html" target="_blank" rel="noopener noreferrer" style="font-size:13px;">(Read Terms)</a>
-      <button class="main" id="createBtn" onclick="signUp()">Create Account</button>
+      <button type="button" class="main" id="createBtn" onclick="signUp()">Create Account</button>
     </div>
 
     <div id="forgotForm" style="display:none">
       <input id="fEmail" type="email" placeholder="Your email">
-      <button class="main" id="resetBtn" onclick="sendReset()">Send Reset Link</button>
+      <button type="button" class="main" id="resetBtn" onclick="sendReset()">Send Reset Link</button>
       <p><span class="link" id="backLink" onclick="showTab('in')">← Back to Sign In</span></p>
     </div>
   </div>
 
   <div id="continueBox" style="display:none; text-align:center; margin-top:14px;">
     <p style="color:#555;" id="alreadyText">You are already signed in.</p>
-    <button class="main" id="contBtn" onclick="checkBusiness()">Continue to Dashboard →</button>
+    <button type="button" class="main" id="contBtn" onclick="checkBusiness()">Continue to Dashboard →</button>
     <p><span class="link" id="signOutLink" onclick="logoutHere()">Sign out / Use another account</span></p>
   </div>
 
@@ -227,7 +228,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <option value="Friend / Referral">Friend / Referral</option><option value="Partner Website">Partner Website</option><option value="Other">Other</option>
     </select>
     <input id="kycReferral" placeholder="Referral code (optional — if a partner sent you)">
-    <button class="main" id="kycBtn" onclick="saveKyc()">Save & Continue</button>
+    <button type="button" class="main" id="kycBtn" onclick="saveKyc()">Save & Continue</button>
   </div>
 
   <p id="msg"></p>
@@ -266,7 +267,7 @@ const words = {
   "alreadyIn": "You are already signed in.",
   "continueDash": "Continue to Dashboard →",
   "signOut": "Sign out / Use another account",
-  "sub": "GADMS — Design, Build, Test, Publish, Monetize, Manage & Market Your Game",
+  "sub": "GADMS — Design, Build, Test, Publish, Monetise, Manage & Market Your Game",
   "trust1": "✓ Safe growth system (anti-block)",
   "trust2": "✓ Your data is yours — export anytime",
   "trust3": "✓ 15 languages • Mobile friendly",
@@ -1433,7 +1434,7 @@ sb.auth.getSession().then(({ data }) => {
       + 'h1,h2,h3{color:'+head+'!important} button{background:'+btn+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+btn+'!important;background:'+card+'!important} .stat b{color:'+btn+'!important} '
       + '.card,.panel,.campaign{background:'+card+'!important} .actions a{background:'+btn+'!important} .main{padding-bottom:90px!important} '
-      + '.topbar{background:'+sidebar+'!important} .hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+btn+'!important} .btn.white{color:'+btn+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
       + '.prevnext a{color:'+btn+'!important;border-color:'+btn+'!important} .link{color:'+btn+'!important} .barfill{background:'+btn+'!important} '
@@ -1471,7 +1472,7 @@ sb.auth.getSession().then(({ data }) => {
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1500,7 +1501,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetize — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetise — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -1566,6 +1567,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms8"></script>
-<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p></body>
+<script src="lang.js?v=gadms9"></script>
+<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms9" defer></script>
+</body>
 </html>

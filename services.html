@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a7d4f">
   <link rel="apple-touch-icon" href="/icon-180.png">
 <title>Services — GADMS</title><meta name="description" content="Services — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms8"></script>
-<script src="/conn.js?v=gadms8"></script>
-<script src="/media.js?v=gadms8"></script>
-<script src="/gadms.js?v=gadms8"></script>
+<script src="/lang.js?v=gadms9"></script>
+<script src="/conn.js?v=gadms9"></script>
+<script src="/media.js?v=gadms9"></script>
+<script src="/gadms.js?v=gadms9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -148,6 +148,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="layout">
@@ -160,7 +161,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
     <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
     <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
-    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetise — Plans & Earnings</a>
     <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
     <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
     <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
@@ -186,7 +187,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
   <div class="main">
@@ -231,7 +232,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <select id="asKind" style="padding:11px;border:1px solid #ccc;border-radius:8px;">
           <option>Character</option><option>Background</option><option>Icon</option><option>Music</option><option>Sound effect</option><option>Voice line</option>
         </select>
-        <button onclick="genAsset()" style="width:auto;">✨ Generate Asset Brief</button>
+        <button type="button" onclick="genAsset()" style="width:auto;">✨ Generate Asset Brief</button>
       </div>
       <div id="asResult" style="line-height:1.7;color:#333;margin-top:10px;"></div>
       <div id="asList" style="margin-top:10px;"></div>
@@ -243,17 +244,17 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
           <h3 style="margin-top:0;">🎬 Trailer Pack</h3>
           <p class="meta">Trailer script + social posts for your launch, via SCCMS.</p>
-          <button onclick="location.href='/planner.html'" style="width:auto;">Open Launch Kit</button>
+          <button type="button" onclick="location.href='/planner.html'" style="width:auto;">Open Launch Kit</button>
         </div>
         <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
           <h3 style="margin-top:0;">🎮 Game Design Pack</h3>
           <p class="meta">Full Game Design Document + balance check + economy design.</p>
-          <button onclick="location.href='/composer.html'" style="width:auto;">Open AI Designer</button>
+          <button type="button" onclick="location.href='/composer.html'" style="width:auto;">Open AI Designer</button>
         </div>
         <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
           <h3 style="margin-top:0;">📣 Launch Pack</h3>
           <p class="meta">Announcement + social posts + WhatsApp draft, via Branleash.</p>
-          <button onclick="location.href='/planner.html'" style="width:auto;">Open Launch Kit</button>
+          <button type="button" onclick="location.href='/planner.html'" style="width:auto;">Open Launch Kit</button>
         </div>
       </div>
     </div>
@@ -264,7 +265,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -338,5 +339,6 @@ async function loadAssets(){
 init();
 
 </script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

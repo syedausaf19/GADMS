@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a7d4f">
   <link rel="apple-touch-icon" href="/icon-180.png">
 <title>Social Inbox — GADMS</title><meta name="description" content="Social Inbox — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms8"></script>
-<script src="/conn.js?v=gadms8"></script>
-<script src="/media.js?v=gadms8"></script>
-<script src="/gadms.js?v=gadms8"></script>
+<script src="/lang.js?v=gadms9"></script>
+<script src="/conn.js?v=gadms9"></script>
+<script src="/media.js?v=gadms9"></script>
+<script src="/gadms.js?v=gadms9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -71,7 +71,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -146,6 +146,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="layout">
@@ -158,7 +159,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
     <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
     <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
-    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetise — Plans & Earnings</a>
     <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
     <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
     <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
@@ -184,7 +185,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
   <div class="main">
@@ -202,7 +203,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div id="siReplyBox" style="display:none;">
         <div id="siSuggest" style="display:none;"></div>
         <textarea id="siReply" rows="3" placeholder="Type your reply..." data-i18n-ph="si_reply"></textarea>
-        <button class="mainbtn" onclick="sendSiReply()" data-i18n="si_send">Send Reply</button>
+        <button type="button" class="mainbtn" onclick="sendSiReply()" data-i18n="si_send">Send Reply</button>
       </div>
       <p id="msg"></p>
     </div>
@@ -214,7 +215,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <input id="rrKeyword" placeholder="Keyword" data-i18n-ph="rr_keyword">
         <textarea id="rrReply" rows="2" placeholder="Reply" data-i18n-ph="rr_reply"></textarea>
         <select id="rrChannel"><option value="">All channels</option></select>
-        <button class="mainbtn" onclick="addRule()" data-i18n="rr_add">Add Rule</button>
+        <button type="button" class="mainbtn" onclick="addRule()" data-i18n="rr_add">Add Rule</button>
       </div>
       <div id="rrList" style="margin-top:12px;"></div>
     </div>
@@ -346,8 +347,8 @@ function renderRules(){
   if (window.TEAM_ROLE && form) form.style.display = "none";
   if (ALL_RULES.length === 0){ box.innerHTML = '<div class="empty">No reply rules yet.</div>'; return; }
   box.innerHTML = ALL_RULES.map(r => {
-    const toggle = window.TEAM_ROLE ? "" : '<button onclick="toggleRule(\'' + r.id + '\', ' + (!r.active) + ')">' + (r.active ? 'Turn Off' : 'Turn On') + '</button>';
-    const del = window.TEAM_ROLE ? "" : '<button style="background:#c0392b;" onclick="deleteRule(\'' + r.id + '\')">' + esc(t("tpl_delete")) + '</button>';
+    const toggle = window.TEAM_ROLE ? "" : '<button type="button" onclick="toggleRule(\'' + r.id + '\', ' + (!r.active) + ')">' + (r.active ? 'Turn Off' : 'Turn On') + '</button>';
+    const del = window.TEAM_ROLE ? "" : '<button type="button" style="background:#c0392b;" onclick="deleteRule(\'' + r.id + '\')">' + esc(t("tpl_delete")) + '</button>';
     return '<div class="tpl"><b>' + esc(r.keyword || "") + '</b> <span class="badge">' + (r.channel ? esc(r.channel) : esc(t("rr_all"))) + '</span> <span class="badge ' + (r.active ? 'live' : 'pending') + '">' + (r.active ? 'Active' : 'Off') + '</span>' +
       '<div style="margin-top:6px;white-space:pre-wrap;">' + esc(r.reply_text || "") + '</div>' +
       '<div class="rowbtns">' + toggle + del + '</div></div>';
@@ -424,7 +425,7 @@ loadReplyRules();
       + 'h1,h2,h3{color:'+head+'!important} button{background:'+btn+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+btn+'!important;background:'+card+'!important} .stat b{color:'+btn+'!important} '
       + '.card,.panel,.campaign{background:'+card+'!important} .actions a{background:'+btn+'!important} .main{padding-bottom:90px!important} '
-      + '.topbar{background:'+sidebar+'!important} .hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+btn+'!important} .btn.white{color:'+btn+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
       + '.prevnext a{color:'+btn+'!important;border-color:'+btn+'!important} .link{color:'+btn+'!important} .barfill{background:'+btn+'!important} '
@@ -462,7 +463,7 @@ loadReplyRules();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -530,7 +531,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetize — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetise — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -596,5 +597,6 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

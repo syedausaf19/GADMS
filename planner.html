@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a7d4f">
   <link rel="apple-touch-icon" href="/icon-180.png">
 <title>Live Ops — GADMS</title><meta name="description" content="Live Ops — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms8"></script>
-<script src="/conn.js?v=gadms8"></script>
-<script src="/media.js?v=gadms8"></script>
-<script src="/gadms.js?v=gadms8"></script>
+<script src="/lang.js?v=gadms9"></script>
+<script src="/conn.js?v=gadms9"></script>
+<script src="/media.js?v=gadms9"></script>
+<script src="/gadms.js?v=gadms9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -148,6 +148,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="layout">
@@ -160,7 +161,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
     <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
     <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
-    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetise — Plans & Earnings</a>
     <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
     <a href="/planner.html" class="active" data-i18n="nav_planner">📣 Market — Launch Kit</a>
     <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
@@ -186,7 +187,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
   <div class="main">
@@ -225,8 +226,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
         <input id="evStart" type="date" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;">
         <input id="evEnd" type="date" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;">
-        <button onclick="createEvent()" style="width:auto;">✅ Create Event</button>
-        <button onclick="suggestEvent()" style="width:auto;background:#fff;color:#0a7d4f;border:2px solid #0a7d4f;">✨ AI Event Idea</button>
+        <button type="button" onclick="createEvent()" style="width:auto;">✅ Create Event</button>
+        <button type="button" onclick="suggestEvent()" style="width:auto;background:#fff;color:#0a7d4f;border:2px solid #0a7d4f;">✨ AI Event Idea</button>
       </div>
       <div id="aiEvent" style="line-height:1.7;color:#333;margin-top:10px;"></div>
     </div>
@@ -239,9 +240,9 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <p class="meta">Every game gets a Branleash launch kit — social posts, trailer, WhatsApp / email to opted-in players — same account and wallet. AI drafts; you approve.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <select id="kitGame" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
-        <button onclick="launchDraft('announcement')" style="width:auto;">📣 Draft Announcement</button>
-        <button onclick="launchDraft('social post')" style="width:auto;">📱 Draft Social Post</button>
-        <button onclick="launchDraft('trailer script')" style="width:auto;">🎬 Draft Trailer Script</button>
+        <button type="button" onclick="launchDraft('announcement')" style="width:auto;">📣 Draft Announcement</button>
+        <button type="button" onclick="launchDraft('social post')" style="width:auto;">📱 Draft Social Post</button>
+        <button type="button" onclick="launchDraft('trailer script')" style="width:auto;">🎬 Draft Trailer Script</button>
       </div>
       <div id="kitResult" style="line-height:1.7;color:#333;margin-top:10px;"></div>
       <p class="meta">Sending goes through Branleash with the same account, contacts and wallet — open Branleash campaigns from the same login to send.</p>
@@ -252,7 +253,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <select id="abGame" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
         <input id="abName" placeholder="Test name (e.g. Icon A vs Icon B)" style="flex:2;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;">
-        <button onclick="createAB()" style="width:auto;">🧪 Start A/B Test</button>
+        <button type="button" onclick="createAB()" style="width:auto;">🧪 Start A/B Test</button>
       </div>
       <div id="abList" style="margin-top:10px;"></div>
     </div>
@@ -263,7 +264,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -320,8 +321,8 @@ async function loadEvents(){
   box.innerHTML = list.map(function(e){
     return '<div class="campaign"><b>' + esc(e.name) + '</b> <span class="badge draft">' + esc(e.status || "scheduled") + '</span>' +
       '<div class="meta">' + esc((e.gadms_games && e.gadms_games.name) || "") + ' • Type: ' + esc(e.event_type || "") + (e.starts_at ? ' • From: ' + esc(e.starts_at) : '') + (e.ends_at ? ' • To: ' + esc(e.ends_at) : '') + '</div>' +
-      '<button onclick="setEvStatus(\'' + e.id + '\', \'live\')" style="width:auto;padding:8px 14px;margin-top:6px;">▶️ Go Live</button> ' +
-      '<button onclick="setEvStatus(\'' + e.id + '\', \'ended\')" style="width:auto;padding:8px 14px;margin-top:6px;background:#fff;color:#c62828;border:2px solid #c62828;">End</button></div>';
+      '<button type="button" onclick="setEvStatus(\'' + e.id + '\', \'live\')" style="width:auto;padding:8px 14px;margin-top:6px;">▶️ Go Live</button> ' +
+      '<button type="button" onclick="setEvStatus(\'' + e.id + '\', \'ended\')" style="width:auto;padding:8px 14px;margin-top:6px;background:#fff;color:#c62828;border:2px solid #c62828;">End</button></div>';
   }).join("");
 }
 async function setEvStatus(id, status){
@@ -382,5 +383,6 @@ async function loadAB(){
 init();
 
 </script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

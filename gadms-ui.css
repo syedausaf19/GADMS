@@ -1,0 +1,146 @@
+/* GADMS v9 — top-class interface layer (shared by every page).
+   Design: deep-green Branleash identity, soft depth, one clear job per screen,
+   icons first, compact sidebar that fits one screen, honest price badges. */
+:root{
+  --g-green:#0a7d4f; --g-green-d:#065f3c; --g-green-dd:#043d27;
+  --g-ink:#12211a; --g-muted:#52655b; --g-line:#dce8e0; --g-bg:#eef5f1;
+  --g-card:#ffffff; --g-radius:16px;
+  --g-shadow:0 1px 2px rgba(6,60,40,.05),0 10px 30px -12px rgba(6,60,40,.18);
+  --g-shadow-lg:0 2px 4px rgba(6,60,40,.06),0 24px 48px -16px rgba(6,60,40,.28);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif !important;
+  color:var(--g-ink); background:var(--g-bg); line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
+::selection{background:#bfe8d2}
+:focus-visible{outline:3px solid #12a56b;outline-offset:2px;border-radius:6px}
+
+/* ---------- Public top bar: one row, never wraps or overlaps ---------- */
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:saturate(1.4) blur(10px);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.55)}
+body>.topbar{flex-wrap:nowrap !important;gap:14px;padding:12px 20px !important;
+  background:linear-gradient(90deg,var(--g-green-dd),var(--g-green-d) 55%,var(--g-green)) !important}
+body>.topbar>div:last-child{display:flex;align-items:center;gap:2px;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:2px}
+body>.topbar>div:last-child::-webkit-scrollbar{display:none}
+body>.topbar a{padding:8px 11px !important;border-radius:999px;font-size:14px;flex:0 0 auto}
+body>.topbar a:hover{background:rgba(255,255,255,.16)}
+body>.topbar a[href="/login.html"]:last-child{background:#fff;color:var(--g-green-d) !important;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:76px 20px 68px !important;
+  background:
+    radial-gradient(720px 360px at 18% -10%,rgba(64,224,160,.45),transparent 60%),
+    radial-gradient(640px 340px at 88% 0%,rgba(56,150,255,.35),transparent 60%),
+    linear-gradient(135deg,#043d27,#0a7d4f 55%,#0b2a4a) !important}
+.hero h1{font-size:clamp(30px,4.6vw,46px) !important;max-width:880px;margin:0 auto 14px !important;
+  text-wrap:balance}
+.hero p{max-width:720px !important;text-wrap:balance}
+.btn{border-radius:999px !important;padding:13px 24px !important;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(4,61,39,.55)}
+.btn.white{color:var(--g-green-d) !important}
+.section{max-width:1120px !important}
+.section h2{color:var(--g-ink) !important;font-size:clamp(24px,3vw,32px) !important}
+.grid>div{border:1px solid var(--g-line);border-radius:var(--g-radius) !important;
+  box-shadow:var(--g-shadow) !important;transition:transform .15s,box-shadow .15s}
+.grid>div:hover{transform:translateY(-4px);box-shadow:var(--g-shadow-lg) !important}
+.footer{background:linear-gradient(180deg,#07271a,#04180f) !important}
+
+/* ---------- App shell / sidebar: all 32 tools, one screen ---------- */
+.layout{align-items:stretch}
+.sidebar{position:sticky;top:0;height:100dvh;width:252px !important;flex:0 0 252px;
+  overflow-y:auto;scrollbar-width:thin;padding:18px 12px 14px !important;
+  background:linear-gradient(180deg,var(--g-green-dd),var(--g-green-d) 46%,#07573a) !important;
+  box-shadow:18px 0 40px -28px rgba(4,61,39,.8)}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:99px}
+.sidebar .brand{font-size:23px !important;text-align:left !important;padding:0 10px;letter-spacing:-.02em}
+.sidebar .brandsub{text-align:left !important;padding:0 10px;margin-bottom:14px !important;
+  font-size:11.5px !important;line-height:1.45;opacity:.82}
+.sidebar a{display:flex !important;align-items:center;gap:8px;padding:6.5px 10px !important;
+  margin:1.5px 0 !important;border-radius:10px !important;font-size:13.5px !important;
+  font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar a:hover{background:rgba(255,255,255,.14) !important;transform:translateX(2px)}
+.sidebar a.active{background:#fff !important;color:var(--g-green-d) !important;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+/* group breaks: studio tools, then help */
+.sidebar a:nth-of-type(19),.sidebar a:nth-of-type(31){
+  margin-top:12px !important;padding-top:12px !important;
+  border-top:1px solid rgba(255,255,255,.22);border-radius:0 0 10px 10px !important}
+.sidebar .logout{margin-top:14px;padding:10px !important;border-radius:12px !important;
+  border:1.5px solid rgba(255,255,255,.65) !important;font-size:14px !important;font-weight:700}
+.sidebar .logout:hover{background:rgba(255,255,255,.14) !important}
+
+/* ---------- Main column ---------- */
+.main{max-width:1180px !important;padding:26px 28px 44px !important;min-width:0}
+.main>.topbar{position:static;background:transparent !important;box-shadow:none;
+  backdrop-filter:none;padding:0 !important;margin-bottom:18px !important}
+.main h1{color:var(--g-ink) !important;font-size:clamp(24px,3vw,32px) !important;background:none !important}
+.panel{background:var(--g-card);border:1px solid var(--g-line);border-radius:var(--g-radius) !important;
+  box-shadow:var(--g-shadow) !important;padding:22px !important;margin-bottom:18px !important}
+.panel h3{color:var(--g-ink) !important;font-size:18px}
+.meta{color:var(--g-muted) !important}
+.stat{border:1px solid var(--g-line);border-top:4px solid var(--g-green) !important;
+  border-radius:var(--g-radius) !important;box-shadow:var(--g-shadow) !important;
+  transition:transform .15s,box-shadow .15s}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--g-shadow-lg) !important}
+.stat b{color:var(--g-green-d) !important;letter-spacing:-.02em}
+.actions a,.actions button{border-radius:12px !important;background:linear-gradient(180deg,#0c8f5c,var(--g-green-d)) !important;
+  box-shadow:0 12px 22px -12px rgba(6,95,60,.8);transition:transform .15s,box-shadow .15s}
+.actions a:hover,.actions button:hover{transform:translateY(-2px)}
+.campaign{border:1px solid var(--g-line) !important;border-radius:12px !important;background:#fbfdfc !important}
+.badge{border-radius:999px !important;padding:3px 11px !important;letter-spacing:.01em}
+
+/* "What do you want to make?" links become clean chips, not blue underlines */
+.panel a[href$=".html"],.panel a[href*=".html?"]{
+  display:inline-flex;align-items:center;gap:6px;margin:3px 4px 3px 0;padding:7px 13px;
+  border:1px solid var(--g-line);border-radius:999px;background:#f4faf6;color:var(--g-green-d);
+  font-weight:650;font-size:14px;text-decoration:none;transition:all .15s}
+.panel a[href$=".html"]:hover,.panel a[href*=".html?"]:hover{
+  background:var(--g-green);border-color:var(--g-green);color:#fff;transform:translateY(-1px)}
+
+/* ---------- Controls ---------- */
+button{font-family:inherit;transition:transform .12s,box-shadow .12s,background .12s}
+button:not(.logout):hover{transform:translateY(-1px)}
+input,select,textarea{font-family:inherit;font-size:15px;border:1.5px solid #c9dcd1 !important;
+  border-radius:11px !important;padding:11px 13px !important;background:#fff;color:var(--g-ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g-green) !important;
+  box-shadow:0 0 0 4px rgba(10,125,79,.16)}
+label{font-weight:650;color:#33473c}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{background:#eef6f1;color:var(--g-green-dd);text-align:left;padding:11px 12px;font-size:13.5px}
+td{padding:11px 12px;border-top:1px solid var(--g-line)}
+tr:hover td{background:#f7fbf8}
+canvas{border-radius:12px}
+.prevnext a,.prevnext span{border-radius:999px !important}
+
+/* ---------- Login / standalone ---------- */
+.card,.login-card,.box{border-radius:20px !important;box-shadow:var(--g-shadow-lg) !important;
+  border:1px solid var(--g-line)}
+
+/* ---------- Mobile: one bottom-friendly scroll rail, no giant menu ---------- */
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar{position:sticky;top:0;z-index:55;width:100% !important;flex:none;height:auto;
+    flex-direction:row !important;flex-wrap:nowrap !important;align-items:center;
+    overflow-x:auto;overflow-y:hidden;padding:10px !important;gap:4px}
+  .sidebar .brand{font-size:18px !important;padding:0 4px;flex:0 0 auto}
+  .sidebar .brandsub{display:none}
+  .sidebar a{flex:0 0 auto;padding:8px 11px !important;font-size:13px !important}
+  .sidebar a:nth-of-type(19),.sidebar a:nth-of-type(31){margin-top:1.5px !important;
+    padding-top:8px !important;border-top:none;border-left:1px solid rgba(255,255,255,.25)}
+  .sidebar .spacer{display:none}
+  .sidebar .logout{flex:0 0 auto;width:auto !important;margin:0 0 0 6px;padding:8px 13px !important}
+  .main{padding:18px 14px 36px !important}
+  .panel{padding:17px !important}
+  .hero{padding:52px 16px 46px !important}
+  .btn{display:block;margin:8px auto !important;max-width:340px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media print{.sidebar,body>.topbar,.logout{display:none !important}.main{max-width:none !important}}

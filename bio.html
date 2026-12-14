@@ -56,6 +56,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="card">
@@ -79,7 +80,7 @@ function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace
   document.getElementById("bioLinks").innerHTML = list.map(l => '<a class="linkbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.title) + '</a>').join("");
 })();
 </script>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -108,7 +109,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetize — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetise — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -174,6 +175,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms8"></script>
+<script src="lang.js?v=gadms9"></script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a7d4f">
   <link rel="apple-touch-icon" href="/icon-180.png">
 <title>My Games — GADMS</title><meta name="description" content="My Games — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms8"></script>
-<script src="/conn.js?v=gadms8"></script>
-<script src="/media.js?v=gadms8"></script>
-<script src="/gadms.js?v=gadms8"></script>
+<script src="/lang.js?v=gadms9"></script>
+<script src="/conn.js?v=gadms9"></script>
+<script src="/media.js?v=gadms9"></script>
+<script src="/gadms.js?v=gadms9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -148,6 +148,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="layout">
@@ -160,7 +161,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/campaigns.html" class="active" data-i18n="nav_campaigns">🧱 Build — My Games</a>
     <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
     <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
-    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetise — Plans & Earnings</a>
     <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
     <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
     <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
@@ -186,7 +187,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
   <div class="main">
@@ -222,26 +223,26 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <h3>➕ New Game</h3>
       <p class="meta">Start from a template or a blank game. You can change everything later — art, levels, rules and branding.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <button onclick="useTemplate('Puzzle / Match')" style="width:auto;padding:10px 16px;">🧩 Puzzle</button>
-        <button onclick="useTemplate('Runner')" style="width:auto;padding:10px 16px;">🏃 Runner</button>
-        <button onclick="useTemplate('Quiz / Trivia')" style="width:auto;padding:10px 16px;">❓ Quiz</button>
-        <button onclick="useTemplate('2D Platformer')" style="width:auto;padding:10px 16px;">🕹️ Platformer</button>
+        <button type="button" onclick="useTemplate('Puzzle / Match')" style="width:auto;padding:10px 16px;">🧩 Puzzle</button>
+        <button type="button" onclick="useTemplate('Runner')" style="width:auto;padding:10px 16px;">🏃 Runner</button>
+        <button type="button" onclick="useTemplate('Quiz / Trivia')" style="width:auto;padding:10px 16px;">❓ Quiz</button>
+        <button type="button" onclick="useTemplate('2D Platformer')" style="width:auto;padding:10px 16px;">🕹️ Platformer</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <input id="gameName" placeholder="Game name" style="flex:2;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;">
         <select id="gameGenre" style="flex:1;min-width:150px;padding:11px;border:1px solid #ccc;border-radius:8px;"><option value="2D Platformer">2D Platformer</option><option value="Puzzle / Match">Puzzle / Match</option><option value="Runner">Runner</option><option value="Quiz / Trivia">Quiz / Trivia</option><option value="Racing (casual)">Racing (casual)</option><option value="Shooter (casual)">Shooter (casual)</option><option value="Tycoon / Idle">Tycoon / Idle</option><option value="Board / Card">Board / Card</option><option value="3D Casual">3D Casual</option><option value="Branded Mini-Game">Branded Mini-Game</option><option value="Educational Game">Educational Game</option><option value="Hyper-Casual">Hyper-Casual</option></select>
         <select id="gameMode" style="flex:1;min-width:130px;padding:11px;border:1px solid #ccc;border-radius:8px;"><option value="Beginner" selected>Beginner</option><option value="Creator">Creator</option><option value="Pro">Pro</option></select>
-        <select id="gameStage" style="flex:1;min-width:130px;padding:11px;border:1px solid #ccc;border-radius:8px;"><option value="Design" selected>Design</option><option value="Build">Build</option><option value="Test">Test</option><option value="Publish">Publish</option><option value="Monetize">Monetize</option><option value="Manage">Manage</option><option value="Market">Market</option></select>
+        <select id="gameStage" style="flex:1;min-width:130px;padding:11px;border:1px solid #ccc;border-radius:8px;"><option value="Design" selected>Design</option><option value="Build">Build</option><option value="Test">Test</option><option value="Publish">Publish</option><option value="Monetise">Monetise</option><option value="Manage">Manage</option><option value="Market">Market</option></select>
       </div>
       <textarea id="gameDesc" rows="2" placeholder="Short description — what is the game about?" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin-top:8px;"></textarea>
-      <button onclick="createGame()" style="margin-top:10px;">✅ Create Game</button>
+      <button type="button" onclick="createGame()" style="margin-top:10px;">✅ Create Game</button>
     </div>
     <div class="panel">
       <h3>🧱 My Games</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <input id="searchBox" placeholder="Search games..." oninput="renderGames()" style="flex:1;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;">
         <select id="filterBox" onchange="renderGames()" style="padding:11px;border:1px solid #ccc;border-radius:8px;">
-          <option value="">All stages</option><option value="Design">Design</option><option value="Build">Build</option><option value="Test">Test</option><option value="Publish">Publish</option><option value="Monetize">Monetize</option><option value="Manage">Manage</option><option value="Market">Market</option>
+          <option value="">All stages</option><option value="Design">Design</option><option value="Build">Build</option><option value="Test">Test</option><option value="Publish">Publish</option><option value="Monetise">Monetise</option><option value="Manage">Manage</option><option value="Market">Market</option>
         </select>
       </div>
       <div id="gameList"></div>
@@ -258,7 +259,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -317,9 +318,9 @@ function renderGames(){
       '<a href="/approvals.html?game=' + g.id + '" style="padding:8px 14px;background:#fff;border:2px solid #0a7d4f;color:#0a7d4f;border-radius:8px;text-decoration:none;font-size:14px;">🧪 Test</a>' +
       '<a href="/channels.html?game=' + g.id + '" style="padding:8px 14px;background:#fff;border:2px solid #0a7d4f;color:#0a7d4f;border-radius:8px;text-decoration:none;font-size:14px;">🚀 Publish</a>' +
       '<select onchange="setStage(\'' + g.id + '\', this.value)" style="padding:8px;border:1px solid #ccc;border-radius:8px;">' +
-      ["Design","Build","Test","Publish","Monetize","Manage","Market"].map(function(s){ return '<option value="' + s + '"' + (g.stage === s ? ' selected' : '') + '>' + s + '</option>'; }).join("") +
+      ["Design","Build","Test","Publish","Monetise","Manage","Market"].map(function(s){ return '<option value="' + s + '"' + (g.stage === s ? ' selected' : '') + '>' + s + '</option>'; }).join("") +
       '</select>' +
-      '<button onclick="deleteGame(\'' + g.id + '\')" style="width:auto;padding:8px 14px;background:#fff;color:#c62828;border:2px solid #c62828;">Delete</button>' +
+      '<button type="button" onclick="deleteGame(\'' + g.id + '\')" style="width:auto;padding:8px 14px;background:#fff;color:#c62828;border:2px solid #c62828;">Delete</button>' +
       '</div></div>';
   }).join("");
 }
@@ -358,5 +359,6 @@ async function deleteGame(id){
 init();
 
 </script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

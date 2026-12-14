@@ -57,7 +57,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -132,12 +132,13 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div class="logo">GADMS — Partner</div>
-    <button class="logout" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+    <button type="button" class="logout" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
   </div>
 
   <!-- REGISTER / LOGIN -->
@@ -151,8 +152,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       ✅ Download your earnings file anytime
     </div>
     <div class="tabs">
-      <button id="tabRegister" class="active" onclick="showTab('register')">Register Business</button>
-      <button id="tabLogin" onclick="showTab('login')">Partner Sign In</button>
+      <button type="button" id="tabRegister" class="active" onclick="showTab('register')">Register Business</button>
+      <button type="button" id="tabLogin" onclick="showTab('login')">Partner Sign In</button>
     </div>
 
     <div id="registerBox">
@@ -165,13 +166,13 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="strengthtext" id="strengthText">Password strength</div>
       <input id="regPass2" type="password" placeholder="Confirm password">
       <label class="terms"><input type="checkbox" id="regTerms" style="width:auto;"> I agree to the Partner Terms & commission policy.</label>
-      <button class="mainbtn" onclick="registerPartner()">Register as Partner →</button>
+      <button type="button" class="mainbtn" onclick="registerPartner()">Register as Partner →</button>
     </div>
 
     <div id="loginBox" style="display:none;">
       <input id="loginEmail" type="email" placeholder="Partner email">
       <input id="loginPass" type="password" placeholder="Password">
-      <button class="mainbtn" onclick="loginPartner()">Sign In →</button>
+      <button type="button" class="mainbtn" onclick="loginPartner()">Sign In →</button>
     </div>
 
     <p id="msg"></p>
@@ -193,7 +194,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div class="codebox">
         <div class="code" id="refCode">-</div>
         <p>Share your link: <b id="refLink">-</b></p>
-        <button class="mainbtn" onclick="copyLink()">📋 Copy My Referral Link</button>
+        <button type="button" class="mainbtn" onclick="copyLink()">📋 Copy My Referral Link</button>
       </div>
       <p style="color:#777;font-size:13px;">Put this link on your website. Customers who sign up through it are counted as your sales. Commission is calculated on their paid bills.</p>
     </div>
@@ -206,7 +207,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <div class="panel">
       <h3>📥 Export My Earnings</h3>
       <p>Download a detail file (CSV/Excel) of your customers, sales and commission.</p>
-      <button class="mainbtn" onclick="exportCsv()">⬇️ Download My Earnings File (CSV)</button>
+      <button type="button" class="mainbtn" onclick="exportCsv()">⬇️ Download My Earnings File (CSV)</button>
     </div>
     <p id="msg2" style="font-weight:bold;color:#0a7d4f;text-align:center;"></p>
   </div>
@@ -369,7 +370,7 @@ loadPartner();
       + 'h1,h2,h3{color:'+head+'!important} button{background:'+btn+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+btn+'!important;background:'+card+'!important} .stat b{color:'+btn+'!important} '
       + '.card,.panel,.campaign{background:'+card+'!important} .actions a{background:'+btn+'!important} .main{padding-bottom:90px!important} '
-      + '.topbar{background:'+sidebar+'!important} .hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+c+','+c+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+btn+'!important} .btn.white{color:'+btn+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+btn+'!important;border-color:'+btn+'!important} '
       + '.prevnext a{color:'+btn+'!important;border-color:'+btn+'!important} .link{color:'+btn+'!important} .barfill{background:'+btn+'!important} '
@@ -407,7 +408,7 @@ loadPartner();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -436,7 +437,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
       e.preventDefault();
       if (document.getElementById("lmSearch")) return;
-      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetize — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
+      const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetise — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
       ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
@@ -502,6 +503,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms8"></script>
+<script src="lang.js?v=gadms9"></script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>

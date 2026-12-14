@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0a7d4f">
   <link rel="apple-touch-icon" href="/icon-180.png">
 <title>FAQs — GADMS</title><meta name="description" content="FAQs — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms8"></script>
-<script src="/conn.js?v=gadms8"></script>
-<script src="/media.js?v=gadms8"></script>
-<script src="/gadms.js?v=gadms8"></script>
+<script src="/lang.js?v=gadms9"></script>
+<script src="/conn.js?v=gadms9"></script>
+<script src="/media.js?v=gadms9"></script>
+<script src="/gadms.js?v=gadms9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ try{
       + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
       + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
       + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
-      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
       + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
       + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
       + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
@@ -148,6 +148,7 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
 </head>
 <body>
 <div class="layout">
@@ -160,7 +161,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
     <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
     <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
-    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetise — Plans & Earnings</a>
     <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
     <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
     <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
@@ -186,7 +187,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" class="active" data-i18n="nav_faq">❓ FAQs</a>
-    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+    <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
   </div>
 
   <div class="main">
@@ -211,7 +212,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       </select>
     </div>
     <p id="welcome" style="color:#555;"></p>
-<div class="panel"><h3>What kind of games can I build in Phase 1?</h3><p class="meta">Mobile and web games — 2D platformer, puzzle, runner, quiz, racing, shooter, tycoon, board / card, 3D casual, branded and educational games. Console and PC / Steam export come later.</p></div><div class="panel"><h3>Do I need to know coding?</h3><p class="meta">No. Beginner Mode needs no code. Creator Mode adds visual logic. Pro Mode adds a real code editor — same project.</p></div><div class="panel"><h3>How fast can I make my first playable game?</h3><p class="meta">Hours, not weeks. Describe your idea, pick a template, and publish a web link to test the same day.</p></div><div class="panel"><h3>What if a store rejects my game?</h3><p class="meta">The AI Game Designer checks age ratings, child safety and store policies in the design stage, before you build.</p></div><div class="panel"><h3>How do I earn money from my game?</h3><p class="meta">Ads, in-app purchases and the economy designer. Before you publish, you see the full calculation — store fees, GADMS charges, wallet balance before and after.</p></div><div class="panel"><h3>Is my game and player data safe?</h3><p class="meta">Yes. Your data is yours — never sold, never used by us. Each studio sees only its own data, protected by row-level security. Card details are never stored by us.</p></div><div class="panel"><h3>Can I use my own AI (ChatGPT, Gemini, Claude)?</h3><p class="meta">Yes. Connect your AI engines once in Integrations — the same connections work in GADMS, Branleash and every HiFive Matrix software. Branleash AI is built in with no key needed.</p></div><div class="panel"><h3>What does the free trial include?</h3><p class="meta">14 days with limited features and a small AI cap. Card required, not charged during trial. Publishing and monetization are locked until you subscribe.</p></div><div class="panel"><h3>How much does GADMS cost?</h3><p class="meta">Prices are set by the owner and shown on the Subscription page — plus usage charges (AI credits, publishing fees) from your wallet. You always see the full calculation before you publish.</p></div><div class="panel"><h3>Can my team work on the same game?</h3><p class="meta">Yes. Invite your team by link — Manager, Agent and Viewer roles. Everyone works on your studio data only. Team seats are part of the Pro plan.</p></div><div class="panel"><h3>Does GADMS work in my language?</h3><p class="meta">Yes — 15 languages, instant switching, correct RTL. The selected language applies to every writing. No mixing.</p></div><div class="panel"><h3>What is coming in later phases?</h3><p class="meta">Android store publishing, full live ops, Pro code mode, multiplayer, 3D expansion, and iOS / PC / Steam paths.</p></div>
+<div class="panel"><h3>What kind of games can I build in Phase 1?</h3><p class="meta">Mobile and web games — 2D platformer, puzzle, runner, quiz, racing, shooter, tycoon, board / card, 3D casual, branded and educational games. Console and PC / Steam export come later.</p></div><div class="panel"><h3>Do I need to know coding?</h3><p class="meta">No. Beginner Mode needs no code. Creator Mode adds visual logic. Pro Mode adds a real code editor — same project.</p></div><div class="panel"><h3>How fast can I make my first playable game?</h3><p class="meta">Hours, not weeks. Describe your idea, pick a template, and publish a web link to test the same day.</p></div><div class="panel"><h3>What if a store rejects my game?</h3><p class="meta">The AI Game Designer checks age ratings, child safety and store policies in the design stage, before you build.</p></div><div class="panel"><h3>How do I earn money from my game?</h3><p class="meta">Ads, in-app purchases and the economy designer. Before you publish, you see the full calculation — store fees, GADMS charges, wallet balance before and after.</p></div><div class="panel"><h3>Is my game and player data safe?</h3><p class="meta">Yes. Your data is yours — never sold, never used by us. Each studio sees only its own data, protected by row-level security. Card details are never stored by us.</p></div><div class="panel"><h3>Can I use my own AI (ChatGPT, Gemini, Claude)?</h3><p class="meta">Yes. Connect your AI engines once in Integrations — the same connections work in GADMS, Branleash and every HiFive Matrix software. Branleash AI is built in with no key needed.</p></div><div class="panel"><h3>What does the free trial include?</h3><p class="meta">14 days with limited features and a small AI cap. Card required, not charged during trial. Publishing and monetisation are locked until you subscribe.</p></div><div class="panel"><h3>How much does GADMS cost?</h3><p class="meta">Prices are set by the owner and shown on the Subscription page — plus usage charges (AI credits, publishing fees) from your wallet. You always see the full calculation before you publish.</p></div><div class="panel"><h3>Can my team work on the same game?</h3><p class="meta">Yes. Invite your team by link — Manager, Agent and Viewer roles. Everyone works on your studio data only. Team seats are part of the Pro plan.</p></div><div class="panel"><h3>Does GADMS work in my language?</h3><p class="meta">Yes — 15 languages, instant switching, correct RTL. The selected language applies to every writing. No mixing.</p></div><div class="panel"><h3>What is coming in later phases?</h3><p class="meta">Android store publishing, full live ops, Pro code mode, multiplayer, 3D expansion, and iOS / PC / Steam paths.</p></div>
     <p id="msg"></p>
     <div class="prevnext">
       <a href="/guide.html">← Previous</a>
@@ -219,7 +220,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms8"></script>
+<script src="/support.js?v=gadms9"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -251,5 +252,6 @@ async function init(){ await loadBiz(); }
 init();
 
 </script>
+<script src="/gadms-ui.js?v=gadms9" defer></script>
 </body>
 </html>
