@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json?v=gadms8"><meta name="theme-color" content="#0a7d4f">
+<title>Play Templates — GADMS</title><meta name="description" content="Play Templates — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<script src="/lang.js?v=gadms8"></script>
+<script src="/conn.js?v=gadms8"></script>
+<script src="/media.js?v=gadms8"></script>
+<script src="/gadms.js?v=gadms8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;text-align:center}.brandsub{font-size:12px;text-align:center;opacity:.85;margin-bottom:16px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+.sidebar a:hover{background:rgba(255,255,255,.15)}.sidebar a.active{background:#fff;color:#0a7d4f}
+.logout{width:100%;padding:11px;background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;cursor:pointer;margin-top:10px}
+.main{flex:1;padding:22px;max-width:1100px;margin:0 auto;width:100%}h1{color:#0a7d4f;margin:0 0 6px}.sub{color:#555;margin:0 0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(10,125,79,.12);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:10px 16px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#0a7d4f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{border:1px solid #e0e0e0;border-radius:12px;padding:16px;background:#fafafa}.card h3{margin:6px 0;color:#0a7d4f}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.live{background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}.soon{background:#fff8e1;color:#8d6e00;border:1px solid #f57f17}
+button.btn,a.btn{display:inline-block;padding:11px 18px;background:#0a7d4f;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:#fff;color:#0a7d4f;border:2px solid #0a7d4f}input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-weight:700;color:#333}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{font-weight:700;color:#0a7d4f;min-height:22px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #d7e9dd;padding:8px 10px;text-align:left}th{background:#e8f6ef;color:#0a7d4f}
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:640px}.cell{aspect-ratio:1;background:#e8f6ef;border:1px solid #cfe6d8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:10px}.sidebar a{flex:0 0 auto;white-space:nowrap}.brandsub{display:none}.logout{flex:0 0 auto;width:auto}}</style></head>
+<body><div class="layout"><div class="sidebar">
+    <div class="brand">Branleash</div>
+    <div class="brandsub">🎮 GADMS by Branleash<br>Business, On Your Command.</div>
+    <a href="/dashboard.html" data-i18n="nav_dashboard">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/composer.html" data-i18n="nav_composer">🎮 Design — AI Game Designer</a>
+    <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
+    <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
+    <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
+    <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
+    <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
+    <a href="/inbox.html" data-i18n="nav_inbox">💬 Player Support</a>
+    <a href="/social_inbox.html" data-i18n="nav_social_inbox">💬 Community Inbox</a>
+    <a href="/reviews.html" data-i18n="nav_reviews">⭐ Player Reviews</a>
+    <a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a>
+    <a href="/services.html" data-i18n="nav_services">🛒 Services & AI Credits</a>
+    <a href="/checkout.html" data-i18n="nav_checkout">🧾 Checkout</a>
+    <a href="/team.html" data-i18n="nav_team">👥 Studio Team</a>
+    <a href="/agency.html" data-i18n="nav_agency">🏢 Studio & Partners</a>
+    <a href="/projects.html">🎮 Projects</a>
+    <a href="/play.html" class="active">▶️ Play Templates</a>
+    <a href="/apps.html">📱 App Builder</a>
+    <a href="/builder.html">🧱 Level Builder</a>
+    <a href="/assets.html">📁 Asset Library</a>
+    <a href="/characters.html">🧍 Characters & Story</a>
+    <a href="/graphics.html">🎨 Graphics Studio</a>
+    <a href="/collab.html">🤝 Team Collaboration</a>
+    <a href="/builds.html">📦 Builds & Testing</a>
+    <a href="/publishing.html">🚀 Publishing & Stores</a>
+    <a href="/monetisation.html">💰 Monetisation</a>
+    <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
+    <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+  <style>.badge.prem{background:#f3e5f5;color:#6a1b9a;border:1px solid #8e24aa}.badge.cred{background:#e3f2fd;color:#1565c0;border:1px solid #1565c0}canvas.game{width:100%;max-width:640px;border-radius:14px;background:#0b2a4a;display:block}.pad{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pad button{padding:14px 18px;font-size:18px;border-radius:12px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;font-weight:800;cursor:pointer}.phone{width:280px;max-width:90vw;border:10px solid #263238;border-radius:34px;overflow:hidden;background:#fff;margin:0 auto}.phone .scr{min-height:380px;padding:16px}.phone .bar{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:10px 4px}.phone .bar button{border:0;background:none;font-size:12px;cursor:pointer;font-weight:700;color:#555}.phone .bar button.on{color:#0a7d4f}.cell[draggable=true]{cursor:grab}.bar2{height:14px;background:#e0e0e0;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:#0a7d4f}</style><div class="main">
+<h1>▶️ Play Templates</h1><p class="sub">What do you want to make? Playable in your browser — Keyboard, mouse or touch. Free preview, then use the template and make it yours.</p>
+<div class="panel"><div class="grid" id="genres"></div></div>
+<div class="panel"><h3 id="gtitle">🏃 Runner</h3>
+<canvas class="game" id="cv" width="640" height="360"></canvas>
+<p><b>Score:</b> <span id="hudScore">0</span> · <b>Lives:</b> <span id="hudLives">3</span> · <b>Best score:</b> <span id="hudBest">0</span></p>
+<div class="pad">
+<button onpointerdown="press('left',true)" onpointerup="press('left',false)">⬅️</button>
+<button onpointerdown="press('right',true)" onpointerup="press('right',false)">➡️</button>
+<button onpointerdown="press('up',true)" onpointerup="press('up',false)">⬆️</button>
+<button onpointerdown="press('action',true)" onpointerup="press('action',false)">🔥</button>
+<button onclick="ctl&&ctl.togglePause()">⏸️ Pause</button>
+<button onclick="ctl&&ctl.restart()">🔄 Restart</button>
+</div>
+<p id="howto"></p>
+<div class="row"><button class="btn" onclick="useTpl()">✅ Use template</button>
+<a class="btn ghost" href="/builder.html">🧱 Edit in Level Builder</a>
+<a class="btn ghost" href="/apps.html">📱 App Builder</a></div>
+</div>
+<p class="msg" id="msg"></p>
+<div id="calcSlot"></div>
+</div></div>
+<script>
+function logout(){location.href='/login.html';}
+function say(t){document.getElementById('msg').textContent=t;}
+function tab(btn,id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabpage').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';}
+function store(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+
+const GENRES=[
+ {id:'runner',icon:'🏃',name:'Runner',badge:'Free',how:'Space / ⬆️ jump the cactus, collect coins.'},
+ {id:'platformer',icon:'🍄',name:'Platformer',badge:'Free',how:'⬅️ ➡️ move, ⬆️ jump, collect coins, reach the door.'},
+ {id:'puzzle',icon:'🧩',name:'Puzzle',badge:'Free',how:'Tap two neighbour fruits to swap. Match 3 to clear.'},
+ {id:'racing',icon:'🏎️',name:'Racing',badge:'Credits',how:'⬅️ ➡️ steer. Do not hit the cars.'},
+ {id:'shooter',icon:'🚀',name:'Shooter',badge:'Premium',how:'⬅️ ➡️ move, 🔥 / Space shoot the invaders.'},
+ {id:'quiz',icon:'❓',name:'Quiz',badge:'Coming Soon',how:''},
+ {id:'tycoon',icon:'🏙️',name:'Tycoon',badge:'Coming Soon',how:''},
+ {id:'casual3d',icon:'🧊',name:'3D Casual',badge:'Coming Soon',how:''}];
+let cur='runner',ctl=null;
+function badgeCls(b){return b==='Free'?'live':(b==='Premium'?'prem':(b==='Credits'?'cred':'soon'));}
+document.getElementById('genres').innerHTML=GENRES.map(g=>'<div class="card"><div style="font-size:34px">'+g.icon+'</div><h3>'+g.name+'</h3><span class="badge '+badgeCls(g.badge)+'">'+g.badge+'</span><p>'+(g.badge==='Coming Soon'?'<span class="badge soon">Coming Soon</span>':'<button class="btn" onclick="startGame(\''+g.id+'\')">▶️ Play now</button>')+'</p></div>').join('');
+function startGame(id){cur=id;const g=GENRES.find(x=>x.id===id);
+ document.getElementById('gtitle').textContent=g.icon+' '+g.name;
+ document.getElementById('howto').textContent=g.how;
+ if(ctl)ctl.stop();
+ ctl=GADMS.play(document.getElementById('cv'),id,h=>{
+   document.getElementById('hudScore').textContent=h.score;
+   document.getElementById('hudLives').textContent=h.lives;
+   const st=load('gadms_play_stats',{});document.getElementById('hudBest').textContent=(st[id]&&st[id].best)||0;
+   if(h.over)say(h.msg+' Score: '+h.score);});
+ say('Play now: '+g.name);}
+function press(k,d){if(ctl)ctl.press(k,d);}
+function useTpl(){const g=GENRES.find(x=>x.id===cur);
+ const make=()=>{let p=load('gadms_projects',[]);p.unshift({n:g.name+' Game',g:g.name,p:'Web',s:'Draft',kind:'Game'});store('gadms_projects',p);say('Template applied: '+g.name);};
+ if(g.badge==='Free'){make();return;}
+ GADMS.calcBox(document.getElementById('calcSlot'),g.name+' template',
+  [['Template',g.badge],['Estimated credits',g.badge==='Premium'?'50':'20'],['Wallet balance','—'],['Balance after','—']],make);}
+const q=new URLSearchParams(location.search).get('genre');
+startGame(GENRES.some(g=>g.id===q&&g.badge!=='Coming Soon')?q:'runner');
+
+</script>
+<script src="/gadms-v7.js?v=gadms8"></script>
+<script src="/support.js?v=gadms8"></script>
+</body></html>

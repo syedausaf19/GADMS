@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json?v=gadms8"><meta name="theme-color" content="#0a7d4f">
+<title>Projects — GADMS</title><meta name="description" content="Projects — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<script src="/lang.js?v=gadms8"></script>
+<script src="/conn.js?v=gadms8"></script>
+<script src="/media.js?v=gadms8"></script>
+<script src="/gadms.js?v=gadms8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;text-align:center}.brandsub{font-size:12px;text-align:center;opacity:.85;margin-bottom:16px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+.sidebar a:hover{background:rgba(255,255,255,.15)}.sidebar a.active{background:#fff;color:#0a7d4f}
+.logout{width:100%;padding:11px;background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;cursor:pointer;margin-top:10px}
+.main{flex:1;padding:22px;max-width:1100px;margin:0 auto;width:100%}h1{color:#0a7d4f;margin:0 0 6px}.sub{color:#555;margin:0 0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(10,125,79,.12);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:10px 16px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#0a7d4f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{border:1px solid #e0e0e0;border-radius:12px;padding:16px;background:#fafafa}.card h3{margin:6px 0;color:#0a7d4f}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.live{background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}.soon{background:#fff8e1;color:#8d6e00;border:1px solid #f57f17}
+button.btn,a.btn{display:inline-block;padding:11px 18px;background:#0a7d4f;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:#fff;color:#0a7d4f;border:2px solid #0a7d4f}input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-weight:700;color:#333}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{font-weight:700;color:#0a7d4f;min-height:22px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #d7e9dd;padding:8px 10px;text-align:left}th{background:#e8f6ef;color:#0a7d4f}
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:640px}.cell{aspect-ratio:1;background:#e8f6ef;border:1px solid #cfe6d8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:10px}.sidebar a{flex:0 0 auto;white-space:nowrap}.brandsub{display:none}.logout{flex:0 0 auto;width:auto}}</style></head>
+<body><div class="layout"><div class="sidebar">
+    <div class="brand">Branleash</div>
+    <div class="brandsub">🎮 GADMS by Branleash<br>Business, On Your Command.</div>
+    <a href="/dashboard.html" data-i18n="nav_dashboard">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/composer.html" data-i18n="nav_composer">🎮 Design — AI Game Designer</a>
+    <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
+    <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
+    <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
+    <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
+    <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
+    <a href="/inbox.html" data-i18n="nav_inbox">💬 Player Support</a>
+    <a href="/social_inbox.html" data-i18n="nav_social_inbox">💬 Community Inbox</a>
+    <a href="/reviews.html" data-i18n="nav_reviews">⭐ Player Reviews</a>
+    <a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a>
+    <a href="/services.html" data-i18n="nav_services">🛒 Services & AI Credits</a>
+    <a href="/checkout.html" data-i18n="nav_checkout">🧾 Checkout</a>
+    <a href="/team.html" data-i18n="nav_team">👥 Studio Team</a>
+    <a href="/agency.html" data-i18n="nav_agency">🏢 Studio & Partners</a>
+    <a href="/projects.html" class="active">🎮 Projects</a>
+    <a href="/play.html">▶️ Play Templates</a>
+    <a href="/apps.html">📱 App Builder</a>
+    <a href="/builder.html">🧱 Level Builder</a>
+    <a href="/assets.html">📁 Asset Library</a>
+    <a href="/characters.html">🧍 Characters & Story</a>
+    <a href="/graphics.html">🎨 Graphics Studio</a>
+    <a href="/collab.html">🤝 Team Collaboration</a>
+    <a href="/builds.html">📦 Builds & Testing</a>
+    <a href="/publishing.html">🚀 Publishing & Stores</a>
+    <a href="/monetisation.html">💰 Monetisation</a>
+    <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
+    <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+  <style>.badge.prem{background:#f3e5f5;color:#6a1b9a;border:1px solid #8e24aa}.badge.cred{background:#e3f2fd;color:#1565c0;border:1px solid #1565c0}canvas.game{width:100%;max-width:640px;border-radius:14px;background:#0b2a4a;display:block}.pad{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pad button{padding:14px 18px;font-size:18px;border-radius:12px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;font-weight:800;cursor:pointer}.phone{width:280px;max-width:90vw;border:10px solid #263238;border-radius:34px;overflow:hidden;background:#fff;margin:0 auto}.phone .scr{min-height:380px;padding:16px}.phone .bar{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:10px 4px}.phone .bar button{border:0;background:none;font-size:12px;cursor:pointer;font-weight:700;color:#555}.phone .bar button.on{color:#0a7d4f}.cell[draggable=true]{cursor:grab}.bar2{height:14px;background:#e0e0e0;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:#0a7d4f}</style><div class="main">
+<h1>🎮 Projects</h1><p class="sub">Games &amp; Apps, one system. What do you want to make?</p>
+<div class="panel"><div class="grid" id="selectFirst"></div></div>
+<div class="tabs"><button class="active" onclick="tab(this,'t-all')">🎮 Projects</button><button onclick="tab(this,'t-new')">➕ New Game</button><button onclick="tab(this,'t-tpl')">🖼️ Templates</button></div>
+<div class="tabpage" id="t-all"><div class="panel"><div class="grid" id="plist"></div></div></div>
+<div class="tabpage" id="t-new" style="display:none"><div class="panel">
+<label>Game name</label><input id="pname" placeholder="My First Game">
+<label>Genre</label><select id="pgenre"><option>Puzzle</option><option>Runner</option><option>Quiz</option><option>Platformer</option><option>Racing</option><option>Shooter</option><option>Tycoon</option><option>Board</option><option>3D Casual</option><option>Business App</option><option>E-commerce App</option><option>Booking App</option></select>
+<label>Platform</label><select id="pplat"><option>Web</option><option>Android</option><option>iOS</option><option>PC</option></select>
+<button class="btn" onclick="createP()">✅ Create Game</button>
+<span class="badge live">Saved on this device</span> <span class="badge soon">Cloud sync Coming Soon</span>
+</div></div>
+<div class="tabpage" id="t-tpl" style="display:none"><div class="panel"><div class="grid" id="tpl"></div>
+<p>Complete playable templates per genre — change art, levels, rules and branding, then ship fast.</p></div></div>
+<p class="msg" id="msg"></p>
+<div id="calcSlot"></div>
+</div></div>
+<script>
+function logout(){location.href='/login.html';}
+function say(t){document.getElementById('msg').textContent=t;}
+function tab(btn,id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabpage').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';}
+function store(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+
+const SEL=[['🏃','Runner','/play.html?genre=runner','Free'],['🍄','Platformer','/play.html?genre=platformer','Free'],
+['🧩','Puzzle','/play.html?genre=puzzle','Free'],['🏎️','Racing','/play.html?genre=racing','Credits'],
+['🚀','Shooter','/play.html?genre=shooter','Premium'],['📱','Business App','/apps.html','Free'],
+['🛒','E-commerce App','/apps.html','Premium'],['📅','Booking App','/apps.html','Credits']];
+function badgeCls(b){return b==='Free'?'live':(b==='Premium'?'prem':(b==='Credits'?'cred':'soon'));}
+document.getElementById('selectFirst').innerHTML=SEL.map(s=>'<div class="card"><div style="font-size:34px">'+s[0]+'</div><h3>'+s[1]+'</h3><span class="badge '+badgeCls(s[3])+'">'+s[3]+'</span><p><a class="btn" href="'+s[2]+'">▶️ Play now</a></p></div>').join('');
+let projects=load('gadms_projects',[{n:'Coin Runner',g:'Runner',p:'Web',s:'Draft'},{n:'Quiz Master',g:'Quiz',p:'Android',s:'Testing'}]);
+function drawP(){document.getElementById('plist').innerHTML=projects.map((x,i)=>'<div class="card"><div style="font-size:34px">'+(x.kind==='App'?'📱':'🎮')+'</div><h3>'+GADMS.esc(x.n)+'</h3><p>'+GADMS.esc(x.g)+' · '+GADMS.esc(x.p)+'</p><span class="badge live">'+GADMS.esc(x.s)+'</span><p><a class="btn" href="'+(x.kind==='App'?'/apps.html':'/builder.html')+'">'+(x.kind==='App'?'📱 App Builder':'🧱 Level Builder')+'</a> <a class="btn ghost" href="/play.html">▶️ Play now</a></p><p><button class="btn ghost" onclick="dupP('+i+')">Duplicate</button> <button class="btn ghost" onclick="delP('+i+')">Delete</button></p></div>').join('')||'<p>No projects yet.</p>';}
+function createP(){const n=document.getElementById('pname').value.trim()||'My First Game';const g=document.getElementById('pgenre').value;
+ projects.unshift({n:n,g:g,p:document.getElementById('pplat').value,s:'Draft',kind:g.indexOf('App')>-1?'App':'Game'});store('gadms_projects',projects);drawP();say('Game created: '+n);}
+function dupP(i){const c=Object.assign({},projects[i]);c.n=c.n+' Copy';projects.unshift(c);store('gadms_projects',projects);drawP();say('Project duplicated.');}
+function delP(i){projects.splice(i,1);store('gadms_projects',projects);drawP();say('Project deleted.');}
+const T=[['🧩','Puzzle','Free','puzzle'],['🏃','Runner','Free','runner'],['🍄','Platformer','Free','platformer'],['🏎️','Racing','Credits','racing'],['🚀','Shooter','Premium','shooter'],['❓','Quiz','Coming Soon',''],['🏙️','Tycoon','Coming Soon',''],['🧊','3D Casual','Coming Soon','']];
+document.getElementById('tpl').innerHTML=T.map(t=>'<div class="card"><div style="font-size:34px">'+t[0]+'</div><h3>'+t[1]+'</h3><span class="badge '+badgeCls(t[2])+'">'+t[2]+'</span><p>'+(t[3]?'<a class="btn" href="/play.html?genre='+t[3]+'">▶️ Play now</a> <button class="btn ghost" onclick="useT(\''+t[1]+'\',\''+t[2]+'\')">Use template</button>':'<span class="badge soon">Coming Soon</span>')+'</p></div>').join('');
+function useT(g,badge){const make=()=>{projects.unshift({n:g+' Game',g:g,p:'Web',s:'Draft',kind:'Game'});store('gadms_projects',projects);drawP();say('Template applied: '+g);};
+ if(badge==='Free'){make();return;}
+ GADMS.calcBox(document.getElementById('calcSlot'),g+' template',[['Template',badge],['Estimated credits',badge==='Premium'?'50':'20'],['Wallet balance','—'],['Balance after','—']],make);}
+drawP();
+
+</script>
+<script src="/gadms-v7.js?v=gadms8"></script>
+<script src="/support.js?v=gadms8"></script>
+</body></html>

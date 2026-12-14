@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json?v=gadms8"><meta name="theme-color" content="#0a7d4f">
+<title>Team Collaboration — GADMS</title><meta name="description" content="Characters & Story — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<script src="/lang.js?v=gadms8"></script>
+<script src="/conn.js?v=gadms8"></script>
+<script src="/media.js?v=gadms8"></script>
+<script src="/gadms.js?v=gadms8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#F2F7F4;margin:0}.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#0a7d4f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;text-align:center}.brandsub{font-size:12px;text-align:center;opacity:.85;margin-bottom:16px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+.sidebar a:hover{background:rgba(255,255,255,.15)}.sidebar a.active{background:#fff;color:#0a7d4f}
+.logout{width:100%;padding:11px;background:transparent;color:#fff;border:2px solid #fff;border-radius:10px;cursor:pointer;margin-top:10px}
+.main{flex:1;padding:22px;max-width:1100px;margin:0 auto;width:100%}h1{color:#0a7d4f;margin:0 0 6px}.sub{color:#555;margin:0 0 16px}
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 18px rgba(10,125,79,.12);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:10px 16px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#0a7d4f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{border:1px solid #e0e0e0;border-radius:12px;padding:16px;background:#fafafa}.card h3{margin:6px 0;color:#0a7d4f}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.live{background:#e8f6ef;color:#0a7d4f;border:1px solid #0a7d4f}.soon{background:#fff8e1;color:#8d6e00;border:1px solid #f57f17}
+button.btn,a.btn{display:inline-block;padding:11px 18px;background:#0a7d4f;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost{background:#fff;color:#0a7d4f;border:2px solid #0a7d4f}input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-weight:700;color:#333}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{font-weight:700;color:#0a7d4f;min-height:22px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #d7e9dd;padding:8px 10px;text-align:left}th{background:#e8f6ef;color:#0a7d4f}
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:640px}.cell{aspect-ratio:1;background:#e8f6ef;border:1px solid #cfe6d8;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+@media(max-width:820px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:10px}.sidebar a{flex:0 0 auto;white-space:nowrap}.brandsub{display:none}.logout{flex:0 0 auto;width:auto}}</style></head>
+<body><div class="layout"><div class="sidebar">
+    <div class="brand">Branleash</div>
+    <div class="brandsub">🎮 GADMS by Branleash<br>Business, On Your Command.</div>
+    <a href="/dashboard.html" data-i18n="nav_dashboard">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/composer.html" data-i18n="nav_composer">🎮 Design — AI Game Designer</a>
+    <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
+    <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
+    <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
+    <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
+    <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
+    <a href="/inbox.html" data-i18n="nav_inbox">💬 Player Support</a>
+    <a href="/social_inbox.html" data-i18n="nav_social_inbox">💬 Community Inbox</a>
+    <a href="/reviews.html" data-i18n="nav_reviews">⭐ Player Reviews</a>
+    <a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a>
+    <a href="/services.html" data-i18n="nav_services">🛒 Services & AI Credits</a>
+    <a href="/checkout.html" data-i18n="nav_checkout">🧾 Checkout</a>
+    <a href="/team.html" data-i18n="nav_team">👥 Studio Team</a>
+    <a href="/agency.html" data-i18n="nav_agency">🏢 Studio & Partners</a>
+    <a href="/projects.html">🎮 Projects</a>
+    <a href="/play.html">▶️ Play Templates</a>
+    <a href="/apps.html">📱 App Builder</a>
+    <a href="/builder.html">🧱 Level Builder</a>
+    <a href="/assets.html">📁 Asset Library</a>
+    <a href="/characters.html" >🧍 Characters & Story</a>
+    <a href="/graphics.html">🎨 Graphics Studio</a>
+    <a href="/collab.html" class="active">🤝 Team Collaboration</a>
+    <a href="/builds.html">📦 Builds & Testing</a>
+    <a href="/publishing.html">🚀 Publishing & Stores</a>
+    <a href="/monetisation.html">💰 Monetisation</a>
+    <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
+    <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+  <style>.badge.prem{background:#f3e5f5;color:#6a1b9a;border:1px solid #8e24aa}.badge.cred{background:#e3f2fd;color:#1565c0;border:1px solid #1565c0}canvas.game{width:100%;max-width:640px;border-radius:14px;background:#0b2a4a;display:block}.pad{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pad button{padding:14px 18px;font-size:18px;border-radius:12px;border:2px solid #0a7d4f;background:#fff;color:#0a7d4f;font-weight:800;cursor:pointer}.phone{width:280px;max-width:90vw;border:10px solid #263238;border-radius:34px;overflow:hidden;background:#fff;margin:0 auto}.phone .scr{min-height:380px;padding:16px}.phone .bar{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:10px 4px}.phone .bar button{border:0;background:none;font-size:12px;cursor:pointer;font-weight:700;color:#555}.phone .bar button.on{color:#0a7d4f}.cell[draggable=true]{cursor:grab}.bar2{height:14px;background:#e0e0e0;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:#0a7d4f}</style><div class="main">
+<h1>🤝 Team Collaboration</h1><p class="sub">One team, one game — members, roles, task board, comments and versions in one window. Unlimited team users in every package.</p>
+<div class="tabs"><button class="active" onclick="tab(this,'t-board')">📌 Task Board</button><button onclick="tab(this,'t-members')">👥 Members &amp; Roles</button><button onclick="tab(this,'t-activity')">💬 Comments &amp; Activity</button><button onclick="tab(this,'t-share')">🔗 Invite &amp; Share</button></div>
+
+<div class="tabpage" id="t-board"><div class="panel">
+<h3>📌 Task Board</h3>
+<div class="row"><input id="taskTitle" placeholder="New task — e.g. Design level 3" style="flex:2;min-width:200px">
+<select id="taskWho" style="flex:1;min-width:140px"></select>
+<button class="btn" onclick="addTask()">➕ Add task</button></div>
+<div id="board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px"></div>
+</div></div>
+
+<div class="tabpage" id="t-members" style="display:none"><div class="panel">
+<h3>👥 Members &amp; Roles</h3>
+<div class="row"><input id="memName" placeholder="Member name" style="flex:1;min-width:150px">
+<input id="memEmail" placeholder="Member email" style="flex:1;min-width:170px">
+<select id="memRole" style="flex:1;min-width:140px"><option>Owner</option><option>Admin</option><option selected>Designer</option><option>Developer</option><option>Tester</option><option>Viewer</option></select>
+<button class="btn" onclick="addMember()">➕ Add member</button></div>
+<div id="memberList" style="margin-top:12px"></div>
+</div>
+<div class="panel"><h3>🔐 Who can do what</h3>
+<table><tr><th>Role</th><th>Design</th><th>Build</th><th>Publish</th><th>Money</th><th>Team</th></tr>
+<tr><td>Owner</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Admin</td><td>✅</td><td>✅</td><td>✅</td><td>👀 View</td><td>✅</td></tr>
+<tr><td>Designer</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Developer</td><td>👀 View</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Tester</td><td>👀 View</td><td>👀 View</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Viewer</td><td>👀 View</td><td>👀 View</td><td>—</td><td>—</td><td>—</td></tr></table>
+<p class="sub">Publishing and spending always need owner approval first.</p></div></div>
+
+<div class="tabpage" id="t-activity" style="display:none"><div class="panel">
+<h3>💬 Comments &amp; Activity</h3>
+<div id="activityList"></div>
+<div class="row"><input id="commentText" placeholder="Write a comment for your team…" style="flex:2;min-width:200px">
+<button class="btn" onclick="addComment()">💬 Comment</button></div>
+</div>
+<div class="panel"><h3>🕘 Versions</h3><div id="versionList"></div>
+<button class="btn ghost" onclick="saveVersion()">💾 Save version snapshot</button></div></div>
+
+<div class="tabpage" id="t-share" style="display:none"><div class="panel">
+<h3>🔗 Invite &amp; Share</h3>
+<p class="sub">Send this invite link to your team. They sign in with their own account — never share your password.</p>
+<div class="row"><input id="inviteLink" readonly style="flex:2;min-width:220px">
+<button class="btn" onclick="copyInvite()">📋 Copy invite link</button></div>
+<p><span class="badge live">Free</span> <span class="badge soon">Live multi-user editing Coming Soon</span></p>
+<p class="sub">Today your board, members and comments save on this device. Export the team file to share the exact same board with your team, and import their file back. Live sync for everyone at the same time opens in the connection phase — we will never fake it.</p>
+<div class="row">
+<button class="btn ghost" onclick="exportTeam()">⬇️ Export team file</button>
+<label class="btn ghost" style="cursor:pointer">⬆️ Import team file<input type="file" accept=".json" style="display:none" onchange="importTeam(event)"></label>
+</div></div></div>
+<p class="msg" id="msg"></p>
+<div id="calcSlot"></div>
+</div></div>
+<script src="/gadms-v8.js?v=gadms8"></script>
+<script>
+function logout(){location.href='/login.html';}
+function say(t){document.getElementById('msg').textContent=t;}
+function tab(btn,id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tabpage').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';}
+var COLS=['To do','In progress','Review','Done'];
+var team=GADMS8.load('gadms_collab',null);
+if(!team){team={members:[{n:'You',e:'',r:'Owner'}],tasks:[
+ {t:'Design main character',who:'You',col:2},{t:'Build level 1',who:'You',col:1},
+ {t:'Test on Android phone',who:'You',col:0},{t:'Write store description',who:'You',col:0}],
+ activity:[{who:'You',text:'Team workspace created.',at:Date.now()}],versions:[]};}
+function save(){GADMS8.store('gadms_collab',team);}
+function log(text){team.activity.unshift({who:'You',text:text,at:Date.now()});team.activity=team.activity.slice(0,60);}
+function drawBoard(){
+  document.getElementById('taskWho').innerHTML=team.members.map(function(m){return '<option>'+GADMS8.esc(m.n)+'</option>';}).join('');
+  document.getElementById('board').innerHTML=COLS.map(function(col,ci){
+    var cards=team.tasks.map(function(t,i){return {t:t,i:i};}).filter(function(x){return x.t.col===ci;}).map(function(x){
+      return '<div class="card" style="margin-bottom:8px"><b>'+GADMS8.esc(x.t.t)+'</b><p>👤 '+GADMS8.esc(x.t.who)+'</p><div class="row">'+
+      (ci>0?'<button class="btn ghost" onclick="moveTask('+x.i+',-1)">⬅️</button>':'')+
+      (ci<3?'<button class="btn ghost" onclick="moveTask('+x.i+',1)">➡️</button>':'')+
+      '<button class="btn ghost" onclick="delTask('+x.i+')">Delete</button></div></div>';}).join('');
+    return '<div style="background:#f4faf6;border:1px solid #d7e9dd;border-radius:12px;padding:10px"><h3>'+col+' ('+team.tasks.filter(function(t){return t.col===ci;}).length+')</h3>'+(cards||'<p class="sub">No tasks</p>')+'</div>';
+  }).join('');
+}
+function addTask(){var t=document.getElementById('taskTitle').value.trim();if(!t){say('Write the task first.');return;}
+  team.tasks.push({t:t,who:document.getElementById('taskWho').value||'You',col:0});document.getElementById('taskTitle').value='';
+  log('Task added: '+t);save();drawAll();say('Task added.');}
+function moveTask(i,d){team.tasks[i].col=Math.max(0,Math.min(3,team.tasks[i].col+d));log('Task moved to '+COLS[team.tasks[i].col]+': '+team.tasks[i].t);save();drawAll();}
+function delTask(i){log('Task deleted: '+team.tasks[i].t);team.tasks.splice(i,1);save();drawAll();}
+function drawMembers(){
+  document.getElementById('memberList').innerHTML=team.members.map(function(m,i){
+    return '<div class="card" style="margin-bottom:8px"><b>👤 '+GADMS8.esc(m.n)+'</b> <span class="badge live">'+GADMS8.esc(m.r)+'</span>'+(m.e?' <span>'+GADMS8.esc(m.e)+'</span>':'')+
+    (i>0?' <button class="btn ghost" onclick="delMember('+i+')">Remove</button>':'')+'</div>';}).join('');
+}
+function addMember(){var n=document.getElementById('memName').value.trim();if(!n){say('Write the member name first.');return;}
+  team.members.push({n:n,e:document.getElementById('memEmail').value.trim(),r:document.getElementById('memRole').value});
+  document.getElementById('memName').value='';document.getElementById('memEmail').value='';
+  log('Member added: '+n);save();drawAll();say('Member added: '+n);}
+function delMember(i){log('Member removed: '+team.members[i].n);team.members.splice(i,1);save();drawAll();}
+function drawActivity(){
+  document.getElementById('activityList').innerHTML=team.activity.slice(0,25).map(function(a){
+    return '<p>💬 <b>'+GADMS8.esc(a.who)+':</b> '+GADMS8.esc(a.text)+' <span style="color:#888;font-size:12px">'+new Date(a.at).toLocaleString()+'</span></p>';}).join('')||'<p class="sub">No activity yet.</p>';
+  document.getElementById('versionList').innerHTML=(team.versions||[]).map(function(v,i){
+    return '<p>🕘 <b>'+GADMS8.esc(v.name)+'</b> · '+v.tasks+' tasks · '+new Date(v.at).toLocaleString()+' <button class="btn ghost" onclick="restoreVersion('+i+')">↩️ Restore</button></p>';}).join('')||'<p class="sub">No versions saved yet.</p>';
+}
+function addComment(){var t=document.getElementById('commentText').value.trim();if(!t)return;log(t);document.getElementById('commentText').value='';save();drawAll();say('Comment posted.');}
+function saveVersion(){team.versions=team.versions||[];team.versions.unshift({name:'Version '+(team.versions.length+1),at:Date.now(),tasks:team.tasks.length,snapshot:JSON.stringify({members:team.members,tasks:team.tasks})});log('Version snapshot saved.');save();drawAll();say('Version saved.');}
+function restoreVersion(i){try{var s=JSON.parse(team.versions[i].snapshot);team.members=s.members;team.tasks=s.tasks;log('Restored '+team.versions[i].name);save();drawAll();say('Version restored.');}catch(e){say('Could not restore that version.');}}
+document.getElementById('inviteLink').value=location.origin+'/collab.html?invite=team';
+function copyInvite(){var el=document.getElementById('inviteLink');el.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){say('Invite link copied.');},function(){document.execCommand('copy');say('Invite link copied.');});}
+  else{document.execCommand('copy');say('Invite link copied.');}}
+function exportTeam(){GADMS8.download('gadms-team.json',new Blob([JSON.stringify(team,null,2)],{type:'application/json'}));say('Team file exported — send it to your team.');}
+function importTeam(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!a||!Array.isArray(a.tasks)||!Array.isArray(a.members))throw 0;team=a;log('Team file imported.');save();drawAll();say('Team file imported.');}catch(e){say('That file is not a GADMS team file.');}};r.readAsText(f);}
+function drawAll(){drawBoard();drawMembers();drawActivity();}
+save();drawAll();
+</script>
+<script src="/support.js?v=gadms8"></script>
+</body></html>

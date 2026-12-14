@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a7d4f">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+<title>Game Preview — GADMS</title><meta name="description" content="Game Preview — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<script src="/lang.js?v=gadms8"></script>
+<script src="/conn.js?v=gadms8"></script>
+<script src="/media.js?v=gadms8"></script>
+<script src="/gadms.js?v=gadms8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; }
+  .layout { display:flex; min-height:100vh; }
+  .sidebar { width:230px; background:#0a7d4f; color:white; padding:20px 14px; display:flex; flex-direction:column; }
+  .brand { font-size:20px; font-weight:800; text-align:center; margin-bottom:4px; }
+  .brandsub { font-size:12px; text-align:center; opacity:.85; margin-bottom:22px; }
+  .sidebar a { display:block; color:white; text-decoration:none; padding:12px 14px; border-radius:10px; margin:4px 0; font-size:15px; font-weight:600; }
+  .sidebar a:hover { background:rgba(255,255,255,.15); }
+  .sidebar a.active { background:white; color:#0a7d4f; }
+  .sidebar .spacer { flex:1; }
+  .logout { width:100%; padding:12px; background:transparent; color:white; border:2px solid white; border-radius:10px; font-size:15px; cursor:pointer; }
+  .logout:hover { background:rgba(255,255,255,.15); }
+  .main { flex:1; padding:24px; max-width:950px; margin:0 auto; width:100%; }
+  .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+  h1 { color:#0a7d4f; margin:0; font-size:28px; }
+  .topbar select { padding:10px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+  .panel { background:white; border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
+  .panel h3 { color:#0a7d4f; margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .stat { flex:1 1 150px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid #0a7d4f; text-align:center; }
+  .stat b { display:block; font-size:26px; color:#0a7d4f; }
+  .stat span { font-size:14px; color:#555; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .actions a { flex:1 1 180px; text-align:center; padding:14px; background:#0a7d4f; color:white; border-radius:10px; text-decoration:none; font-size:16px; font-weight:bold; }
+  .actions a:hover { background:#096b43; }
+  .campaign { border:1px solid #e0e0e0; border-radius:10px; padding:14px; margin:8px 0; background:#fafafa; }
+  .campaign b { color:#0a7d4f; font-size:16px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold; }
+  .badge.draft { background:#f5f5f5; color:#666; border:1px solid #999; }
+  .badge.queued { background:#fff8e1; color:#f57f17; border:1px solid #f57f17; }
+  .badge.sent { background:#e8f6ef; color:#0a7d4f; border:1px solid #0a7d4f; }
+  .badge.scheduled { background:#e3f2fd; color:#1565c0; border:1px solid #1565c0; }
+  .badge.paused { background:#ffebee; color:#c62828; border:1px solid #c62828; }
+  .prevnext { display:flex; justify-content:space-between; margin-top:10px; }
+  .prevnext a, .prevnext span { padding:10px 16px; border:2px solid #0a7d4f; border-radius:10px; color:#0a7d4f; text-decoration:none; font-weight:bold; background:white; }
+  .prevnext span { opacity:.4; }
+  #msg { font-weight:bold; color:#0a7d4f; }
+  .empty { text-align:center; color:#777; padding:18px; }
+  .meta { color:#555; font-size:14px; line-height:1.6; }
+  @media (max-width: 760px) {
+    .layout { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px; }
+    .brand, .brandsub { width:100%; }
+    .sidebar a { flex:1 1 30%; text-align:center; padding:10px 6px; font-size:14px; }
+    .sidebar .spacer { display:none; }
+    .logout { flex:1 1 30%; padding:10px 6px; font-size:14px; }
+    .main { padding:16px; }
+  }
+</style>
+<script>
+// Theme flash fix — apply saved colours BEFORE the page paints (no wait)
+try{
+  var _t = JSON.parse(localStorage.getItem('lm_theme') || '{}');
+  function _lum(h){try{h=String(h).replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}catch(e){return 0;}}
+  function _on(h){return _lum(h)>0.25?'#1a1a1a':'#ffffff';}
+  function _ink(h){return _lum(h)>0.25?'#1a1a1a':h;}
+  if (_t.color){
+    var _css = 'body{background:linear-gradient(135deg,'+(_t.bg1||'#e8f5ee')+','+(_t.bg2||'#ffffff')+' 60%,'+(_t.bg1||'#e8f5ee')+')!important} '
+      + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
+      + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
+      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
+      + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
+      + 'input:focus,select:focus,textarea:focus{outline-color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'summary,.campaign b,.row b,.cell b{color:'+(_t.heading||_t.color)+'!important} '
+      + '.tabs button,.toggle button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:#ffffff!important} '
+      + '.chip{background:'+(_t.bg1||'#e8f5ee')+'!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn,.rejectbtn,.pausebtn,.cancelbtn,.danger{background:#ffffff!important} '
+      + '.linkbtn,.svc a.btn{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.styleBtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.styleBtn.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + 'button[onclick="resetTheme()"]{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn{color:#1565c0!important}.rejectbtn,.pausebtn,.cancelbtn,.danger{color:#c62828!important} '
+      + '.btn.ghost,.varbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border:2px solid '+(_t.button||_t.color)+'!important} '
+      + '.sb-chips button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.sb-head button{background:transparent!important} '
+      + 'button{color:'+_on(_t.button||_t.color)+'!important} '
+      + '.tabs button,.toggle button,.styleBtn,.btn.ghost,.varbtn,.sb-chips button,.refreshbtn,.toolbtn,button[onclick="resetTheme()"],.prevnext a,.link,.stat b,.btn.white{color:'+_ink(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on,.styleBtn.on,.linkbtn,.svc a.btn,.actions a,.btn.green,.stepnum,.sb-head button,button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:'+_on(_t.button||_t.color)+'!important} '
+      + 'h1,h2,h3,summary,.campaign b,.row b,.cell b{color:'+_ink(_t.heading||_t.color)+'!important} '
+      + '.hero,.cta,.hero h1,.hero h2,.cta h1,.cta h2{color:'+_on(_t.color)+'!important} '
+      + '.chip{color:'+(_lum(_t.bg1||'#e8f5ee')>0.25?_ink(_t.button||_t.color):'#ffffff')+'!important} '
+      + '.sidebar a,.brand,.logout,.topbar a,.topbar h1,.topbar h2,.topbar h3{color:'+_on(_t.sidebar||_t.color)+'!important} '
+      + '.sidebar a.active{background:#ffffff!important;color:'+_ink(_t.sidebar||_t.color)+'!important} '
+      + '.logout{border-color:'+_on(_t.sidebar||_t.color)+'!important}';
+    var _st = document.createElement('style');
+    _st.textContent = _css;
+    document.head.appendChild(_st);
+    var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.content = _t.color;
+  }
+}catch(e){}
+</script>
+<style>
+/* Mobile-friendly overrides */
+img,video{max-width:100%;height:auto}
+@media (max-width:760px){
+  .layout{flex-direction:column!important}
+  .sidebar{width:100%!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;align-items:center!important;padding:10px!important;gap:6px;position:sticky;top:0;z-index:900;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .brand{width:auto!important;flex:0 0 auto;font-size:16px!important;margin:0 4px 0 0!important;white-space:nowrap}
+  .brandsub{display:none!important}
+  .sidebar a{flex:0 0 auto!important;white-space:nowrap;padding:9px 12px!important;font-size:14px!important;margin:0!important}
+  .sidebar .spacer{display:none!important}
+  .logout{flex:0 0 auto!important;width:auto!important;padding:9px 12px!important;font-size:14px!important;white-space:nowrap}
+  .main{padding:14px!important}
+  .panel{padding:16px!important}
+  h1{font-size:24px!important}
+  input,select,textarea{font-size:16px!important}
+  button{min-height:44px}
+  .addrow input,.addrow select{flex:1 1 100%!important}
+  .card{margin:16px 12px!important;padding:22px!important}
+  .stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+}
+</style>
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://knobvpnvbvdgogkmldby.supabase.co">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<style id="logo-polish">
+img[src*="s2/favicons"]{object-fit:contain!important;flex:0 0 auto!important;vertical-align:middle}
+button:has(>img[src*="s2/favicons"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.2!important}
+button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!important;border-radius:5px!important}
+.acct-chip{display:inline-flex!important;align-items:center!important;gap:7px!important;line-height:1.2!important}
+.acct-chip img{width:18px!important;height:18px!important;border-radius:4px!important}
+.logo-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;height:100%}
+.logo-card>img[src*="s2/favicons"]{width:48px!important;height:48px!important;border-radius:12px!important;margin-bottom:4px!important}
+.logo-card p{flex:1}
+.card .icon{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:56px!important;margin-bottom:10px!important}
+.card .icon img[src*="s2/favicons"]{border-radius:10px!important}
+h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
+label img[src*="s2/favicons"]{vertical-align:-3px!important}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">Branleash</div>
+    <div class="brandsub">🎮 GADMS by Branleash<br>Business, On Your Command.</div>
+    <a href="/dashboard.html" data-i18n="nav_dashboard">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/composer.html" data-i18n="nav_composer">🎮 Design — AI Game Designer</a>
+    <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
+    <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
+    <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
+    <a href="/subscription.html" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
+    <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
+    <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
+    <a href="/inbox.html" data-i18n="nav_inbox">💬 Player Support</a>
+    <a href="/social_inbox.html" data-i18n="nav_social_inbox">💬 Community Inbox</a>
+    <a href="/reviews.html" data-i18n="nav_reviews">⭐ Player Reviews</a>
+    <a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a>
+    <a href="/services.html" data-i18n="nav_services">🛒 Services & AI Credits</a>
+    <a href="/checkout.html" data-i18n="nav_checkout">🧾 Checkout</a>
+    <a href="/team.html" data-i18n="nav_team">👥 Studio Team</a>
+    <a href="/agency.html" data-i18n="nav_agency">🏢 Studio & Partners</a>
+    <a href="/projects.html">🎮 Projects</a>
+    <a href="/play.html">▶️ Play Templates</a>
+    <a href="/apps.html">📱 App Builder</a>
+    <a href="/builder.html">🧱 Level Builder</a>
+    <a href="/assets.html">📁 Asset Library</a>
+    <a href="/characters.html">🧍 Characters & Story</a>
+    <a href="/graphics.html">🎨 Graphics Studio</a>
+    <a href="/collab.html">🤝 Team Collaboration</a>
+    <a href="/builds.html">📦 Builds & Testing</a>
+    <a href="/publishing.html">🚀 Publishing & Stores</a>
+    <a href="/monetisation.html">💰 Monetisation</a>
+    <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
+    <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>🎮 Game Preview</h1>
+      <select id="langSelect" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="fa">فارسی (Persian)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="tr">Türkçe</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="zh">中文 (Mandarin)</option>
+        <option value="ru">Русский</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+    <p id="welcome" style="color:#555;"></p>
+
+    <div class="panel" style="text-align:center;">
+      <h3 id="pvName" style="margin-top:0;">🎮 Game Preview</h3>
+      <p class="meta" id="pvMeta">Loading game...</p>
+      <div id="pvStage" style="margin:10px 0;"></div>
+      <div id="pvPlay" style="background:#0b2a4a;color:#fff;border-radius:14px;padding:40px 20px;margin:14px 0;">
+        <div style="font-size:48px;">🕹️</div>
+        <p style="font-size:18px;font-weight:700;">Play Web Version</p>
+        <p style="opacity:.85;">The web build plays right here in the browser — no install needed.</p>
+        <button id="pvPlayBtn" onclick="playDemo()" style="width:auto;background:#0a7d4f;">▶️ Play Now</button>
+      </div>
+      <div id="pvDemo" style="display:none;background:#f4faf6;border:1px solid #bfe3cf;border-radius:14px;padding:20px;margin:14px 0;">
+        <p style="font-size:18px;font-weight:700;margin-top:0;">⭐ Tap the star as many times as you can in 10 seconds!</p>
+        <div style="font-size:56px;cursor:pointer;" onclick="tapStar()" id="pvStar">⭐</div>
+        <p>Score: <b id="pvScore">0</b> • Time left: <b id="pvTime">10</b>s</p>
+        <button onclick="playDemo()" style="width:auto;">↻ Play Again</button>
+      </div>
+      <p class="meta">This is a sample play area. Your real game build replaces it when you upload a web build — the link and QR code stay the same.</p>
+      <div id="pvQR" style="margin-top:12px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+        <button onclick="copyLink()" style="width:auto;">🔗 Copy Play Link</button>
+        <button onclick="shareWhatsApp()" style="width:auto;background:#fff;color:#0a7d4f;border:2px solid #0a7d4f;">💬 Share on WhatsApp</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>⭐ Rate this game</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="fbName" placeholder="Your name" style="flex:1;min-width:150px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <select id="fbStars" style="padding:11px;border:1px solid #ccc;border-radius:8px;">
+          <option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option>
+        </select>
+      </div>
+      <textarea id="fbText" rows="2" placeholder="What did you think? What should improve?" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin-top:8px;"></textarea>
+      <button onclick="sendFeedback()" style="margin-top:10px;">✅ Send Feedback</button>
+      <div id="fbList" style="margin-top:12px;"></div>
+    </div>
+    <p id="msg"></p>
+    <div class="prevnext">
+      <a href="/approvals.html">← Previous</a>
+      <a href="/channels.html">Next →</a>
+    </div>
+  </div>
+</div>
+<script src="/support.js?v=gadms8"></script>
+<script>
+
+const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
+const KEY_ = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+const sb = window.supabase.createClient(URL_, KEY_);
+let myBusiness = null;
+function say(t){ var e = document.getElementById("msg"); if (e) e.innerText = t; }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function setLang(l){ localStorage.setItem("lang", l); location.reload(); }
+function logout(){ sb.auth.signOut().then(function(){ location.href = "/index.html"; }); }
+function money(n){ return "$" + (parseFloat(n) || 0).toFixed(2); }
+function isTableMissing(err){ if (!err) return false; var m = String(err.message || err.code || ""); return err.code === "PGRST205" || m.indexOf("does not exist") >= 0 || m.indexOf("Could not find the table") >= 0 || m.indexOf("schema cache") >= 0; }
+function tableMsg(table){ return "Table " + table + " is not set up yet. Run gadms-setup.sql in Supabase SQL Editor, then reload this page."; }
+async function loadBiz(){
+  var ls = document.getElementById("langSelect"); if (ls) ls.value = localStorage.getItem("lang") || "en";
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user){ say("Please sign in first from the main page."); return null; }
+  const { data: mem } = await sb.from("team_members").select("business_id, role").eq("auth_user_id", user.id).maybeSingle();
+  let biz = null;
+  if (mem){ const { data: tb } = await sb.from("businesses").select("*").eq("id", mem.business_id).maybeSingle(); biz = tb ? [tb] : null; }
+  else { const { data: ob } = await sb.from("businesses").select("*").eq("auth_user_id", user.id); biz = ob; }
+  if (!biz || !biz.length){ say("Business profile not found. Please complete your profile on the main page first."); return null; }
+  myBusiness = biz.find(function(x){ return x.id === localStorage.getItem("lm_business_id"); }) || biz[0];
+  return myBusiness;
+}
+function installApp(){ if (window.__gadmsInstall){ window.__gadmsInstall(); } else { say("Use your browser menu: Add to Home Screen / Install App."); } }
+
+let GAME = null, SCORE = 0, TIMELEFT = 10, TIMER = null;
+async function init(){
+  const q = new URLSearchParams(location.search);
+  var gid = q.get("game");
+  var isTest = q.get("test") === "1";
+  if (!gid){ document.getElementById("pvMeta").innerText = "No game selected. Open a playtest link or pick a game from My Games."; return; }
+  const { data, error } = await sb.from("gadms_games").select("*").eq("id", gid).maybeSingle();
+  if (error || !data){ document.getElementById("pvMeta").innerText = "Game not found."; return; }
+  GAME = data;
+  document.getElementById("pvName").innerText = "🎮 " + GAME.name;
+  document.getElementById("pvMeta").innerText = (GAME.genre || "") + " • " + (GAME.mode || "") + " mode • Stage: " + (GAME.stage || "Design") + (isTest ? " • Playtest" : "");
+  document.getElementById("pvStage").innerHTML = '<span class="badge draft">' + esc(GAME.stage || "Design") + '</span> ' + (GAME.status === "published" ? '<span class="badge sent">Published</span>' : '<span class="badge draft">Not published yet</span>');
+  document.getElementById("pvQR").innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(location.href) + '" alt="QR code" style="width:150px;height:150px;background:#fff;padding:8px;border-radius:10px;">';
+  await loadFeedback();
+}
+function playDemo(){
+  SCORE = 0; TIMELEFT = 10;
+  document.getElementById("pvScore").innerText = "0";
+  document.getElementById("pvTime").innerText = "10";
+  document.getElementById("pvDemo").style.display = "block";
+  document.getElementById("pvPlay").style.display = "none";
+  clearInterval(TIMER);
+  TIMER = setInterval(function(){
+    TIMELEFT--;
+    document.getElementById("pvTime").innerText = TIMELEFT;
+    if (TIMELEFT <= 0){
+      clearInterval(TIMER);
+      say("⏰ Time! Your score: " + SCORE + ". Thanks for playing!");
+      saveScore();
+    }
+  }, 1000);
+}
+function tapStar(){ SCORE++; document.getElementById("pvScore").innerText = SCORE; }
+async function saveScore(){
+  if (!GAME) return;
+  try {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return;
+    const { data: biz } = await sb.from("businesses").select("id").eq("auth_user_id", user.id).limit(1);
+    if (!biz || !biz.length) return;
+    await sb.from("gadms_analytics_events").insert([{ business_id: biz[0].id, game_id: GAME.id, event_type: "play", player_id: "preview-player", value: SCORE }]);
+    await sb.from("gadms_leaderboard").insert([{ business_id: biz[0].id, game_id: GAME.id, player_name: "Preview Player", score: SCORE }]);
+  } catch(e) {}
+}
+function copyLink(){ navigator.clipboard.writeText(location.href).then(function(){ say("✅ Play link copied."); }); }
+function shareWhatsApp(){
+  var text = "Play " + (GAME ? GAME.name : "my game") + ": " + location.href;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+}
+async function sendFeedback(){
+  if (!GAME){ say("No game selected."); return; }
+  var name = document.getElementById("fbName").value.trim() || "Player";
+  var text = document.getElementById("fbText").value.trim();
+  var stars = parseInt(document.getElementById("fbStars").value) || 5;
+  if (!text){ say("Please write a little feedback."); return; }
+  const { data: { user } } = await sb.auth.getUser();
+  var bizId = null;
+  if (user){ const { data: biz } = await sb.from("businesses").select("id").eq("auth_user_id", user.id).limit(1); if (biz && biz.length) bizId = biz[0].id; }
+  if (!bizId){ const { data: g } = await sb.from("gadms_games").select("business_id").eq("id", GAME.id).maybeSingle(); if (g) bizId = g.business_id; }
+  const { error } = await sb.from("gadms_reviews").insert([{ business_id: bizId, game_id: GAME.id, player_name: name, stars: stars, text: text, approved: false }]);
+  if (error){ say("❌ " + error.message); return; }
+  document.getElementById("fbText").value = "";
+  say("✅ Thank you! Your feedback was sent to the creator.");
+  await loadFeedback();
+}
+async function loadFeedback(){
+  if (!GAME) return;
+  const { data } = await sb.from("gadms_reviews").select("*").eq("game_id", GAME.id).eq("approved", true).order("created_at", { ascending:false }).limit(10);
+  const box = document.getElementById("fbList");
+  const list = data || [];
+  if (!list.length){ box.innerHTML = '<p class="meta">No public reviews yet. Be the first to play and review!</p>'; return; }
+  box.innerHTML = list.map(function(r){
+    return '<div class="campaign"><b>' + esc(r.player_name || "Player") + '</b> <span class="badge sent">' + "⭐".repeat(r.stars || 5) + '</span><div class="meta">' + esc(r.text || "") + '</div></div>';
+  }).join("");
+}
+init();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a7d4f">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+<title>Monetize — GADMS</title><meta name="description" content="Monetize — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<script src="/lang.js?v=gadms8"></script>
+<script src="/conn.js?v=gadms8"></script>
+<script src="/media.js?v=gadms8"></script>
+<script src="/gadms.js?v=gadms8"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; }
+  .layout { display:flex; min-height:100vh; }
+  .sidebar { width:230px; background:#0a7d4f; color:white; padding:20px 14px; display:flex; flex-direction:column; }
+  .brand { font-size:20px; font-weight:800; text-align:center; margin-bottom:4px; }
+  .brandsub { font-size:12px; text-align:center; opacity:.85; margin-bottom:22px; }
+  .sidebar a { display:block; color:white; text-decoration:none; padding:12px 14px; border-radius:10px; margin:4px 0; font-size:15px; font-weight:600; }
+  .sidebar a:hover { background:rgba(255,255,255,.15); }
+  .sidebar a.active { background:white; color:#0a7d4f; }
+  .sidebar .spacer { flex:1; }
+  .logout { width:100%; padding:12px; background:transparent; color:white; border:2px solid white; border-radius:10px; font-size:15px; cursor:pointer; }
+  .logout:hover { background:rgba(255,255,255,.15); }
+  .main { flex:1; padding:24px; max-width:950px; margin:0 auto; width:100%; }
+  .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+  h1 { color:#0a7d4f; margin:0; font-size:28px; }
+  .topbar select { padding:10px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+  .panel { background:white; border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
+  .panel h3 { color:#0a7d4f; margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .stat { flex:1 1 150px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid #0a7d4f; text-align:center; }
+  .stat b { display:block; font-size:26px; color:#0a7d4f; }
+  .stat span { font-size:14px; color:#555; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .actions a { flex:1 1 180px; text-align:center; padding:14px; background:#0a7d4f; color:white; border-radius:10px; text-decoration:none; font-size:16px; font-weight:bold; }
+  .actions a:hover { background:#096b43; }
+  .campaign { border:1px solid #e0e0e0; border-radius:10px; padding:14px; margin:8px 0; background:#fafafa; }
+  .campaign b { color:#0a7d4f; font-size:16px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold; }
+  .badge.draft { background:#f5f5f5; color:#666; border:1px solid #999; }
+  .badge.queued { background:#fff8e1; color:#f57f17; border:1px solid #f57f17; }
+  .badge.sent { background:#e8f6ef; color:#0a7d4f; border:1px solid #0a7d4f; }
+  .badge.scheduled { background:#e3f2fd; color:#1565c0; border:1px solid #1565c0; }
+  .badge.paused { background:#ffebee; color:#c62828; border:1px solid #c62828; }
+  .prevnext { display:flex; justify-content:space-between; margin-top:10px; }
+  .prevnext a, .prevnext span { padding:10px 16px; border:2px solid #0a7d4f; border-radius:10px; color:#0a7d4f; text-decoration:none; font-weight:bold; background:white; }
+  .prevnext span { opacity:.4; }
+  #msg { font-weight:bold; color:#0a7d4f; }
+  .empty { text-align:center; color:#777; padding:18px; }
+  .meta { color:#555; font-size:14px; line-height:1.6; }
+  @media (max-width: 760px) {
+    .layout { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px; }
+    .brand, .brandsub { width:100%; }
+    .sidebar a { flex:1 1 30%; text-align:center; padding:10px 6px; font-size:14px; }
+    .sidebar .spacer { display:none; }
+    .logout { flex:1 1 30%; padding:10px 6px; font-size:14px; }
+    .main { padding:16px; }
+  }
+</style>
+<script>
+// Theme flash fix — apply saved colours BEFORE the page paints (no wait)
+try{
+  var _t = JSON.parse(localStorage.getItem('lm_theme') || '{}');
+  function _lum(h){try{h=String(h).replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}catch(e){return 0;}}
+  function _on(h){return _lum(h)>0.25?'#1a1a1a':'#ffffff';}
+  function _ink(h){return _lum(h)>0.25?'#1a1a1a':h;}
+  if (_t.color){
+    var _css = 'body{background:linear-gradient(135deg,'+(_t.bg1||'#e8f5ee')+','+(_t.bg2||'#ffffff')+' 60%,'+(_t.bg1||'#e8f5ee')+')!important} '
+      + '.sidebar{background:'+(_t.sidebar||_t.color)+'!important} '
+      + 'h1,h2,h3{color:'+(_t.heading||_t.color)+'!important} button{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.stat{border-top:4px solid '+(_t.button||_t.color)+'!important} .stat b{color:'+(_t.button||_t.color)+'!important} '
+      + '.topbar{background:'+(_t.sidebar||_t.color)+'!important} .hero,.cta{background:linear-gradient(135deg,'+_t.color+','+_t.color+')!important} '
+      + '.hero h1,.hero h2,.cta h1,.cta h2{color:#ffffff!important} .btn.green,.stepnum{background:'+(_t.button||_t.color)+'!important} .btn.white{color:'+(_t.button||_t.color)+'!important} '
+      + '.refreshbtn,.toolbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.prevnext a{color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} .link{color:'+(_t.button||_t.color)+'!important} .barfill{background:'+(_t.button||_t.color)+'!important} '
+      + 'input:focus,select:focus,textarea:focus{outline-color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'summary,.campaign b,.row b,.cell b{color:'+(_t.heading||_t.color)+'!important} '
+      + '.tabs button,.toggle button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + 'button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:#ffffff!important} '
+      + '.chip{background:'+(_t.bg1||'#e8f5ee')+'!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn,.rejectbtn,.pausebtn,.cancelbtn,.danger{background:#ffffff!important} '
+      + '.linkbtn,.svc a.btn{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + '.styleBtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.styleBtn.on{background:'+(_t.button||_t.color)+'!important;color:#ffffff!important} '
+      + 'button[onclick="resetTheme()"]{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.resumebtn{color:#1565c0!important}.rejectbtn,.pausebtn,.cancelbtn,.danger{color:#c62828!important} '
+      + '.btn.ghost,.varbtn{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border:2px solid '+(_t.button||_t.color)+'!important} '
+      + '.sb-chips button{background:#ffffff!important;color:'+(_t.button||_t.color)+'!important;border-color:'+(_t.button||_t.color)+'!important} '
+      + '.sb-head button{background:transparent!important} '
+      + 'button{color:'+_on(_t.button||_t.color)+'!important} '
+      + '.tabs button,.toggle button,.styleBtn,.btn.ghost,.varbtn,.sb-chips button,.refreshbtn,.toolbtn,button[onclick="resetTheme()"],.prevnext a,.link,.stat b,.btn.white{color:'+_ink(_t.button||_t.color)+'!important} '
+      + '.tabs button.active,.toggle button.on,.styleBtn.on,.linkbtn,.svc a.btn,.actions a,.btn.green,.stepnum,.sb-head button,button[id^="tab_"]:not(.tab-off),button[id^="reptab_"]:not(.tab-off){color:'+_on(_t.button||_t.color)+'!important} '
+      + 'h1,h2,h3,summary,.campaign b,.row b,.cell b{color:'+_ink(_t.heading||_t.color)+'!important} '
+      + '.hero,.cta,.hero h1,.hero h2,.cta h1,.cta h2{color:'+_on(_t.color)+'!important} '
+      + '.chip{color:'+(_lum(_t.bg1||'#e8f5ee')>0.25?_ink(_t.button||_t.color):'#ffffff')+'!important} '
+      + '.sidebar a,.brand,.logout,.topbar a,.topbar h1,.topbar h2,.topbar h3{color:'+_on(_t.sidebar||_t.color)+'!important} '
+      + '.sidebar a.active{background:#ffffff!important;color:'+_ink(_t.sidebar||_t.color)+'!important} '
+      + '.logout{border-color:'+_on(_t.sidebar||_t.color)+'!important}';
+    var _st = document.createElement('style');
+    _st.textContent = _css;
+    document.head.appendChild(_st);
+    var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.content = _t.color;
+  }
+}catch(e){}
+</script>
+<style>
+/* Mobile-friendly overrides */
+img,video{max-width:100%;height:auto}
+@media (max-width:760px){
+  .layout{flex-direction:column!important}
+  .sidebar{width:100%!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;align-items:center!important;padding:10px!important;gap:6px;position:sticky;top:0;z-index:900;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .brand{width:auto!important;flex:0 0 auto;font-size:16px!important;margin:0 4px 0 0!important;white-space:nowrap}
+  .brandsub{display:none!important}
+  .sidebar a{flex:0 0 auto!important;white-space:nowrap;padding:9px 12px!important;font-size:14px!important;margin:0!important}
+  .sidebar .spacer{display:none!important}
+  .logout{flex:0 0 auto!important;width:auto!important;padding:9px 12px!important;font-size:14px!important;white-space:nowrap}
+  .main{padding:14px!important}
+  .panel{padding:16px!important}
+  h1{font-size:24px!important}
+  input,select,textarea{font-size:16px!important}
+  button{min-height:44px}
+  .addrow input,.addrow select{flex:1 1 100%!important}
+  .card{margin:16px 12px!important;padding:22px!important}
+  .stats{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+}
+</style>
+<link rel="preconnect" href="https://knobvpnvbvdgogkmldby.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://knobvpnvbvdgogkmldby.supabase.co">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<style id="logo-polish">
+img[src*="s2/favicons"]{object-fit:contain!important;flex:0 0 auto!important;vertical-align:middle}
+button:has(>img[src*="s2/favicons"]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.2!important}
+button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!important;border-radius:5px!important}
+.acct-chip{display:inline-flex!important;align-items:center!important;gap:7px!important;line-height:1.2!important}
+.acct-chip img{width:18px!important;height:18px!important;border-radius:4px!important}
+.logo-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;height:100%}
+.logo-card>img[src*="s2/favicons"]{width:48px!important;height:48px!important;border-radius:12px!important;margin-bottom:4px!important}
+.logo-card p{flex:1}
+.card .icon{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:56px!important;margin-bottom:10px!important}
+.card .icon img[src*="s2/favicons"]{border-radius:10px!important}
+h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
+label img[src*="s2/favicons"]{vertical-align:-3px!important}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">Branleash</div>
+    <div class="brandsub">🎮 GADMS by Branleash<br>Business, On Your Command.</div>
+    <a href="/dashboard.html" data-i18n="nav_dashboard">🏠 Dashboard</a>
+    <a href="/command.html">🎯 Command Center</a>
+    <a href="/composer.html" data-i18n="nav_composer">🎮 Design — AI Game Designer</a>
+    <a href="/campaigns.html" data-i18n="nav_campaigns">🧱 Build — My Games</a>
+    <a href="/approvals.html" data-i18n="nav_approvals">🧪 Test — Playtests</a>
+    <a href="/channels.html" data-i18n="nav_channels">🚀 Publish — Stores & Web</a>
+    <a href="/subscription.html" class="active" data-i18n="nav_subscription">💰 Monetize — Plans & Earnings</a>
+    <a href="/reports.html" data-i18n="nav_reports">🕹️ Manage — Analytics</a>
+    <a href="/planner.html" data-i18n="nav_planner">📣 Market — Launch Kit</a>
+    <a href="/contacts.html" data-i18n="nav_contacts">👥 Players & Playtesters</a>
+    <a href="/inbox.html" data-i18n="nav_inbox">💬 Player Support</a>
+    <a href="/social_inbox.html" data-i18n="nav_social_inbox">💬 Community Inbox</a>
+    <a href="/reviews.html" data-i18n="nav_reviews">⭐ Player Reviews</a>
+    <a href="/integrations.html" data-i18n="nav_integrations">🔌 Integrations</a>
+    <a href="/services.html" data-i18n="nav_services">🛒 Services & AI Credits</a>
+    <a href="/checkout.html" data-i18n="nav_checkout">🧾 Checkout</a>
+    <a href="/team.html" data-i18n="nav_team">👥 Studio Team</a>
+    <a href="/agency.html" data-i18n="nav_agency">🏢 Studio & Partners</a>
+    <a href="/projects.html">🎮 Projects</a>
+    <a href="/play.html">▶️ Play Templates</a>
+    <a href="/apps.html">📱 App Builder</a>
+    <a href="/builder.html">🧱 Level Builder</a>
+    <a href="/assets.html">📁 Asset Library</a>
+    <a href="/characters.html">🧍 Characters & Story</a>
+    <a href="/graphics.html">🎨 Graphics Studio</a>
+    <a href="/collab.html">🤝 Team Collaboration</a>
+    <a href="/builds.html">📦 Builds & Testing</a>
+    <a href="/publishing.html">🚀 Publishing & Stores</a>
+    <a href="/monetisation.html">💰 Monetisation</a>
+    <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
+    <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
+    <button class="logout" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>💰 Monetize — Plans & Earnings</h1>
+      <select id="langSelect" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="fa">فارسی (Persian)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="tr">Türkçe</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="zh">中文 (Mandarin)</option>
+        <option value="ru">Русский</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+    <p id="welcome" style="color:#555;"></p>
+
+    <div class="panel">
+      <h3>💰 Monetize — Plans & Earnings</h3>
+      <p class="meta">One subscription = one studio. Change or cancel anytime. Prices in USD, set by the owner in Owner Panel — never hard-coded.</p>
+      <div class="stats">
+        <div class="stat"><b id="priceBase">—</b><span>Base / month</span></div>
+        <div class="stat"><b id="priceAdvance">—</b><span>Advance / month</span></div>
+        <div class="stat"><b id="pricePro">—</b><span>Pro / month</span></div>
+        <div class="stat"><b id="revTotal">$0</b><span>💵 Total Game Revenue</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
+          <h3 style="margin-top:0;">Base</h3>
+          <p class="meta">Beginners, hobbyists. Templates, visual builder, web publish, basic AI, analytics, 1 game.</p>
+          <button onclick="selectPlan('base')" style="width:auto;">Choose Base</button>
+        </div>
+        <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
+          <h3 style="margin-top:0;">Advance</h3>
+          <p class="meta">Indie creators, brands. + Android publish, ads / in-app purchases, economy designer, live events, marketing kit, more games.</p>
+          <button onclick="selectPlan('advance')" style="width:auto;">Choose Advance</button>
+        </div>
+        <div style="flex:1;min-width:200px;background:#f4faf6;border:1px solid #d7e9dd;border-radius:14px;padding:16px;">
+          <h3 style="margin-top:0;">Pro</h3>
+          <p class="meta">Studios, teams. + Team seats, code mode, multiplayer, A/B testing, API / webhooks, priority AI.</p>
+          <button onclick="selectPlan('pro')" style="width:auto;">Choose Pro</button>
+        </div>
+      </div>
+      <p class="meta">Free trial: 14 days, limited features, card required, publishing / monetization locked, tiny AI cap — same trial pattern as Branleash.</p>
+    </div>
+    <div class="panel">
+      <h3>🛒 In-App Purchases — your game shop</h3>
+      <p class="meta">Coins, skins, levels, remove-ads, subscriptions, starter packs, seasonal offers.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="iapGame" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
+        <input id="iapName" placeholder="Item name (e.g. 100 Coins)" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <input id="iapPrice" type="number" step="0.01" placeholder="Price $" style="width:110px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <select id="iapType" style="padding:11px;border:1px solid #ccc;border-radius:8px;">
+          <option>Coins</option><option>Skin</option><option>Level pack</option><option>Remove ads</option><option>Subscription</option><option>Starter pack</option>
+        </select>
+        <button onclick="addIAP()" style="width:auto;">➕ Add Item</button>
+      </div>
+      <div id="iapList" style="margin-top:10px;"></div>
+    </div>
+    <div class="panel">
+      <h3>💱 Economy Designer</h3>
+      <p class="meta">Currencies, earn / spend rates, difficulty curve. The AI balance simulation checks the economy before launch.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="ecoGame" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
+        <input id="ecoCoins" type="number" placeholder="Coins earned per level" style="flex:1;min-width:150px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <input id="ecoSpend" type="number" placeholder="Coins spent per upgrade" style="flex:1;min-width:150px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <button onclick="saveEconomy()" style="width:auto;">💾 Save Economy</button>
+      </div>
+      <div id="ecoList" style="margin-top:10px;"></div>
+    </div>
+    <div class="panel">
+      <h3>🧮 Full Calculation — before you publish</h3>
+      <p class="meta">Store fees, ad / in-app purchase assumptions, GADMS charges, wallet balance — confirm, then launch. Same locked pattern as Branleash campaigns.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="calcGame" style="flex:1;min-width:160px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
+        <input id="calcRevenue" type="number" step="0.01" placeholder="Expected monthly revenue $" style="flex:1;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;">
+        <button onclick="calcAll()" style="width:auto;">🧮 Calculate</button>
+      </div>
+      <div id="calcBox" style="margin-top:12px;line-height:2;"></div>
+      <p class="meta">A revenue-share option (a small share on game revenue instead of a higher subscription) is the owner's decision — shown clearly before publishing, never hidden.</p>
+    </div>
+    <div class="panel">
+      <h3>📈 Revenue Reports</h3>
+      <div id="revList"></div>
+    </div>
+    <p id="msg"></p>
+    <div class="prevnext">
+      <a href="/channels.html">← Previous</a>
+      <a href="/reports.html">Next →</a>
+    </div>
+  </div>
+</div>
+<script src="/support.js?v=gadms8"></script>
+<script>
+
+const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
+const KEY_ = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+const sb = window.supabase.createClient(URL_, KEY_);
+let myBusiness = null;
+function say(t){ var e = document.getElementById("msg"); if (e) e.innerText = t; }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function setLang(l){ localStorage.setItem("lang", l); location.reload(); }
+function logout(){ sb.auth.signOut().then(function(){ location.href = "/index.html"; }); }
+function money(n){ return "$" + (parseFloat(n) || 0).toFixed(2); }
+function isTableMissing(err){ if (!err) return false; var m = String(err.message || err.code || ""); return err.code === "PGRST205" || m.indexOf("does not exist") >= 0 || m.indexOf("Could not find the table") >= 0 || m.indexOf("schema cache") >= 0; }
+function tableMsg(table){ return "Table " + table + " is not set up yet. Run gadms-setup.sql in Supabase SQL Editor, then reload this page."; }
+async function loadBiz(){
+  var ls = document.getElementById("langSelect"); if (ls) ls.value = localStorage.getItem("lang") || "en";
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user){ say("Please sign in first from the main page."); return null; }
+  const { data: mem } = await sb.from("team_members").select("business_id, role").eq("auth_user_id", user.id).maybeSingle();
+  let biz = null;
+  if (mem){ const { data: tb } = await sb.from("businesses").select("*").eq("id", mem.business_id).maybeSingle(); biz = tb ? [tb] : null; }
+  else { const { data: ob } = await sb.from("businesses").select("*").eq("auth_user_id", user.id); biz = ob; }
+  if (!biz || !biz.length){ say("Business profile not found. Please complete your profile on the main page first."); return null; }
+  myBusiness = biz.find(function(x){ return x.id === localStorage.getItem("lm_business_id"); }) || biz[0];
+  return myBusiness;
+}
+function installApp(){ if (window.__gadmsInstall){ window.__gadmsInstall(); } else { say("Use your browser menu: Add to Home Screen / Install App."); } }
+
+let PRICES = { base: null, advance: null, pro: null };
+let WALLET = 0, PUBLISH_FEE = 0;
+async function init(){
+  if (!await loadBiz()) return;
+  WALLET = parseFloat(myBusiness.wallet_balance) || 0;
+  const { data } = await sb.from("settings").select("key,value");
+  (data || []).forEach(function(r){
+    if (r.key === "gadms_base_price_usd") PRICES.base = parseFloat(r.value) || null;
+    if (r.key === "gadms_advance_price_usd") PRICES.advance = parseFloat(r.value) || null;
+    if (r.key === "gadms_pro_price_usd") PRICES.pro = parseFloat(r.value) || null;
+    if (r.key === "gadms_publish_fee_usd") PUBLISH_FEE = parseFloat(r.value) || 0;
+    if (r.key === "subscription_price_usd" && !PRICES.base) PRICES.base = parseFloat(r.value) || null;
+    if (r.key === "advance_price_usd" && !PRICES.advance) PRICES.advance = parseFloat(r.value) || null;
+    if (r.key === "pro_price_usd" && !PRICES.pro) PRICES.pro = parseFloat(r.value) || null;
+  });
+  document.getElementById("priceBase").innerText = PRICES.base != null ? money(PRICES.base) : "Owner sets price";
+  document.getElementById("priceAdvance").innerText = PRICES.advance != null ? money(PRICES.advance) : "Owner sets price";
+  document.getElementById("pricePro").innerText = PRICES.pro != null ? money(PRICES.pro) : "Owner sets price";
+  const { data: games, error } = await sb.from("gadms_games").select("id, name").eq("business_id", myBusiness.id).order("created_at", { ascending:false });
+  if (error){ if (isTableMissing(error)) say(tableMsg("gadms_games")); return; }
+  var opts = (games || []).map(function(g){ return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join("") || '<option value="">No games yet</option>';
+  ["iapGame","ecoGame","calcGame"].forEach(function(id){ document.getElementById(id).innerHTML = opts; });
+  await loadIAP(); await loadEco(); await loadRevenue();
+}
+function selectPlan(plan){ location.href = "/checkout.html?plan=" + plan; }
+async function addIAP(){
+  var gid = document.getElementById("iapGame").value;
+  var name = document.getElementById("iapName").value.trim();
+  var price = parseFloat(document.getElementById("iapPrice").value) || 0;
+  if (!gid || !name){ say("Pick a game and name the item."); return; }
+  const { error } = await sb.from("gadms_iap_items").insert([{ business_id: myBusiness.id, game_id: gid, name: name, price: price, item_type: document.getElementById("iapType").value, status: "active" }]);
+  if (error){ say("❌ " + error.message); return; }
+  document.getElementById("iapName").value = ""; document.getElementById("iapPrice").value = "";
+  say("✅ Item added to your game shop.");
+  await loadIAP();
+}
+async function loadIAP(){
+  const { data, error } = await sb.from("gadms_iap_items").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(20);
+  const box = document.getElementById("iapList");
+  if (error){ if (isTableMissing(error)) box.innerHTML = '<div class="empty">' + tableMsg("gadms_iap_items") + '</div>'; else box.innerHTML = '<div class="empty">No shop items yet.</div>'; return; }
+  const list = data || [];
+  if (!list.length){ box.innerHTML = '<div class="empty">No shop items yet. Add your first item above.</div>'; return; }
+  box.innerHTML = list.map(function(i){
+    return '<div class="campaign"><b>' + esc(i.name) + '</b> <span class="badge draft">' + esc(i.item_type || "") + '</span>' +
+      '<div class="meta">' + esc((i.gadms_games && i.gadms_games.name) || "") + ' • ' + money(i.price) + '</div></div>';
+  }).join("");
+}
+async function saveEconomy(){
+  var gid = document.getElementById("ecoGame").value;
+  if (!gid){ say("Create a game first."); return; }
+  var earn = parseFloat(document.getElementById("ecoCoins").value) || 0;
+  var spend = parseFloat(document.getElementById("ecoSpend").value) || 0;
+  const { data: ex } = await sb.from("gadms_economy").select("id").eq("game_id", gid).maybeSingle();
+  var err = null;
+  if (ex){ var r = await sb.from("gadms_economy").update({ coins_per_level: earn, coins_per_upgrade: spend }).eq("id", ex.id); err = r.error; }
+  else { var r2 = await sb.from("gadms_economy").insert([{ business_id: myBusiness.id, game_id: gid, coins_per_level: earn, coins_per_upgrade: spend, currencies: ["coins"] }]); err = r2.error; }
+  if (err){ say("❌ " + err.message); return; }
+  say("✅ Economy saved. Run the AI balance check on the Playtests page before launch.");
+  await loadEco();
+}
+async function loadEco(){
+  const { data, error } = await sb.from("gadms_economy").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(10);
+  const box = document.getElementById("ecoList");
+  if (error){ if (isTableMissing(error)) box.innerHTML = '<div class="empty">' + tableMsg("gadms_economy") + '</div>'; else box.innerHTML = '<div class="empty">No economy set yet.</div>'; return; }
+  const list = data || [];
+  if (!list.length){ box.innerHTML = '<div class="empty">No economy set yet.</div>'; return; }
+  box.innerHTML = list.map(function(e){
+    return '<div class="campaign"><b>' + esc((e.gadms_games && e.gadms_games.name) || "Game") + '</b>' +
+      '<div class="meta">Coins per level: ' + (e.coins_per_level || 0) + ' • Coins per upgrade: ' + (e.coins_per_upgrade || 0) + '</div></div>';
+  }).join("");
+}
+function calcAll(){
+  var rev = parseFloat(document.getElementById("calcRevenue").value) || 0;
+  var storeFee = rev * 0.30;
+  var gadmsFee = PUBLISH_FEE;
+  var after = rev - storeFee - gadmsFee;
+  document.getElementById("calcBox").innerHTML =
+    '<div>Expected monthly revenue: <b>' + money(rev) + '</b></div>' +
+    '<div>Store fee (30%): <b>−' + money(storeFee) + '</b></div>' +
+    '<div>GADMS publish fee: <b>−' + money(gadmsFee) + '</b></div>' +
+    '<div>Wallet balance: <b>' + money(WALLET) + '</b></div>' +
+    '<div style="border-top:2px solid #0a7d4f;padding-top:6px;">You keep (before tax): <b>' + money(after) + '</b></div>' +
+    '<p class="meta">This is an estimate. Real revenue depends on players, prices and store rules. Confirm only when you are happy — nothing is charged from an estimate.</p>';
+  say("✅ Calculation ready. Review it before you publish.");
+}
+async function loadRevenue(){
+  const { data, error } = await sb.from("gadms_revenue").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(20);
+  const box = document.getElementById("revList");
+  if (error){ if (isTableMissing(error)) box.innerHTML = '<div class="empty">' + tableMsg("gadms_revenue") + '</div>'; else box.innerHTML = '<div class="empty">No revenue recorded yet.</div>'; return; }
+  const list = data || [];
+  var total = list.reduce(function(s, r){ return s + (parseFloat(r.amount) || 0); }, 0);
+  document.getElementById("revTotal").innerText = money(total);
+  if (!list.length){ box.innerHTML = '<div class="empty">No revenue recorded yet. Revenue appears here after players buy or watch ads (live when the payment processor and ad accounts are connected).</div>'; return; }
+  box.innerHTML = list.map(function(r){
+    return '<div class="campaign"><b>' + esc((r.gadms_games && r.gadms_games.name) || "Game") + '</b> <span class="badge sent">' + money(r.amount) + '</span>' +
+      '<div class="meta">Source: ' + esc(r.source || "-") + ' • ' + new Date(r.created_at).toLocaleDateString() + '</div></div>';
+  }).join("");
+}
+init();
+
+</script>
+</body>
+</html>
