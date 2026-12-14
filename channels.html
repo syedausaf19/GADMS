@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv12"><link rel="icon" href="/favicon.ico?v=gadmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v12"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv14"><link rel="icon" href="/favicon.ico?v=gadmsv14" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v14"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v14"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v14"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Publish — GADMS</title><meta name="description" content="Publish — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms9"></script>
-<script src="/conn.js?v=gadms9"></script>
-<script src="/media.js?v=gadms9"></script>
-<script src="/gadms.js?v=gadms9"></script>
+<script src="/lang.js?v=gadms14"></script>
+<script src="/conn.js?v=gadms14"></script>
+<script src="/media.js?v=gadms14"></script>
+<script src="/gadms.js?v=gadms14"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
-</head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms14">
+<script src="/owner-theme.js?v=gadms14"></script></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -185,6 +185,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     <a href="/publishing.html">🚀 Publishing & Stores</a>
     <a href="/monetisation.html">💰 Monetisation</a>
     <a href="/ai-tools.html">🤖 AI Game Tools</a>
+    <a href="/licence.html">🎫 Licence &amp; White-Label</a>
     <a href="/guide.html" data-i18n="nav_guide">📖 User Guide</a>
     <a href="/faq.html" data-i18n="nav_faq">❓ FAQs</a>
     <button type="button" class="logout" onclick="logout()" data-i18n="logout">Logout</button>
@@ -219,8 +220,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <select id="pubGame" style="flex:1;min-width:180px;padding:11px;border:1px solid #ccc;border-radius:8px;"></select>
         <select id="pubStore" style="flex:1;min-width:150px;padding:11px;border:1px solid #ccc;border-radius:8px;">
-          <option value="web">🌐 Web Link</option><option value="android">🤖 Google Play (Android)</option>
-          <option value="ios">🍎 App Store (iOS)</option><option value="pc">💻 PC / Web</option>
+          <option value="web">🌐 Web Preview Link — Free</option><option value="android">🤖 Google Play (Android) — Coming Soon</option>
+          <option value="ios">🍎 App Store (iOS) — Coming Soon</option><option value="pc">💻 PC / Web</option>
         </select>
         <button type="button" onclick="publishGame()" style="width:auto;">🚀 Publish</button>
       </div>
@@ -252,7 +253,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms9"></script>
+<script src="/support.js?v=gadms14"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -293,20 +294,24 @@ async function init(){
   await loadPublishes();
 }
 function webLink(gameId){ return location.origin + "/preview.html?game=" + gameId; }
+var _pubBusy=false;
 async function publishGame(){
+  if(_pubBusy) return; _pubBusy=true; setTimeout(function(){_pubBusy=false;},4000);
   var gid = document.getElementById("pubGame").value;
   var store = document.getElementById("pubStore").value;
   if (!gid){ say("Create a game first."); return; }
   var g = GAMES.find(function(x){ return x.id === gid; });
+  var _calc = (store === "web") ? "Web preview link: Free. Wallet balance unchanged." : (store + " store publishing: Coming Soon — this saves a pending request only. No charge today; full calculation (store fee + credits, balance before/after) is shown for your approval before any real submission.");
+  if(!confirm("Publish — full calculation\n" + _calc + "\n\nApprove and continue?")){ _pubBusy=false; return; }
   var status = (store === "web") ? "live" : "pending";
   const { error } = await sb.from("gadms_publishes").insert([{ business_id: myBusiness.id, game_id: gid, store: store, status: status, listing_url: store === "web" ? webLink(gid) : null }]);
   if (error){ say("❌ " + error.message); return; }
   if (store === "web"){
     await sb.from("gadms_games").update({ status: "published" }).eq("id", gid);
-    document.getElementById("qrBox").innerHTML = '<p class="meta">✅ Web link live: <b>' + esc(webLink(gid)) + '</b></p>' +
+    document.getElementById("qrBox").innerHTML = '<p class="meta">✅ Web preview link (free): <b>' + esc(webLink(gid)) + '</b></p>' +
       '<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(webLink(gid)) + '" alt="QR code" style="width:180px;height:180px;background:#fff;padding:8px;border-radius:10px;">' +
       '<p class="meta">Share the link or QR code anywhere — players open it in the browser, no install needed.</p>';
-    say("✅ Web publish live! Share the link or QR code.");
+    say("✅ Web preview link ready — free. Share the link or QR code.");
   } else {
     say("✅ " + store + " publish request saved as pending — finish the checklist, then submit to the store when the store account is ready.");
   }
@@ -332,6 +337,6 @@ async function loadPublishes(){
 init();
 
 </script>
-<script src="/gadms-ui.js?v=gadms9" defer></script>
-<script src="branleash-hub.js" defer></script></body>
+<script src="/gadms-ui.js?v=gadms14" defer></script>
+<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms14"></script></body>
 </html>

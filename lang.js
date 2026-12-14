@@ -6226,7 +6226,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms8";
+  sc.src = "dict-" + lang + ".js?v=gadms14";
   sc.onload = function(){ apply(); var n = 0; var iv = setInterval(function(){ apply(); if (++n > 20) clearInterval(iv); }, 500); var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(apply, 400); }); obs.observe(document.body, { childList: true, subtree: true }); };
   document.head.appendChild(sc);
 })();

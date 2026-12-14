@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv12"><link rel="icon" href="/favicon.ico?v=gadmsv12" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v12"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v12"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v12"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv14"><link rel="icon" href="/favicon.ico?v=gadmsv14" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v14"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v14"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v14"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
@@ -125,8 +125,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms9">
-</head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms14">
+<script src="/owner-theme.js?v=gadms14"></script></head>
 <body>
 <div class="card">
   <div class="lang">
@@ -1472,7 +1472,7 @@ sb.auth.getSession().then(({ data }) => {
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms9"></script>
+<script src="/support.js?v=gadms14"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1504,11 +1504,11 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
       const tabs = [["Dashboard","dashboard"],["Players & Playtesters","contacts"],["My Games","campaigns"],["AI Game Designer","composer"],["Player Support","inbox"],["Analytics & Revenue","reports"],["Publish — Stores & Web","channels"],["Market — Launch Kit","planner"],["Playtests & Approvals","approvals"],["Community Inbox","social_inbox"],["Integrations","integrations"],["Player Reviews","reviews"],["Services & AI Credits","services"],["Studio Team","team"],["Studio & Partners","agency"],["Monetise — Plans & Earnings","subscription"],["Checkout","checkout"],["User Guide","guide"],["FAQs","faq"],["Cart","cart"]];
       const ov = document.createElement("div"); ov.id = "lmSearch";
       ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:60px 16px";
-      ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Tab ya feature dhundein..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
+      ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:480px;width:100%;padding:16px;color:#222"><input id="lmSearchIn" placeholder="🔍 Search tab or feature..." style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px"><div id="lmSearchList" style="margin-top:10px;max-height:320px;overflow:auto"></div></div>';
       document.body.appendChild(ov);
       const render = q => {
         document.getElementById("lmSearchList").innerHTML = tabs.filter(t => t[0].toLowerCase().includes(q.toLowerCase()))
-          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:#222;text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:#888;padding:10px">Kuch nahi mila.</p>';
+          .map(t => '<a href="/' + t[1] + '.html" style="display:block;padding:11px 12px;border-radius:8px;color:#222;text-decoration:none;font-weight:600">' + t[0] + '</a>').join("") || '<p style="color:#888;padding:10px">Nothing found.</p>';
       };
       render("");
       const inp = document.getElementById("lmSearchIn"); inp.focus();
@@ -1567,7 +1567,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms9"></script>
-<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms9" defer></script>
-<script src="branleash-hub.js" defer></script></body>
+<script src="lang.js?v=gadms14"></script>
+<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms14" defer></script>
+<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms14"></script></body>
 </html>
