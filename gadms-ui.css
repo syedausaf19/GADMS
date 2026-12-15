@@ -2,9 +2,9 @@
    Design: deep-green Branleash identity, soft depth, one clear job per screen,
    icons first, compact sidebar that fits one screen, honest price badges. */
 :root{
-  --g-green:#0a7d4f; --g-green-d:#065f3c; --g-green-dd:#043d27;
-  --g-ink:#12211a; --g-muted:#52655b; --g-line:#dce8e0; --g-bg:#eef5f1;
-  --g-card:#ffffff; --g-radius:16px;
+  --g-green:var(--brand,#0a7d4f); --g-green-d:var(--brand-dark,#065f3c); --g-green-dd:#043d27;
+  --g-ink:#12211a; --g-muted:#52655b; --g-line:#dce8e0; --g-bg:var(--brand-bg1,#eef5f1);
+  --g-card:var(--brand-card,#ffffff); --g-radius:16px;
   --g-shadow:0 1px 2px rgba(6,60,40,.05),0 10px 30px -12px rgba(6,60,40,.18);
   --g-shadow-lg:0 2px 4px rgba(6,60,40,.06),0 24px 48px -16px rgba(6,60,40,.28);
 }

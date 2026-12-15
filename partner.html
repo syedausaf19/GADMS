@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv16"><link rel="icon" href="/favicon.ico?v=gadmsv16" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v16"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v16"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v16"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv17"><link rel="icon" href="/favicon.ico?v=gadmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v17"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
@@ -11,39 +11,39 @@
   * { box-sizing: border-box; }
   body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; }
   .wrap { max-width:1000px; margin:0 auto; padding:24px; }
-  .topbar { background:#0a7d4f; color:white; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+  .topbar { background:var(--brand,#0a7d4f); color:white; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
   .topbar .logo { font-size:21px; font-weight:800; }
   .logout { padding:10px 18px; background:transparent; color:white; border:2px solid white; border-radius:10px; font-weight:bold; cursor:pointer; }
-  h1 { color:#0a7d4f; margin:0 0 16px 0; font-size:28px; }
+  h1 { color:var(--brand,#0a7d4f); margin:0 0 16px 0; font-size:28px; }
   .card { background:white; border-radius:16px; box-shadow:0 8px 30px rgba(10,125,79,.18); max-width:480px; margin:20px auto; padding:28px; }
   .card h1 { text-align:center; font-size:26px; }
   .sub { text-align:center; color:#555; margin-bottom:18px; line-height:1.5; }
   .tabs { display:flex; gap:8px; margin-bottom:16px; }
-  .tabs button { flex:1; padding:12px; border:2px solid #0a7d4f; background:white; color:#0a7d4f; border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer; }
-  .tabs button.active { background:#0a7d4f; color:white; }
+  .tabs button { flex:1; padding:12px; border:2px solid var(--brand,#0a7d4f); background:white; color:var(--brand,#0a7d4f); border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer; }
+  .tabs button.active { background:var(--brand,#0a7d4f); color:white; }
   .benefits { background:#e8f6ef; border-radius:10px; padding:12px 16px; line-height:1.9; font-size:15px; margin-bottom:14px; }
   .panel { background:white; border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
-  .panel h3 { color:#0a7d4f; margin-top:0; }
+  .panel h3 { color:var(--brand,#0a7d4f); margin-top:0; }
   .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
-  .stat { flex:1 1 180px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid #0a7d4f; text-align:center; }
-  .stat b { display:block; font-size:28px; color:#0a7d4f; }
+  .stat { flex:1 1 180px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid var(--brand,#0a7d4f); text-align:center; }
+  .stat b { display:block; font-size:28px; color:var(--brand,#0a7d4f); }
   .stat span { font-size:14px; color:#555; }
   .codebox { background:#e8f6ef; border:2px dashed #0a7d4f; border-radius:12px; padding:16px; text-align:center; }
-  .codebox .code { font-size:28px; font-weight:800; color:#0a7d4f; letter-spacing:2px; }
+  .codebox .code { font-size:28px; font-weight:800; color:var(--brand,#0a7d4f); letter-spacing:2px; }
   .biz { border:1px solid #e0e0e0; border-radius:10px; padding:12px; margin:8px 0; background:#fafafa; font-size:14px; line-height:1.6; }
-  .biz b { color:#0a7d4f; }
+  .biz b { color:var(--brand,#0a7d4f); }
   input { width:100%; padding:12px; margin:7px 0; border:1px solid #ccc; border-radius:8px; font-size:16px; }
-  input:focus { outline:2px solid #0a7d4f; border-color:#0a7d4f; }
-  .mainbtn { width:100%; padding:14px; background:#0a7d4f; color:white; border:none; border-radius:10px; font-size:17px; font-weight:bold; cursor:pointer; margin-top:10px; }
+  input:focus { outline:2px solid var(--brand,#0a7d4f); border-color:var(--brand,#0a7d4f); }
+  .mainbtn { width:100%; padding:14px; background:var(--brand,#0a7d4f); color:white; border:none; border-radius:10px; font-size:17px; font-weight:bold; cursor:pointer; margin-top:10px; }
   .mainbtn:hover { background:#096b43; }
   .terms { font-size:14px; margin:10px 0; display:block; }
   .strength { height:8px; border-radius:4px; background:#eee; margin:4px 0 8px 0; overflow:hidden; }
   .strengthfill { height:100%; width:0%; transition:width .3s; }
   .strengthtext { font-size:13px; color:#777; }
-  #msg { font-weight:bold; color:#0a7d4f; text-align:center; }
+  #msg { font-weight:bold; color:var(--brand,#0a7d4f); text-align:center; }
   .empty { text-align:center; color:#777; padding:18px; }
   .backlink { text-align:center; margin-top:14px; }
-  .backlink a { color:#0a7d4f; font-weight:bold; text-decoration:none; }
+  .backlink a { color:var(--brand,#0a7d4f); font-weight:bold; text-decoration:none; }
 </style>
 <script>
 // Theme flash fix — apply saved colours BEFORE the page paints (no wait)
@@ -132,8 +132,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms16">
-<script src="/owner-theme.js?v=gadms16"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms17">
+<script src="/owner-theme.js?v=gadms17"></script></head>
 <body>
 <div class="wrap">
   <div class="topbar">
@@ -209,7 +209,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <p>Download a detail file (CSV/Excel) of your customers, sales and commission.</p>
       <button type="button" class="mainbtn" onclick="exportCsv()">⬇️ Download My Earnings File (CSV)</button>
     </div>
-    <p id="msg2" style="font-weight:bold;color:#0a7d4f;text-align:center;"></p>
+    <p id="msg2" style="font-weight:bold;color:var(--brand,#0a7d4f);text-align:center;"></p>
   </div>
 </div>
 <script>
@@ -408,7 +408,7 @@ loadPartner();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms16"></script>
+<script src="/support.js?v=gadms17"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -494,7 +494,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
       const block = (icon, title, text) => {
         const ov = document.createElement("div");
         ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px";
-        ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:30px;text-align:center;color:#222"><div style="font-size:44px">' + icon + '</div><h2 style="margin:10px 0">' + title + '</h2><p style="color:#555;line-height:1.6">' + text + '</p><a href="/dashboard.html" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;text-decoration:none">Dashboard</a></div>';
+        ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:30px;text-align:center;color:#222"><div style="font-size:44px">' + icon + '</div><h2 style="margin:10px 0">' + title + '</h2><p style="color:#555;line-height:1.6">' + text + '</p><a href="/dashboard.html" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:10px;background:var(--brand,#0a7d4f);color:#fff;font-weight:bold;text-decoration:none">Dashboard</a></div>';
         document.body.appendChild(ov);
       };
       if (suspended && page !== "dashboard") block("⏸️", "Account Paused", "Your account is temporarily paused by the owner. Please contact support to reactivate.");
@@ -503,7 +503,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms16"></script>
-<script src="/gadms-ui.js?v=gadms16" defer></script>
-<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms16"></script><p style="text-align:center;padding:18px"><a href="/licence.html">🎫 Licence &amp; White-Label — Direct · Branleash Pack (all 5) · Agency White-Label · Unlimited team</a></p></body>
+<script src="lang.js?v=gadms17"></script>
+<script src="/gadms-ui.js?v=gadms17" defer></script>
+<script src="branleash-hub.js?v=gadms17" defer></script><script src="/micro-fix.js?v=gadms17"></script><p style="text-align:center;padding:18px"><a href="/licence.html">🎫 Licence &amp; White-Label — Direct · Branleash Pack (all 5) · Agency White-Label · Unlimited team</a></p></body>
 </html>

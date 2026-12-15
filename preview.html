@@ -1,54 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv16"><link rel="icon" href="/favicon.ico?v=gadmsv16" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v16"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v16"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v16"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv17"><link rel="icon" href="/favicon.ico?v=gadmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v17"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Game Preview — GADMS</title><meta name="description" content="Game Preview — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms16"></script>
-<script src="/conn.js?v=gadms16"></script>
-<script src="/media.js?v=gadms16"></script>
-<script src="/gadms.js?v=gadms16"></script>
+<script src="/lang.js?v=gadms17"></script>
+<script src="/conn.js?v=gadms17"></script>
+<script src="/media.js?v=gadms17"></script>
+<script src="/gadms.js?v=gadms17"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
   body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; }
   .layout { display:flex; min-height:100vh; }
-  .sidebar { width:230px; background:#0a7d4f; color:white; padding:20px 14px; display:flex; flex-direction:column; }
+  .sidebar { width:230px; background:var(--brand,#0a7d4f); color:white; padding:20px 14px; display:flex; flex-direction:column; }
   .brand { font-size:20px; font-weight:800; text-align:center; margin-bottom:4px; }
   .brandsub { font-size:12px; text-align:center; opacity:.85; margin-bottom:22px; }
   .sidebar a { display:block; color:white; text-decoration:none; padding:12px 14px; border-radius:10px; margin:4px 0; font-size:15px; font-weight:600; }
   .sidebar a:hover { background:rgba(255,255,255,.15); }
-  .sidebar a.active { background:white; color:#0a7d4f; }
+  .sidebar a.active { background:white; color:var(--brand,#0a7d4f); }
   .sidebar .spacer { flex:1; }
   .logout { width:100%; padding:12px; background:transparent; color:white; border:2px solid white; border-radius:10px; font-size:15px; cursor:pointer; }
   .logout:hover { background:rgba(255,255,255,.15); }
   .main { flex:1; padding:24px; max-width:950px; margin:0 auto; width:100%; }
   .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
-  h1 { color:#0a7d4f; margin:0; font-size:28px; }
+  h1 { color:var(--brand,#0a7d4f); margin:0; font-size:28px; }
   .topbar select { padding:10px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
   .panel { background:white; border-radius:14px; padding:20px; box-shadow:0 4px 18px rgba(10,125,79,.12); margin-bottom:20px; }
-  .panel h3 { color:#0a7d4f; margin-top:0; }
+  .panel h3 { color:var(--brand,#0a7d4f); margin-top:0; }
   .stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
-  .stat { flex:1 1 150px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid #0a7d4f; text-align:center; }
-  .stat b { display:block; font-size:26px; color:#0a7d4f; }
+  .stat { flex:1 1 150px; background:white; border-radius:14px; padding:18px; box-shadow:0 4px 18px rgba(10,125,79,.12); border-top:4px solid var(--brand,#0a7d4f); text-align:center; }
+  .stat b { display:block; font-size:26px; color:var(--brand,#0a7d4f); }
   .stat span { font-size:14px; color:#555; }
   .actions { display:flex; flex-wrap:wrap; gap:10px; }
-  .actions a { flex:1 1 180px; text-align:center; padding:14px; background:#0a7d4f; color:white; border-radius:10px; text-decoration:none; font-size:16px; font-weight:bold; }
+  .actions a { flex:1 1 180px; text-align:center; padding:14px; background:var(--brand,#0a7d4f); color:white; border-radius:10px; text-decoration:none; font-size:16px; font-weight:bold; }
   .actions a:hover { background:#096b43; }
   .campaign { border:1px solid #e0e0e0; border-radius:10px; padding:14px; margin:8px 0; background:#fafafa; }
-  .campaign b { color:#0a7d4f; font-size:16px; }
+  .campaign b { color:var(--brand,#0a7d4f); font-size:16px; }
   .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold; }
   .badge.draft { background:#f5f5f5; color:#666; border:1px solid #999; }
   .badge.queued { background:#fff8e1; color:#f57f17; border:1px solid #f57f17; }
-  .badge.sent { background:#e8f6ef; color:#0a7d4f; border:1px solid #0a7d4f; }
+  .badge.sent { background:#e8f6ef; color:var(--brand,#0a7d4f); border:1px solid var(--brand,#0a7d4f); }
   .badge.scheduled { background:#e3f2fd; color:#1565c0; border:1px solid #1565c0; }
   .badge.paused { background:#ffebee; color:#c62828; border:1px solid #c62828; }
   .prevnext { display:flex; justify-content:space-between; margin-top:10px; }
-  .prevnext a, .prevnext span { padding:10px 16px; border:2px solid #0a7d4f; border-radius:10px; color:#0a7d4f; text-decoration:none; font-weight:bold; background:white; }
+  .prevnext a, .prevnext span { padding:10px 16px; border:2px solid var(--brand,#0a7d4f); border-radius:10px; color:var(--brand,#0a7d4f); text-decoration:none; font-weight:bold; background:white; }
   .prevnext span { opacity:.4; }
-  #msg { font-weight:bold; color:#0a7d4f; }
+  #msg { font-weight:bold; color:var(--brand,#0a7d4f); }
   .empty { text-align:center; color:#777; padding:18px; }
   .meta { color:#555; font-size:14px; line-height:1.6; }
   @media (max-width: 760px) {
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms16">
-<script src="/owner-theme.js?v=gadms16"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms17">
+<script src="/owner-theme.js?v=gadms17"></script></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -222,7 +222,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <div style="font-size:48px;">🕹️</div>
         <p style="font-size:18px;font-weight:700;">Play Web Version</p>
         <p style="opacity:.85;">The web build plays right here in the browser — no install needed.</p>
-        <button type="button" id="pvPlayBtn" onclick="playDemo()" style="width:auto;background:#0a7d4f;">▶️ Play Now</button>
+        <button type="button" id="pvPlayBtn" onclick="playDemo()" style="width:auto;background:var(--brand,#0a7d4f);">▶️ Play Now</button>
       </div>
       <div id="pvDemo" style="display:none;background:#f4faf6;border:1px solid #bfe3cf;border-radius:14px;padding:20px;margin:14px 0;">
         <p style="font-size:18px;font-weight:700;margin-top:0;">⭐ Tap the star as many times as you can in 10 seconds!</p>
@@ -234,7 +234,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div id="pvQR" style="margin-top:12px;"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
         <button type="button" onclick="copyLink()" style="width:auto;">🔗 Copy Play Link</button>
-        <button type="button" onclick="shareWhatsApp()" style="width:auto;background:#fff;color:#0a7d4f;border:2px solid #0a7d4f;">💬 Share on WhatsApp</button>
+        <button type="button" onclick="shareWhatsApp()" style="width:auto;background:#fff;color:var(--brand,#0a7d4f);border:2px solid var(--brand,#0a7d4f);">💬 Share on WhatsApp</button>
       </div>
     </div>
     <div class="panel">
@@ -256,7 +256,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms16"></script>
+<script src="/support.js?v=gadms17"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -362,6 +362,6 @@ async function loadFeedback(){
 init();
 
 </script>
-<script src="/gadms-ui.js?v=gadms16" defer></script>
-<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms16"></script></body>
+<script src="/gadms-ui.js?v=gadms17" defer></script>
+<script src="branleash-hub.js?v=gadms17" defer></script><script src="/micro-fix.js?v=gadms17"></script></body>
 </html>

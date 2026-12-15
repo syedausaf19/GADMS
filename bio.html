@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv16"><link rel="icon" href="/favicon.ico?v=gadmsv16" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v16"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v16"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v16"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv17"><link rel="icon" href="/favicon.ico?v=gadmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v17"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
@@ -11,10 +11,10 @@
   * { box-sizing: border-box; }
   body { font-family: Arial, sans-serif; background:#F2F7F4; margin:0; min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:40px 16px; }
   .card { background:white; border-radius:16px; padding:28px 22px; box-shadow:0 4px 18px rgba(10,125,79,.12); max-width:420px; width:100%; text-align:center; }
-  h1 { color:#0a7d4f; margin:0 0 18px 0; font-size:26px; }
-  .linkbtn { display:block; background:#0a7d4f; color:white; text-decoration:none; padding:14px; border-radius:10px; font-size:17px; font-weight:bold; margin:10px 0; }
+  h1 { color:var(--brand,#0a7d4f); margin:0 0 18px 0; font-size:26px; }
+  .linkbtn { display:block; background:var(--brand,#0a7d4f); color:white; text-decoration:none; padding:14px; border-radius:10px; font-size:17px; font-weight:bold; margin:10px 0; }
   .linkbtn:hover { background:#096b43; }
-  #msg { font-weight:bold; color:#0a7d4f; }
+  #msg { font-weight:bold; color:var(--brand,#0a7d4f); }
 </style>
 <style>
 /* Mobile-friendly overrides */
@@ -56,8 +56,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms16">
-<script src="/owner-theme.js?v=gadms16"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms17">
+<script src="/owner-theme.js?v=gadms17"></script></head>
 <body>
 <div class="card">
   <h1>🔗 Links</h1>
@@ -80,7 +80,7 @@ function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace
   document.getElementById("bioLinks").innerHTML = list.map(l => '<a class="linkbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.title) + '</a>').join("");
 })();
 </script>
-<script src="/support.js?v=gadms16"></script>
+<script src="/support.js?v=gadms17"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -166,7 +166,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
       const block = (icon, title, text) => {
         const ov = document.createElement("div");
         ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px";
-        ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:30px;text-align:center;color:#222"><div style="font-size:44px">' + icon + '</div><h2 style="margin:10px 0">' + title + '</h2><p style="color:#555;line-height:1.6">' + text + '</p><a href="/dashboard.html" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:bold;text-decoration:none">Dashboard</a></div>';
+        ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:440px;width:100%;padding:30px;text-align:center;color:#222"><div style="font-size:44px">' + icon + '</div><h2 style="margin:10px 0">' + title + '</h2><p style="color:#555;line-height:1.6">' + text + '</p><a href="/dashboard.html" style="display:inline-block;margin-top:14px;padding:13px 26px;border-radius:10px;background:var(--brand,#0a7d4f);color:#fff;font-weight:bold;text-decoration:none">Dashboard</a></div>';
         document.body.appendChild(ov);
       };
       if (suspended && page !== "dashboard") block("⏸️", "Account Paused", "Your account is temporarily paused by the owner. Please contact support to reactivate.");
@@ -175,7 +175,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms16"></script>
-<script src="/gadms-ui.js?v=gadms16" defer></script>
-<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms16"></script><p style="text-align:center;padding:18px"><a href="/licence.html">🎫 Licence &amp; White-Label — Direct · Branleash Pack (all 5) · Agency White-Label · Unlimited team</a></p></body>
+<script src="lang.js?v=gadms17"></script>
+<script src="/gadms-ui.js?v=gadms17" defer></script>
+<script src="branleash-hub.js?v=gadms17" defer></script><script src="/micro-fix.js?v=gadms17"></script><p style="text-align:center;padding:18px"><a href="/licence.html">🎫 Licence &amp; White-Label — Direct · Branleash Pack (all 5) · Agency White-Label · Unlimited team</a></p></body>
 </html>
