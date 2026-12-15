@@ -61,7 +61,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Paid (needs billing / credits)",
     "ai_guide_free": "Free tier available",
     "ai_guide_paid_5": "Paid ($5 credits needed)",
-    "ai_guide_cheap": "Very cheap (pay as you go)",
+    "ai_guide_cheap": "Pay as you go",
     "ai_guide_paid_trial": "Paid (free trial credits)",
     "ai_guide_paid_payg": "Paid (pay as you go)",
     "ai_guide_soon": "Coming Soon / On Demand",
@@ -1289,7 +1289,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "پولی (نیاز به صورتحساب / اعتبار دارد)",
     "ai_guide_free": "نسخه رایگان موجود است",
     "ai_guide_paid_5": "پولی (۵ دلار اعتبار لازم است)",
-    "ai_guide_cheap": "بسیار ارزان (پرداخت به میزان استفاده)",
+    "ai_guide_cheap": "پرداخت به میزان استفاده",
     "ai_guide_paid_trial": "پولی (اعتبار آزمایشی رایگان)",
     "ai_guide_paid_payg": "پولی (پرداخت به میزان استفاده)",
     "ai_guide_soon": "به‌زودی / درخواستی",
@@ -1701,7 +1701,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "सशुल्क (बिलिंग / क्रेडिट चाहिए)",
     "ai_guide_free": "मुफ़्त स्तर उपलब्ध है",
     "ai_guide_paid_5": "सशुल्क ($5 क्रेडिट चाहिए)",
-    "ai_guide_cheap": "बहुत सस्ता (जितना उपयोग, उतना भुगतान)",
+    "ai_guide_cheap": "जितना उपयोग, उतना भुगतान",
     "ai_guide_paid_trial": "सशुल्क (मुफ़्त परीक्षण क्रेडिट)",
     "ai_guide_paid_payg": "सशुल्क (जितना उपयोग, उतना भुगतान)",
     "ai_guide_soon": "जल्द आ रहा है / माँग पर",
@@ -2105,7 +2105,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "পেইড (বিলিং / ক্রেডিট লাগবে)",
     "ai_guide_free": "ফ্রি স্তর উপলব্ধ",
     "ai_guide_paid_5": "পেইড ($5 ক্রেডিট লাগবে)",
-    "ai_guide_cheap": "খুব সস্তা (যতটুকু ব্যবহার, ততটুকু পে)",
+    "ai_guide_cheap": "যতটুকু ব্যবহার, ততটুকু পে",
     "ai_guide_paid_trial": "পেইড (ফ্রি ট্রায়াল ক্রেডিট)",
     "ai_guide_paid_payg": "পেইড (যতটুকু ব্যবহার, ততটুকু পে)",
     "ai_guide_soon": "শীঘ্রই আসছে / চাহিদা অনুযায়ী",
@@ -2509,7 +2509,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "De pago (necesita facturación / créditos)",
     "ai_guide_free": "Nivel gratuito disponible",
     "ai_guide_paid_5": "De pago (se necesitan $5 de crédito)",
-    "ai_guide_cheap": "Muy barato (paga según uso)",
+    "ai_guide_cheap": "Paga según uso",
     "ai_guide_paid_trial": "De pago (créditos de prueba gratis)",
     "ai_guide_paid_payg": "De pago (paga según uso)",
     "ai_guide_soon": "Próximamente / Bajo demanda",
@@ -2913,7 +2913,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Payant (facturation / crédits requis)",
     "ai_guide_free": "Offre gratuite disponible",
     "ai_guide_paid_5": "Payant (5 $ de crédits requis)",
-    "ai_guide_cheap": "Très bon marché (paiement à l’usage)",
+    "ai_guide_cheap": "Paiement à l’usage",
     "ai_guide_paid_trial": "Payant (crédits d’essai gratuits)",
     "ai_guide_paid_payg": "Payant (paiement à l’usage)",
     "ai_guide_soon": "Bientôt / Sur demande",
@@ -3317,7 +3317,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Pago (precisa de faturamento / créditos)",
     "ai_guide_free": "Nível gratuito disponível",
     "ai_guide_paid_5": "Pago (precisa de $5 em créditos)",
-    "ai_guide_cheap": "Muito barato (pague conforme o uso)",
+    "ai_guide_cheap": "Pague conforme o uso",
     "ai_guide_paid_trial": "Pago (créditos de teste grátis)",
     "ai_guide_paid_payg": "Pago (pague conforme o uso)",
     "ai_guide_soon": "Em breve / Sob demanda",
@@ -3721,7 +3721,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Ücretli (faturalandırma / kredi gerekli)",
     "ai_guide_free": "Ücretsiz katman mevcut",
     "ai_guide_paid_5": "Ücretli (5 $ kredi gerekli)",
-    "ai_guide_cheap": "Çok ucuz (kullandıkça öde)",
+    "ai_guide_cheap": "Kullandıkça öde",
     "ai_guide_paid_trial": "Ücretli (ücretsiz deneme kredisi)",
     "ai_guide_paid_payg": "Ücretli (kullandıkça öde)",
     "ai_guide_soon": "Yakında / İstek üzerine",
@@ -4125,7 +4125,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Berbayar (perlu penagihan / kredit)",
     "ai_guide_free": "Paket gratis tersedia",
     "ai_guide_paid_5": "Berbayar (perlu kredit $5)",
-    "ai_guide_cheap": "Sangat murah (bayar sesuai pemakaian)",
+    "ai_guide_cheap": "Bayar sesuai pemakaian",
     "ai_guide_paid_trial": "Berbayar (kredit uji coba gratis)",
     "ai_guide_paid_payg": "Berbayar (bayar sesuai pemakaian)",
     "ai_guide_soon": "Segera hadir / Sesuai permintaan",
@@ -4933,7 +4933,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Платно (нужны оплата / кредиты)",
     "ai_guide_free": "Бесплатный тариф доступен",
     "ai_guide_paid_5": "Платно (нужны кредиты на $5)",
-    "ai_guide_cheap": "Очень дёшево (оплата по факту)",
+    "ai_guide_cheap": "Оплата по факту",
     "ai_guide_paid_trial": "Платно (бесплатные пробные кредиты)",
     "ai_guide_paid_payg": "Платно (оплата по факту)",
     "ai_guide_soon": "Скоро / По запросу",
@@ -5337,7 +5337,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "Kostenpflichtig (Abrechnung / Guthaben nötig)",
     "ai_guide_free": "Kostenlose Stufe verfügbar",
     "ai_guide_paid_5": "Kostenpflichtig (5 $ Guthaben nötig)",
-    "ai_guide_cheap": "Sehr günstig (Zahlung nach Nutzung)",
+    "ai_guide_cheap": "Zahlung nach Nutzung",
     "ai_guide_paid_trial": "Kostenpflichtig (kostenloses Testguthaben)",
     "ai_guide_paid_payg": "Kostenpflichtig (Zahlung nach Nutzung)",
     "ai_guide_soon": "Bald verfügbar / Auf Anfrage",
@@ -6258,7 +6258,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms15";
+  sc.src = "dict-" + lang + ".js?v=gadms16";
   sc.onload = function(){ apply(); var n = 0; var iv = setInterval(function(){ apply(); if (++n > 20) clearInterval(iv); }, 500); var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(apply, 400); }); obs.observe(document.body, { childList: true, subtree: true }); };
   document.head.appendChild(sc);
 })();
@@ -6322,3 +6322,6 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", polish);
   else polish();
 })();
+/* Export for support.js / integrations t(): const LM_LANG alone
+   never reaches window, so lookups fell back to the raw key. */
+try { window.LM_LANG = LM_LANG; } catch (e) {}

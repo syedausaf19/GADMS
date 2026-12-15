@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv14"><link rel="icon" href="/favicon.ico?v=gadmsv14" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v14"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v14"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v14"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv16"><link rel="icon" href="/favicon.ico?v=gadmsv16" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v16"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v16"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v16"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Dashboard — GADMS</title><meta name="description" content="Dashboard — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms15"></script>
-<script src="/conn.js?v=gadms15"></script>
-<script src="/media.js?v=gadms15"></script>
-<script src="/gadms.js?v=gadms15"></script>
+<script src="/lang.js?v=gadms16"></script>
+<script src="/conn.js?v=gadms16"></script>
+<script src="/media.js?v=gadms16"></script>
+<script src="/gadms.js?v=gadms16"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms15">
-<script src="/owner-theme.js?v=gadms15"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms16">
+<script src="/owner-theme.js?v=gadms16"></script></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -388,7 +388,7 @@ async function loadDashboard(){
   myBusiness = biz.find(x => x.id === localStorage.getItem("lm_business_id")) || biz[0]; window.MY_BUSINESSES = biz;
   if (window.TEAM_ROLE) {
     const _tb = document.createElement("div");
-    _tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;";
+    _tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#4a3800;";
     _tb.innerHTML = "👥 You are viewing <b>" + esc(myBusiness.name || "this business") + "</b> as a team member (<b>" + esc(window.TEAM_ROLE || "") + "</b>).";
     const _main = document.querySelector(".main");
     if (_main) _main.insertBefore(_tb, _main.firstChild);
@@ -409,7 +409,7 @@ async function loadDashboard(){
     const { data: tc } = await sb.from("gadms_games").select("id").eq("business_id", myBusiness.id);
     const tUsed = (tc || []).length;
     const tb = document.createElement("div");
-    tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;";
+    tb.style.cssText = "background:#fff3cd;border:1px solid #f5a623;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#4a3800;";
     tb.innerHTML = tLeft > 0
       ? "🎁 <b>Trial:</b> " + tLeft + (tLeft === 1 ? " day left" : " days left") + " • " + Math.min(tUsed, 1) + "/1 test game published. <a href='/subscription.html'><b>Subscribe to unlock publishing →</b></a>"
       : "⏰ <b>Trial ended.</b> <a href='/subscription.html'><b>Subscribe to keep publishing →</b></a>";
@@ -556,7 +556,7 @@ async function initAccountExtras(){
     if (map["community_url"]){ document.getElementById("communityLine").style.display = "block"; document.getElementById("communityLink").href = map["community_url"]; }
     // banners: low balance, abandoned cart, win-back
     const main = document.querySelector(".main");
-    const banner = (html, bg, border) => { const d = document.createElement("div"); d.style.cssText = "background:" + bg + ";border:1px solid " + border + ";border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;"; d.innerHTML = html; main.insertBefore(d, main.firstChild); };
+    const banner = (html, bg, border) => { const d = document.createElement("div"); d.style.cssText = "background:" + bg + ";color:#1c2b24;border:1px solid " + border + ";border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px;"; d.innerHTML = html; main.insertBefore(d, main.firstChild); };
     const lowAt = parseFloat(map["low_balance_alert_usd"]) || 5;
     if (myBusiness.billing_mode !== "free" && (parseFloat(myBusiness.wallet_balance)||0) < lowAt)
       banner("🔔 <b>Wallet balance is low</b> ($" + (parseFloat(myBusiness.wallet_balance)||0).toFixed(2) + "). <a href='/cart.html'><b>Recharge now →</b></a> before your campaign stops.", "#fff3cd", "#f5a623");
@@ -666,8 +666,8 @@ loadDashboard();
   }catch(e){}
 })();
 </script>
-<script src="/gadms-v7.js?v=gadms15"></script>
-<script src="/support.js?v=gadms15"></script>
+<script src="/gadms-v7.js?v=gadms16"></script>
+<script src="/support.js?v=gadms16"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -874,6 +874,6 @@ function setGadmsMode(m){ try{localStorage.setItem('gadms_mode',m);}catch(e){}
 }
 document.addEventListener('DOMContentLoaded',function(){ var m='beginner'; try{m=localStorage.getItem('gadms_mode')||'beginner';}catch(e){} setGadmsMode(m); });
 </script>
-<script src="/gadms-ui.js?v=gadms15" defer></script>
-<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms15"></script></body>
+<script src="/gadms-ui.js?v=gadms16" defer></script>
+<script src="branleash-hub.js" defer></script><script src="/micro-fix.js?v=gadms16"></script></body>
 </html>
