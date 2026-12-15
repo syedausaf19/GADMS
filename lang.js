@@ -4,6 +4,14 @@
 // data-i18n -> element text; data-i18n-ph -> input placeholder.
 const LM_LANG = {
   "en": {
+    "ow_title": "🌐 One Account — Integrate Once, Works Everywhere",
+    "ow_body": "You have one Branleash account for one business. Connect your channels and AI once — here, in Branleash AI, or in any Branleash software — and the same connection works in every software open on your account. Bought only this software? Connect everything from this page; nothing needs another software.",
+    "ow_1": "🔒 Locked paid features stay locked: a connection never unlocks a software or feature you have not subscribed to.",
+    "ow_2": "🛡️ Tokens and keys are encrypted on the server and never shown again. Disconnect anytime.",
+    "ow_3": "✅ Sending and spending always need your approval first.",
+    "ow_4": "🧭 No developer site, ID or secret is asked from you. The only exception is a bot token, pasted inside the guided steps (Telegram / Discord).",
+    "ow_5": "🏷️ Status is honest: Connected means live, Connect means ready to connect, Coming Soon / On Demand means not live yet.",
+    "ow_ghl": "🔗 GoHighLevel (GHL) is optional — Branleash works fully without it. Patient records, medical notes and prescriptions are never sent to GHL.",
     "nav_dashboard": "🏠 Dashboard",
     "nav_contacts": "👥 Players & Playtesters",
     "nav_campaigns": "🧱 Build — My Games",
@@ -408,6 +416,14 @@ const LM_LANG = {
     "honest_limit": "Honest limit — GADMS Phase 1 is best-in-class for mobile, web and 2D/3D casual-to-mid-core games. It will not beat Unreal at AAA graphics; export paths to pro engines come in a later phase."
   },
   "ur": {
+    "ow_title": "🌐 ایک اکاؤنٹ — ایک بار جوڑیں، ہر جگہ کام کرے",
+    "ow_body": "آپ کا ایک کاروبار کے لیے ایک ہی Branleash اکاؤنٹ ہے۔ اپنے چینلز اور AI کو ایک بار جوڑیں — یہاں، Branleash AI میں، یا کسی بھی Branleash سافٹ ویئر میں — اور وہی کنکشن آپ کے اکاؤنٹ پر کھلے ہر سافٹ ویئر میں کام کرے گا۔ صرف یہی سافٹ ویئر خریدا ہے؟ سب کچھ اسی صفحے سے جوڑیں؛ کسی اور سافٹ ویئر کی ضرورت نہیں۔",
+    "ow_1": "🔒 بند ادا شدہ فیچرز بند رہتے ہیں: کنکشن کبھی وہ سافٹ ویئر یا فیچر نہیں کھولتا جس کی آپ نے سبسکرپشن نہیں لی۔",
+    "ow_2": "🛡️ ٹوکن اور کیز سرور پر انکرپٹڈ رہتی ہیں اور دوبارہ نہیں دکھائی جاتیں۔ کسی بھی وقت منقطع کریں۔",
+    "ow_3": "✅ بھیجنے اور خرچ کرنے کے لیے ہمیشہ پہلے آپ کی منظوری ضروری ہے۔",
+    "ow_4": "🧭 آپ سے کوئی ڈویلپر سائٹ، ID یا سیکرٹ نہیں مانگا جاتا۔ واحد استثنا بوٹ ٹوکن ہے، جو رہنمائی والے مراحل کے اندر چسپاں کیا جاتا ہے (Telegram / Discord)۔",
+    "ow_5": "🏷️ حیثیت ایماندارانہ ہے: Connected کا مطلب لائیو، Connect کا مطلب جوڑنے کے لیے تیار، Coming Soon / On Demand کا مطلب ابھی لائیو نہیں۔",
+    "ow_ghl": "🔗 GoHighLevel (GHL) اختیاری ہے — Branleash اس کے بغیر مکمل کام کرتا ہے۔ مریضوں کے ریکارڈ، طبی نوٹس اور نسخے کبھی GHL کو نہیں بھیجے جاتے۔",
     "nav_dashboard": "🏠 ڈیش بورڈ",
     "nav_contacts": "👥 کھلاڑی اور پلے ٹیسٹرز",
     "nav_campaigns": "🧱 بنائیں — میرے گیمز",
@@ -457,7 +473,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "ادا شدہ (بلنگ / کریڈٹس چاہیے)",
     "ai_guide_free": "مفت درجہ دستیاب ہے",
     "ai_guide_paid_5": "ادا شدہ ($5 کریڈٹس چاہیے)",
-    "ai_guide_cheap": "بہت سستا (جتنا استعمال کریں اتنا ادا کریں)",
+    "ai_guide_cheap": "جتنا استعمال کریں اتنا ادا کریں",
     "ai_guide_paid_trial": "ادا شدہ (مفت آزمائشی کریڈٹس)",
     "ai_guide_paid_payg": "ادا شدہ (جتنا استعمال کریں اتنا ادا کریں)",
     "ai_guide_soon": "جلد آ رہا ہے / مانگ پر",
@@ -812,6 +828,14 @@ const LM_LANG = {
     "honest_limit": "ایماندار حد — GADMS فیز 1 موبائل، ویب اور 2D/3D کیژول سے مڈ-کور گیمز کے لیے بہترین ہے۔ یہ AAA گرافکس میں Unreal کو نہیں ہرائے گا؛ پرو انجنز میں ایکسپورٹ بعد کے فیز میں آئے گا۔"
   },
   "ar": {
+    "ow_title": "🌐 حساب واحد — اربط مرة واحدة، يعمل في كل مكان",
+    "ow_body": "لديك حساب Branleash واحد لنشاط تجاري واحد. اربط قنواتك والذكاء الاصطناعي مرة واحدة — هنا، أو في Branleash AI، أو في أي برنامج من Branleash — وسيعمل الاتصال نفسه في كل برنامج مفتوح على حسابك. اشتريت هذا البرنامج فقط؟ اربط كل شيء من هذه الصفحة؛ لا تحتاج إلى أي برنامج آخر.",
+    "ow_1": "🔒 تبقى الميزات المدفوعة المقفلة مقفلة: الاتصال لا يفتح أبدًا برنامجًا أو ميزة لم تشترك فيها.",
+    "ow_2": "🛡️ الرموز والمفاتيح مشفرة على الخادم ولا تُعرض مرة أخرى أبدًا. افصل الاتصال في أي وقت.",
+    "ow_3": "✅ الإرسال والإنفاق يحتاجان دائمًا إلى موافقتك أولًا.",
+    "ow_4": "🧭 لا يُطلب منك أي موقع مطور أو معرف أو سر. الاستثناء الوحيد هو رمز البوت، الذي يُلصق داخل الخطوات الموجهة (Telegram / Discord).",
+    "ow_5": "🏷️ الحالة صادقة: Connected تعني مباشر، وConnect تعني جاهز للربط، وComing Soon / On Demand تعني غير مباشر بعد.",
+    "ow_ghl": "🔗 GoHighLevel (GHL) اختياري — يعمل Branleash بالكامل بدونه. لا تُرسل سجلات المرضى أو الملاحظات الطبية أو الوصفات إلى GHL أبدًا.",
     "nav_dashboard": "🏠 لوحة التحكم",
     "nav_contacts": "👥 اللاعبون ومختبرو اللعب",
     "nav_campaigns": "🧱 البناء — ألعابي",
@@ -861,7 +885,7 @@ const LM_LANG = {
     "ai_guide_paid_billing": "مدفوع (يحتاج فوترة / رصيد)",
     "ai_guide_free": "خطة مجانية متاحة",
     "ai_guide_paid_5": "مدفوع (يلزم رصيد $5)",
-    "ai_guide_cheap": "رخيص جداً (ادفع حسب الاستخدام)",
+    "ai_guide_cheap": "ادفع حسب الاستخدام",
     "ai_guide_paid_trial": "مدفوع (رصيد تجريبي مجاني)",
     "ai_guide_paid_payg": "مدفوع (ادفع حسب الاستخدام)",
     "ai_guide_soon": "قريباً / عند الطلب",
@@ -1620,6 +1644,14 @@ const LM_LANG = {
     "honest_limit": "محدودیت صادقانه — GADMS در فاز ۱ برای بازی‌های موبایل، وب و ۲D/3D کژوال تا میان‌رده بهترین است. در گرافیک AAA از Unreal بهتر نخواهد بود؛ مسیر خروجی به موتورهای حرفه‌ای در فاز بعدی می‌آید."
   },
   "hi": {
+    "ow_title": "🌐 एक खाता — एक बार जोड़ें, हर जगह काम करे",
+    "ow_body": "आपके एक व्यवसाय के लिए एक ही Branleash खाता है। अपने चैनल और AI को एक बार जोड़ें — यहाँ, Branleash AI में, या किसी भी Branleash सॉफ़्टवेयर में — और वही कनेक्शन आपके खाते पर खुले हर सॉफ़्टवेयर में काम करेगा। सिर्फ़ यही सॉफ़्टवेयर खरीदा है? सब कुछ इसी पेज से जोड़ें; किसी अन्य सॉफ़्टवेयर की ज़रूरत नहीं।",
+    "ow_1": "🔒 बंद सशुल्क सुविधाएँ बंद रहती हैं: कनेक्शन कभी वह सॉफ़्टवेयर या सुविधा नहीं खोलता जिसकी आपने सदस्यता नहीं ली।",
+    "ow_2": "🛡️ टोकन और कुंजियाँ सर्वर पर एन्क्रिप्टेड रहती हैं और फिर कभी नहीं दिखाई जातीं। कभी भी डिस्कनेक्ट करें।",
+    "ow_3": "✅ भेजने और खर्च करने के लिए हमेशा पहले आपकी मंज़ूरी ज़रूरी है।",
+    "ow_4": "🧭 आपसे कोई डेवलपर साइट, ID या सीक्रेट नहीं मांगा जाता। एकमात्र अपवाद बॉट टोकन है, जो निर्देशित चरणों के अंदर चिपकाया जाता है (Telegram / Discord)।",
+    "ow_5": "🏷️ स्थिति ईमानदार है: Connected का मतलब लाइव, Connect का मतलब जोड़ने के लिए तैयार, Coming Soon / On Demand का मतलब अभी लाइव नहीं।",
+    "ow_ghl": "🔗 GoHighLevel (GHL) वैकल्पिक है — Branleash इसके बिना पूरी तरह काम करता है। मरीज़ों के रिकॉर्ड, चिकित्सा नोट्स और नुस्खे कभी GHL को नहीं भेजे जाते।",
     "nav_dashboard": "🏠 डैशबोर्ड",
     "nav_contacts": "👥 खिलाड़ी और प्ले टेस्टर",
     "nav_campaigns": "🧱 बनाएँ — मेरे गेम्स",
@@ -6226,7 +6258,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms14";
+  sc.src = "dict-" + lang + ".js?v=gadms15";
   sc.onload = function(){ apply(); var n = 0; var iv = setInterval(function(){ apply(); if (++n > 20) clearInterval(iv); }, 500); var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(apply, 400); }); obs.observe(document.body, { childList: true, subtree: true }); };
   document.head.appendChild(sc);
 })();

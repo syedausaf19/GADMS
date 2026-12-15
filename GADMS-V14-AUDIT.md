@@ -16,7 +16,7 @@ publish, double-submit guard; exact name Game App Development and Management
 System kept; store publishing/ads/IAP/push/multiplayer/cloud builds Coming Soon.
 Verified (static, no browser click claim): 27 JS + 120 inline scripts syntax OK,
 duplicate IDs 0, broken local links 0, dead onclick 0, licence link on 40 pages,
-sw gadms-v14, stale gadms9 asset refs bumped to gadms14.
+sw gadms-v15, stale gadms9 asset refs bumped to gadms14.
 Connection phase (honest, not faked): company, bank, payment, AI/GPU keys,
 Google Play/App Store accounts + publishing, ads/IAP, server lock, cloud, ISO, pilot.
 Branleash AI complementary, no separate subscription.
