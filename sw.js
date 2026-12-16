@@ -1,9 +1,9 @@
-// GADMS service worker v21: versioned static assets (js/css with ?v=, images,
+// GADMS service worker v23: versioned static assets (js/css with ?v=, images,
 // fonts) cache-first so repeat browsing does not wait on the network; HTML and
 // everything else network-first with cache fallback. Old caches are deleted on
 // activate and open pages reload once so the new version is what the customer sees.
-const CACHE = "gadms-v21";
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms21","/gadms-ui.js?v=gadms21","/gadms-v8.js?v=gadms21","/gadms.js?v=gadms21","/lang.js?v=gadms21","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
+const CACHE = "gadms-v23";
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms23","/gadms-ui.js?v=gadms23","/gadms-v8.js?v=gadms23","/gadms.js?v=gadms23","/gadms-depth.js?v=gadms23","/gadms-v7.js?v=gadms23","/lang.js?v=gadms23","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => {
     const hadOld = keys.some((k) => k !== CACHE);

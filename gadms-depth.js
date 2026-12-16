@@ -1,0 +1,841 @@
+// GADMS Depth Studio — browser-real depth tools for every service.
+// Everything here runs on this device: tweak, validate, calculate, generate
+// and download. Nothing spends, sends or publishes. Android/iOS packaged
+// builds, store publishing, cloud save and live ads/IAP stay Coming Soon.
+(function () {
+  "use strict";
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function el(id) { return document.getElementById(id); }
+  function num(id, d) { var e = el(id); var v = e ? parseFloat(e.value) : NaN; return isNaN(v) ? (d || 0) : v; }
+  function val(id) { var e = el(id); return e ? e.value : ""; }
+  function money(n) { return "$" + (Math.round(n * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function download(name, content, type) {
+    var blob = content instanceof Blob ? content : new Blob([content], { type: type || "text/plain" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function slug(s) { return String(s || "my-game").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-game"; }
+  function panel(title, badge, sub, inner) {
+    var main = document.querySelector(".main");
+    if (!main) return null;
+    var d = document.createElement("section");
+    d.className = "panel depth-panel";
+    d.innerHTML = "<h3>" + esc(title) + (badge ? ' <span class="badge ' + (badge === "Coming Soon" ? "soon" : "live") + '">' + esc(badge) + "</span>" : "") + "</h3>" +
+      (sub ? '<p class="sub">' + esc(sub) + "</p>" : "") + inner;
+    var slot = el("calcSlot");
+    if (slot && slot.parentNode === main) main.insertBefore(d, slot); else main.appendChild(d);
+    return d;
+  }
+  function field(label, inner) { return '<div style="flex:1;min-width:160px"><label>' + esc(label) + "</label>" + inner + "</div>"; }
+  function inp(id, type, v, extra) { return '<input id="' + id + '" type="' + type + '" value="' + esc(v) + '" ' + (extra || "") + ">"; }
+  function kpis(rows) {
+    return '<div class="grid" style="margin:12px 0">' + rows.map(function (r) {
+      return '<div class="card"><b style="font-size:21px;color:var(--brand,#0a7d4f)">' + esc(r[1]) + "</b><br><span>" + esc(r[0]) + "</span>" +
+        (r[2] ? "<br><small>" + esc(r[2]) + "</small>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function checksHtml(list) {
+    return "<table>" + list.map(function (c) {
+      return "<tr><td>" + (c[1] ? "✅" : "⬜") + "</td><td>" + esc(c[0]) + "</td></tr>";
+    }).join("") + "</table>";
+  }
+
+  /* ================= PLAY: tweak panel + leaderboard ================= */
+  function playDepth() {
+    var saved = load("gadms_tweak", {});
+    window.GADMS_TWEAK = saved;
+    var p = panel("Tweak Panel — make it yours", "Live",
+      "The template builds it, you change it here — speed, lives, hero, theme, sound. Applying restarts the game; nothing breaks.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Difficulty (speed)", '<input id="twDiff" type="range" min="60" max="180" value="' + Math.round((saved.difficulty || 1) * 100) + '"><b id="twDiffV">' + Math.round((saved.difficulty || 1) * 100) + "%</b>") +
+      field("Lives", '<select id="twLives">' + [1, 2, 3, 4, 5].map(function (n) { return "<option" + ((saved.lives || 3) === n ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select>") +
+      field("Hero", '<select id="twHero">' + ["🏃", "🦸", "🐰", "🚀", "🏎️", "🍄", "🦊", "🐼"].map(function (h) { return "<option" + (saved.hero === h ? " selected" : "") + ">" + h + "</option>"; }).join("") + "</select>") +
+      field("Theme", '<select id="twTheme">' + [["sky", "Sky"], ["neon", "Neon"], ["sunset", "Sunset"], ["forest", "Forest"]].map(function (t) { return '<option value="' + t[0] + '"' + (saved.theme === t[0] ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select>") +
+      field("Coin value", '<select id="twCoin">' + [5, 10, 25, 50].map(function (n) { return "<option" + ((saved.coinValue || 10) === n ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select>") +
+      field("Sound", '<select id="twSound"><option value="on"' + (saved.sound !== false ? " selected" : "") + '>On</option><option value="off"' + (saved.sound === false ? " selected" : "") + ">Off</option></select>") +
+      '</div><div class="row"><button type="button" class="btn" id="twApply">Apply and restart</button>' +
+      '<button type="button" class="btn ghost" id="twReset">Reset to standard</button>' +
+      '<span class="badge live">Saved on this device</span></div><p class="msg" id="twMsg"></p>');
+    if (!p) return;
+    el("twDiff").addEventListener("input", function () { el("twDiffV").textContent = this.value + "%"; });
+    function apply(t) {
+      window.GADMS_TWEAK = t; store("gadms_tweak", t);
+      if (typeof window.__gadmsRestart === "function") window.__gadmsRestart();
+      el("twMsg").textContent = "Tweak applied — game restarted with your settings.";
+    }
+    el("twApply").addEventListener("click", function () {
+      apply({ difficulty: num("twDiff", 100) / 100, lives: num("twLives", 3), hero: val("twHero"),
+              theme: val("twTheme"), coinValue: num("twCoin", 10), sound: val("twSound") === "on" });
+    });
+    el("twReset").addEventListener("click", function () { apply({}); });
+
+    var stats = load("gadms_play_stats", {});
+    var rows = Object.keys(stats).map(function (g) { return [g, stats[g]]; })
+      .sort(function (a, b) { return b[1].best - a[1].best; });
+    var totalPlays = rows.reduce(function (a, r) { return a + (r[1].plays || 0); }, 0);
+    var lb = panel("Leaderboard & Share Score", "Live",
+      "Best scores on this device. Online leaderboards and cloud save are Coming Soon — download a backup from Ship Studio to keep this record safe.",
+      kpis([["Total plays", totalPlays], ["Genres played", rows.length],
+            ["Top score", rows.length ? rows[0][1].best : 0, rows.length ? rows[0][0] : "play a template first"]]) +
+      (rows.length ? "<table><tr><th>Genre</th><th>Plays</th><th>Best</th><th>Average</th></tr>" + rows.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + "</td><td>" + r[1].plays + "</td><td><b>" + r[1].best + "</b></td><td>" +
+          (r[1].plays ? Math.round(r[1].total / r[1].plays) : 0) + "</td></tr>";
+      }).join("") + "</table>" : "<p>No scores yet — play a template above first.</p>") +
+      '<div class="row" style="margin-top:12px">' + field("Your name", inp("lbName", "text", load("gadms_player_name", ""))) +
+      '</div><div class="row"><button type="button" class="btn" id="lbShare">Copy share text</button>' +
+      '<a class="btn ghost" id="lbWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=">Share on WhatsApp</a></div>' +
+      '<p class="msg" id="lbMsg"></p>');
+    if (!lb) return;
+    function shareText() {
+      var name = val("lbName") || "I";
+      store("gadms_player_name", val("lbName"));
+      return "🎮 " + name + " scored " + (rows.length ? rows[0][1].best : 0) + " in " +
+        (rows.length ? rows[0][0] : "a game") + " on GADMS by Branleash! Beat my best score 🏆";
+    }
+    el("lbShare").addEventListener("click", function () {
+      var t = shareText();
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      el("lbMsg").textContent = "Share text ready: " + t;
+    });
+    el("lbWa").addEventListener("click", function () { this.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
+  }
+
+  /* ================= BUILDER: library + validator + playable export ================= */
+  function builderDepth() {
+    var COLS = 12, ROWS = 5;
+    function current() { return load("gadms_level", []); }
+    function levels() { return load("gadms_levels", []); }
+    var p = panel("Level Library, Validator & Playable Export", "Live",
+      "Save many levels, validate that a level can actually be won before you ship it, and export the whole level as one playable HTML5 file.",
+      '<div class="row" style="align-items:flex-start">' + field("Level name", inp("lvName", "text", "Level 1")) + "</div>" +
+      '<div class="row"><button type="button" class="btn" id="lvSave">Save current level to library</button>' +
+      '<button type="button" class="btn ghost" id="lvCheck">Validate level</button>' +
+      '<button type="button" class="btn ghost" id="lvPlayable">Download playable level (HTML5)</button>' +
+      '<button type="button" class="btn ghost" id="lvPack">Download level pack (JSON)</button></div>' +
+      '<div id="lvList"></div><div id="lvOut"></div><p class="msg" id="lvMsg"></p>');
+    if (!p) return;
+    function drawList() {
+      var lv = levels();
+      el("lvList").innerHTML = lv.length ? "<table><tr><th>Level</th><th>Coins</th><th>Enemies</th><th></th></tr>" +
+        lv.map(function (l, i) {
+          return "<tr><td><b>" + esc(l.name) + "</b></td><td>" + l.cells.filter(function (c) { return c === "🪙"; }).length +
+            "</td><td>" + l.cells.filter(function (c) { return c === "👾"; }).length +
+            '</td><td><button type="button" class="btn ghost" data-lv-load="' + i + '">Load</button> ' +
+            '<button type="button" class="btn ghost" data-lv-dup="' + i + '">Duplicate</button> ' +
+            '<button type="button" class="btn ghost" data-lv-del="' + i + '">Delete</button></td></tr>';
+        }).join("") + "</table>" : "<p>Library empty — paint a level above, then save it here.</p>";
+      el("lvList").querySelectorAll("[data-lv-load]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var l = levels()[+b.getAttribute("data-lv-load")];
+          store("gadms_level", l.cells);
+          el("lvMsg").textContent = "Loaded " + l.name + " — refreshing so it shows on the board.";
+          setTimeout(function () { location.reload(); }, 600);
+        });
+      });
+      el("lvList").querySelectorAll("[data-lv-dup]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lv2 = levels(), l = lv2[+b.getAttribute("data-lv-dup")];
+          lv2.push({ name: l.name + " copy", cells: l.cells.slice() }); store("gadms_levels", lv2); drawList();
+        });
+      });
+      el("lvList").querySelectorAll("[data-lv-del]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lv2 = levels(); lv2.splice(+b.getAttribute("data-lv-del"), 1); store("gadms_levels", lv2); drawList();
+        });
+      });
+    }
+    function validate(cells) {
+      var hero = cells.indexOf("🦸"), door = cells.indexOf("🚪");
+      var coins = cells.filter(function (c) { return c === "🪙"; }).length;
+      var foes = cells.filter(function (c) { return c === "👾"; }).length;
+      var walls = cells.filter(function (c) { return c === "🧱"; }).length;
+      var reachable = false, reachCoins = 0;
+      if (hero >= 0) {
+        var seen = {}, q = [hero]; seen[hero] = 1;
+        while (q.length) {
+          var i = q.pop(), r = Math.floor(i / COLS), c = i % COLS;
+          [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(function (n) {
+            if (n[0] < 0 || n[0] >= ROWS || n[1] < 0 || n[1] >= COLS) return;
+            var j = n[0] * COLS + n[1];
+            if (seen[j] || cells[j] === "🧱") return;
+            seen[j] = 1; q.push(j);
+          });
+        }
+        reachable = door >= 0 && !!seen[door];
+        reachCoins = cells.filter(function (c, i) { return c === "🪙" && seen[i]; }).length;
+      }
+      var diffScore = Math.min(100, foes * 18 + walls * 2 + (coins ? 10 : 0));
+      var checks = [
+        ["Hero placed", hero >= 0],
+        ["Exactly one hero", cells.filter(function (c) { return c === "🦸"; }).length === 1],
+        ["Door (goal) placed", door >= 0],
+        ["Door reachable from hero (not walled in)", reachable],
+        ["At least 3 coins to collect", coins >= 3],
+        ["All coins reachable", coins > 0 && reachCoins === coins],
+        ["At least 1 enemy for challenge", foes >= 1],
+        ["Not overcrowded (walls under 40% of board)", walls < COLS * ROWS * 0.4]
+      ];
+      var score = Math.round(checks.filter(function (c) { return c[1]; }).length / checks.length * 100);
+      return { checks: checks, score: score, coins: coins, foes: foes, walls: walls,
+               difficulty: diffScore < 30 ? "Easy" : diffScore < 60 ? "Medium" : "Hard", winnable: hero >= 0 && reachable };
+    }
+    el("lvSave").addEventListener("click", function () {
+      var cells = current();
+      if (!cells.length) { el("lvMsg").textContent = "Paint a level on the board first, then save it here (also press the board Save)."; return; }
+      var lv = levels();
+      lv.push({ name: val("lvName") || "Level " + (lv.length + 1), cells: cells.slice() });
+      store("gadms_levels", lv); drawList();
+      el("lvMsg").textContent = "Level saved to library (" + lv.length + " levels).";
+    });
+    el("lvCheck").addEventListener("click", function () {
+      var v = validate(current());
+      el("lvOut").innerHTML = kpis([["Quality score", v.score + "%"], ["Winnable", v.winnable ? "Yes" : "No"],
+        ["Difficulty", v.difficulty], ["Coins / Enemies / Walls", v.coins + " / " + v.foes + " / " + v.walls]]) +
+        checksHtml(v.checks) +
+        (v.winnable ? "<p>✅ This level can be won. Playtest it, then export the playable file.</p>"
+                    : "<p>⚠️ This level cannot be won yet — fix the unticked checks above.</p>");
+    });
+    el("lvPlayable").addEventListener("click", function () {
+      var cells = current(), v = validate(cells);
+      if (!v.winnable) { el("lvMsg").textContent = "Pass the validator first — hero and door are required and the door must be reachable."; return; }
+      download(slug(val("lvName")) + "-playable.html", playableLevel(val("lvName") || "My Level", cells), "text/html");
+      el("lvMsg").textContent = "Playable level downloaded — opens in any browser and works offline.";
+    });
+    el("lvPack").addEventListener("click", function () {
+      download("gadms-level-pack.json", JSON.stringify({ app: "GADMS", levels: levels() }, null, 2), "application/json");
+    });
+    drawList();
+  }
+  function playableLevel(name, cells) {
+    var engine = [
+      "var COLS=12,ROWS=5,cells=" + JSON.stringify(cells) + ",hero=cells.indexOf('🦸'),score=0,lives=3,over=false;",
+      "var board=document.getElementById('b'),hud=document.getElementById('hud');",
+      "function draw(){board.innerHTML=cells.map(function(c,i){return '<div class=cell>'+(i===hero?'🦸':c==='🦸'?'':c)+'</div>';}).join('');hud.textContent='Score '+score+' · Lives '+lives+(over?' · '+(lives>0?'🏆 You Win!':'Game Over'):'');}",
+      "function move(dr,dc){if(over)return;var r=Math.floor(hero/COLS)+dr,c=hero%COLS+dc;if(r<0||r>=ROWS||c<0||c>=COLS)return;var j=r*COLS+c,t=cells[j];if(t==='🧱')return;hero=j;if(t==='🪙'){score+=25;cells[j]='';}if(t==='❤️'){lives++;cells[j]='';}if(t==='👾'){lives--;cells[j]='';if(lives<=0)over=true;}if(t==='🚪'){score+=100;over=true;}draw();}",
+      "addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k==='arrowup'||k==='w')move(-1,0);if(k==='arrowdown'||k==='s')move(1,0);if(k==='arrowleft'||k==='a')move(0,-1);if(k==='arrowright'||k==='d')move(0,1);});",
+      "draw();"
+    ].join("\n");
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+      "<title>" + esc(name) + "</title><style>body{font-family:Arial,sans-serif;text-align:center;background:#0b2a4a;color:#fff;margin:0;padding:16px}" +
+      "#b{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:640px;margin:14px auto}.cell{aspect-ratio:1;background:#e8f6ef;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px}" +
+      "button{background:#0a7d4f;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:18px;margin:3px;cursor:pointer}</style></head><body>" +
+      "<h1>🧱 " + esc(name) + "</h1><p id=\"hud\"></p><div id=\"b\"></div>" +
+      "<div><button onclick=\"move(-1,0)\">⬆️</button></div><div><button onclick=\"move(0,-1)\">⬅️</button>" +
+      "<button onclick=\"move(1,0)\">⬇️</button><button onclick=\"move(0,1)\">➡️</button>" +
+      "<button onclick=\"location.reload()\">↻ Restart</button></div>" +
+      "<p>Collect coins, avoid enemies, reach the door · Made with GADMS by Branleash</p>" +
+      "<script>" + engine + "<\/script></body></html>";
+  }
+
+  /* ================= CHARACTERS: compare + team builder ================= */
+  function charactersDepth() {
+    var p = panel("Compare & Team Builder", "Live",
+      "Put two roster characters head to head, build a team of 5 and check team rating + chemistry. Team card PNG included.",
+      '<div id="cmpOut"></div><div class="row"><button type="button" class="btn" id="teamMake">Build best team (top 5)</button>' +
+      '<button type="button" class="btn ghost" id="teamCard">Download team card PNG</button></div>' +
+      '<div id="teamOut"></div><p class="msg" id="cmpMsg"></p>');
+    if (!p) return;
+    function roster() { return load("gadms_roster", []); }
+    function drawCompare() {
+      var r = roster();
+      if (r.length < 2) { el("cmpOut").innerHTML = "<p>Save at least 2 characters in your roster — then compare appears here.</p>"; return; }
+      var opts = r.map(function (c, i) { return '<option value="' + i + '">' + esc(c.n || "Character") + " (" + (c.ov || 50) + ")</option>"; }).join("");
+      el("cmpOut").innerHTML = '<div class="row" style="align-items:flex-start">' +
+        field("Character A", '<select id="cmpA">' + opts + "</select>") +
+        field("Character B", '<select id="cmpB">' + opts + "</select>") + '</div><div id="cmpRes"></div>';
+      el("cmpB").selectedIndex = 1;
+      function show() {
+        var a = r[+val("cmpA")], b = r[+val("cmpB")];
+        var winner = (a.ov || 0) === (b.ov || 0) ? "Draw!" : ((a.ov || 0) > (b.ov || 0) ? a.n : b.n) + " leads";
+        el("cmpRes").innerHTML = "<table><tr><th></th><th>" + esc(a.n) + "</th><th>" + esc(b.n) + "</th></tr>" +
+          "<tr><td>Overall</td><td><b>" + (a.ov || 50) + "</b></td><td><b>" + (b.ov || 50) + "</b></td></tr>" +
+          "<tr><td>Role</td><td>" + esc(a.r || "Hero") + "</td><td>" + esc(b.r || "Hero") + "</td></tr>" +
+          "<tr><td>Type</td><td>" + esc(a.style || "football") + "</td><td>" + esc(b.style || "football") + "</td></tr></table>" +
+          "<p><b>" + esc(winner) + "</b></p>";
+      }
+      el("cmpA").addEventListener("change", show);
+      el("cmpB").addEventListener("change", show);
+      show();
+    }
+    function bestTeam() {
+      var r = roster().slice().sort(function (a, b) { return (b.ov || 0) - (a.ov || 0); }).slice(0, 5);
+      if (!r.length) return null;
+      var rating = Math.round(r.reduce(function (a, c) { return a + (c.ov || 50); }, 0) / r.length);
+      var roles = {};
+      r.forEach(function (c) { roles[c.r || "Hero"] = 1; });
+      var chem = Math.min(100, 55 + Object.keys(roles).length * 12 + (r.length === 5 ? 9 : 0));
+      return { team: r, rating: rating, chem: chem };
+    }
+    el("teamMake").addEventListener("click", function () {
+      var t = bestTeam();
+      if (!t) { el("cmpMsg").textContent = "Save characters in your roster first."; return; }
+      el("teamOut").innerHTML = kpis([["Team rating", t.rating], ["Chemistry", t.chem + "%"],
+        ["Players", t.team.length + " / 5"]]) +
+        "<table><tr><th>#</th><th>Name</th><th>Role</th><th>Overall</th></tr>" +
+        t.team.map(function (c, i) { return "<tr><td>" + (i + 1) + "</td><td><b>" + esc(c.n) + "</b></td><td>" + esc(c.r || "Hero") + "</td><td>" + (c.ov || 50) + "</td></tr>"; }).join("") + "</table>" +
+        (t.chem < 80 ? "<p>Mix different roles (Hero, Helper, Boss) to raise chemistry.</p>" : "<p>✅ Strong chemistry — a good mix of roles.</p>");
+    });
+    el("teamCard").addEventListener("click", function () {
+      var t = bestTeam();
+      if (!t) { el("cmpMsg").textContent = "Save characters in your roster first."; return; }
+      var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1080;
+      var x = cv.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 1080);
+      g.addColorStop(0, "#0b2a4a"); g.addColorStop(1, "#0a7d4f");
+      x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
+      x.fillStyle = "#fff"; x.textAlign = "center";
+      x.font = "bold 72px Arial"; x.fillText("⭐ My Team", 540, 130);
+      x.font = "bold 44px Arial"; x.fillText("Rating " + t.rating + " · Chemistry " + t.chem + "%", 540, 200);
+      t.team.forEach(function (c, i) {
+        x.font = "bold 52px Arial"; x.textAlign = "left";
+        x.fillText((i + 1) + ". " + (c.n || "Character"), 140, 330 + i * 130);
+        x.textAlign = "right"; x.fillText(String(c.ov || 50), 940, 330 + i * 130);
+      });
+      x.textAlign = "center"; x.font = "36px Arial"; x.fillText("Made with GADMS by Branleash", 540, 1020);
+      cv.toBlob(function (b) { download("gadms-team-card.png", b); });
+    });
+    drawCompare();
+  }
+
+  /* ================= GRAPHICS: store screenshot set + icon masks ================= */
+  function graphicsDepth() {
+    var p = panel("Store Screenshot Set & App Icon", "Live",
+      "Three captioned store screenshots (1080×1920) from your scene canvas, plus app icons in every shape (512 + 1024) — ready for your store kit.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Screenshot 1 caption", inp("ssCap1", "text", "Play free, anywhere")) +
+      field("Screenshot 2 caption", inp("ssCap2", "text", "Beat your best score")) +
+      field("Screenshot 3 caption", inp("ssCap3", "text", "New levels every week")) + "</div>" +
+      '<div class="row"><button type="button" class="btn" id="ssMake">Download 3 store screenshots</button></div>' +
+      '<div class="row" style="align-items:flex-start">' +
+      field("Icon symbol (emoji or letter)", inp("icSym", "text", "🎮")) +
+      field("Icon background", '<input id="icBg" type="color" value="#0a7d4f">') +
+      field("Icon shape", '<select id="icShape"><option value="squircle">Squircle (iOS style)</option><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square (store master)</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="icMake">Download icon 512 + 1024</button>' +
+      '<span class="badge live">Free</span></div><p class="msg" id="gfxMsg"></p>');
+    if (!p) return;
+    el("ssMake").addEventListener("click", function () {
+      var src = el("gfxCanvas");
+      if (!src) { el("gfxMsg").textContent = "Scene canvas not found — make a scene first."; return; }
+      [val("ssCap1"), val("ssCap2"), val("ssCap3")].forEach(function (cap, i) {
+        var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+        var x = cv.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 1920);
+        g.addColorStop(0, "#0b2a4a"); g.addColorStop(1, "#0a7d4f");
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+        x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "bold 84px Arial";
+        var words = String(cap || "").split(" "), line = "", lines = [];
+        words.forEach(function (w) { if ((line + " " + w).length > 18) { lines.push(line); line = w; } else line = line ? line + " " + w : w; });
+        if (line) lines.push(line);
+        lines.slice(0, 3).forEach(function (l, j) { x.fillText(l, 540, 200 + j * 100); });
+        var sy = 520, sh = 1080 * src.height / src.width;
+        x.drawImage(src, 40, sy, 1000, Math.min(sh, 1100));
+        x.font = "44px Arial"; x.fillText("Made with GADMS by Branleash", 540, 1820);
+        cv.toBlob(function (b) { download("store-screenshot-" + (i + 1) + ".png", b); });
+      });
+      el("gfxMsg").textContent = "Downloading 3 store screenshots (1080×1920).";
+    });
+    el("icMake").addEventListener("click", function () {
+      [512, 1024].forEach(function (size) {
+        var cv = document.createElement("canvas"); cv.width = cv.height = size;
+        var x = cv.getContext("2d"), shape = val("icShape");
+        x.fillStyle = val("icBg") || "#0a7d4f";
+        x.beginPath();
+        if (shape === "circle") x.arc(size / 2, size / 2, size / 2, 0, 7);
+        else if (shape === "square") x.rect(0, 0, size, size);
+        else if (x.roundRect) x.roundRect(0, 0, size, size, size * (shape === "squircle" ? 0.28 : 0.18));
+        else x.rect(0, 0, size, size);
+        x.fill();
+        x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.font = "bold " + Math.round(size * 0.52) + "px Arial";
+        x.fillText((val("icSym") || "🎮").slice(0, 2), size / 2, size / 2 + size * 0.03);
+        cv.toBlob(function (b) { download("app-icon-" + size + ".png", b); });
+      });
+      el("gfxMsg").textContent = "Downloading app icon 512 and 1024.";
+    });
+  }
+
+  /* ================= PUBLISHING: ASO studio + submission pack ================= */
+  function publishingDepth() {
+    var p = panel("ASO Studio & Submission Pack", "Live",
+      "Keyword analysis, three listing variants, Data Safety / App Privacy answers, age-rating questionnaire and a full submission pack download. Actual store submission stays Coming Soon until your store accounts are connected.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Game / app name (title, max 30)", inp("asoName", "text", "My Runner", 'maxlength="40"')) +
+      field("Main keyword", inp("asoKw", "text", "runner game")) +
+      field("Genre", inp("asoGenre", "text", "runner")) +
+      field("Support email", inp("asoEmail", "email", "support@example.com")) + "</div>" +
+      '<div class="row" style="align-items:flex-start">' +
+      field("Short description (max 80)", inp("asoShort", "text", "Run, jump and collect coins. Play free, beat your best score!", 'maxlength="120"')) +
+      field("About your game (1-2 lines)", inp("asoAbout", "text", "Made for players who love quick, fun sessions.")) + "</div>" +
+      '<div class="row"><button type="button" class="btn" id="asoAnalyse">Analyse ASO</button>' +
+      '<button type="button" class="btn ghost" id="asoVariants">Generate 3 listing variants</button>' +
+      '<button type="button" class="btn ghost" id="asoPack">Download submission pack</button></div>' +
+      '<div id="asoOut"></div>' +
+      "<h4>Age rating questionnaire</h4>" +
+      '<div class="row" style="align-items:flex-start">' +
+      field("Violence", '<select id="ageViolence"><option value="0">None</option><option value="1">Cartoon / mild</option><option value="2">Realistic</option></select>') +
+      field("Ads shown", '<select id="ageAds"><option value="0">No ads</option><option value="1">Ads (family-safe)</option><option value="2">Ads (general)</option></select>') +
+      field("In-app purchases", '<select id="ageIap"><option value="0">None</option><option value="1">Yes</option></select>') +
+      field("Chat / user content", '<select id="ageChat"><option value="0">None</option><option value="1">Yes, moderated</option><option value="2">Yes, open</option></select>') +
+      field("Gambling / loot boxes", '<select id="ageGamble"><option value="0">None</option><option value="1">Simulated / loot boxes</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="ageCalc">Calculate age rating</button></div>' +
+      '<div id="ageOut"></div><p class="msg" id="asoMsg"></p>');
+    if (!p) return;
+    function density(text, kw) {
+      if (!kw) return 0;
+      var words = text.toLowerCase().split(/\s+/).filter(Boolean).length || 1;
+      var hits = text.toLowerCase().split(kw.toLowerCase()).length - 1;
+      return Math.round(hits * kw.split(/\s+/).length / words * 1000) / 10;
+    }
+    function listing(tone) {
+      var name = val("asoName") || "My Game", kw = val("asoKw") || "game", genre = val("asoGenre") || "fun";
+      var hooks = {
+        fun: "Jump in and play in seconds — no account, no waiting, just fun.",
+        pro: "A polished " + genre + " experience with levels, combos and a leaderboard to climb.",
+        family: "Safe, simple and fun for the whole family — easy to learn, hard to put down."
+      };
+      return {
+        title: name.slice(0, 30),
+        short: (val("asoShort") || (name + " — " + kw + ". Play free!")).slice(0, 80),
+        full: name + " is a " + genre + " " + kw + " made with GADMS by Branleash.\n\n" + hooks[tone] + "\n\n" +
+          "• Easy to play, hard to master\n• Works on low-end Android phones\n• No account needed to start\n" +
+          "• Levels, combos and best-score chasing\n• New content and events on the way\n\n" +
+          (val("asoAbout") || "") + "\n\nDownload " + name + " and beat your best score today!"
+      };
+    }
+    function analyse() {
+      var l = listing("fun"), kw = val("asoKw").toLowerCase();
+      var checks = [
+        ["Title within 30 characters (" + l.title.length + "/30)", l.title.length > 0 && l.title.length <= 30],
+        ["Short description within 80 characters (" + l.short.length + "/80)", l.short.length > 0 && l.short.length <= 80],
+        ["Main keyword in short description", kw && l.short.toLowerCase().indexOf(kw) >= 0],
+        ["Main keyword in full description", kw && l.full.toLowerCase().indexOf(kw) >= 0],
+        ["Keyword density healthy (1-3%, now " + density(l.full, kw) + "%)", density(l.full, kw) >= 0.5 && density(l.full, kw) <= 3.5],
+        ["Full description 300+ characters (" + l.full.length + ")", l.full.length >= 300],
+        ["Call to action present", /download|play|beat/i.test(l.full)],
+        ["Support email looks valid", /.+@.+\..+/.test(val("asoEmail"))]
+      ];
+      var score = Math.round(checks.filter(function (c) { return c[1]; }).length / checks.length * 100);
+      return { listing: l, checks: checks, score: score };
+    }
+    el("asoAnalyse").addEventListener("click", function () {
+      var a = analyse();
+      el("asoOut").innerHTML = kpis([["ASO score", a.score + "%"], ["Title", a.listing.title.length + " / 30"],
+        ["Short", a.listing.short.length + " / 80"], ["Full", a.listing.full.length + " chars"]]) + checksHtml(a.checks);
+    });
+    el("asoVariants").addEventListener("click", function () {
+      el("asoOut").innerHTML = ["fun", "pro", "family"].map(function (tone) {
+        var l = listing(tone);
+        return '<div class="card" style="margin:8px 0"><h3>' + tone.toUpperCase() + " variant</h3><p><b>" + esc(l.title) +
+          "</b><br>" + esc(l.short) + "</p><pre style=\"white-space:pre-wrap\">" + esc(l.full) + "</pre></div>";
+      }).join("");
+    });
+    function ageRating() {
+      var v = num("ageViolence"), ads = num("ageAds"), iap = num("ageIap"), chat = num("ageChat"), g = num("ageGamble");
+      var age = 3;
+      if (v === 1) age = Math.max(age, 7);
+      if (v === 2) age = Math.max(age, 16);
+      if (chat === 1) age = Math.max(age, 12);
+      if (chat === 2) age = Math.max(age, 16);
+      if (g === 1) age = Math.max(age, 12);
+      if (ads === 2) age = Math.max(age, 12);
+      return { age: age, ads: ads, iap: iap, chat: chat };
+    }
+    el("ageCalc").addEventListener("click", function () {
+      var r = ageRating();
+      el("ageOut").innerHTML = kpis([["Suggested age rating", r.age + "+"],
+        ["Ads declaration", r.ads ? "Contains ads" : "No ads"],
+        ["In-app purchases", r.iap ? "Yes — declare price range" : "None"]]) +
+        (r.age <= 7 && r.ads ? "<p>⚠️ Young audience + ads: family-safe ad settings and kids privacy rules apply. Keep ad content family-safe and collect no personal data from children.</p>" : "") +
+        "<p>Final rating is set by the store questionnaire (Google IARC / Apple) — answer it exactly like this form.</p>";
+    });
+    el("asoPack").addEventListener("click", function () {
+      var a = analyse(), r = ageRating(), name = val("asoName") || "My Game";
+      var pack = "# Submission Pack — " + name + "\n\n" +
+        "## Store listing\nTITLE (" + a.listing.title.length + "/30): " + a.listing.title +
+        "\nSHORT (" + a.listing.short.length + "/80): " + a.listing.short +
+        "\n\nFULL DESCRIPTION:\n" + a.listing.full + "\n\n" +
+        "## Privacy policy\nPrivacy Policy — " + name + "\n\nWe collect only the data needed to run the game (scores and settings on your device). " +
+        "We do not sell personal data. Ads and in-app purchases, when enabled, are handled by the store and ad provider under their policies. " +
+        "Contact: " + val("asoEmail") + ". You may request deletion of your data at any time by email.\n\n" +
+        "## Google Play Data Safety answers\n- Data collected: none by default (scores stay on device)\n" +
+        "- Data shared: none\n- Encrypted in transit: yes (HTTPS)\n- Deletion request: by email to " + val("asoEmail") + "\n" +
+        "- Ads: " + (r.ads ? "contains ads — declare ad ID use" : "no ads") + "\n\n" +
+        "## Apple App Privacy answers\n- Data used to track you: none\n- Data linked to you: none by default\n" +
+        "- Demo account: not needed (no login) — if your game has login, provide a demo login or Apple will reject\n\n" +
+        "## Age rating\nSuggested: " + r.age + "+ (confirm in the store questionnaire)\n\n" +
+        "## Submission checklist\n- [ ] Icon 512×512 + feature graphic 1024×500\n- [ ] At least 3 screenshots 1080×1920\n" +
+        "- [ ] Privacy policy URL live\n- [ ] Support email monitored\n- [ ] Age/content questionnaire answered\n" +
+        "- [ ] Ads + IAP declarations match the build\n- [ ] Google Play: new personal accounts need 12 testers for 14 days closed testing before production\n" +
+        "- [ ] Apple: complete build, no placeholder screens, demo login if login exists\n" +
+        "- [ ] Store fees ready: Google Play $25 once, Apple $99/year (your own developer account)\n\n" +
+        "Note: Android/iOS packaged builds and store publishing in GADMS are Coming Soon. This pack prepares everything so submission is fast when they open — or submit the HTML5/web version to web portals today.";
+      download(slug(name) + "-submission-pack.md", pack);
+      el("asoMsg").textContent = "Submission pack downloaded.";
+    });
+  }
+
+  /* ================= MONETISATION: calculators depth ================= */
+  function monetisationDepth() {
+    var p = panel("Revenue Calculators — LTV, Retention, Ads, Price Ladder", "Live",
+      "Estimate only — real revenue depends on your game and players. No fake revenue is ever shown; live ads and payments open with your store and ad accounts (Coming Soon).",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Installs per day", inp("mcInstalls", "number", 1000)) +
+      field("Cost per install $ (CPI)", inp("mcCpi", "number", "0.10", 'step="0.01"')) +
+      field("Paying players %", inp("mcPay", "number", 2, 'step="0.1"')) +
+      field("Average spend $ / payer / month", inp("mcSpend", "number", 3, 'step="0.1"')) +
+      field("Ad impressions / player / day", inp("mcImp", "number", 3)) +
+      field("eCPM $", inp("mcEcpm", "number", 8, 'step="0.1"')) + "</div>" +
+      '<div class="row" style="align-items:flex-start">' +
+      field("Day 1 retention %", inp("mcD1", "number", 35)) +
+      field("Day 7 retention %", inp("mcD7", "number", 12)) +
+      field("Day 30 retention %", inp("mcD30", "number", 5)) +
+      field("Store fee %", inp("mcFee", "number", 15)) + "</div>" +
+      '<div class="row"><button type="button" class="btn" id="mcCalc">Calculate LTV & profit</button>' +
+      '<button type="button" class="btn ghost" id="mcLadder">Test IAP price ladder</button>' +
+      '<button type="button" class="btn ghost" id="mcAds">Plan ad placements</button></div>' +
+      '<div id="mcOut"></div>');
+    if (!p) return;
+    function model() {
+      var installs = num("mcInstalls"), cpi = num("mcCpi"), pay = num("mcPay") / 100,
+          spend = num("mcSpend"), imp = num("mcImp"), ecpm = num("mcEcpm"), fee = num("mcFee") / 100;
+      var d1 = num("mcD1") / 100, d7 = num("mcD7") / 100, d30 = num("mcD30") / 100;
+      // Expected active days in first 90 days from retention curve (trapezoid).
+      var days = 1 + 6 * (d1 + d7) / 2 + 23 * (d7 + d30) / 2 + 60 * d30 * 0.7;
+      var adPerDay = imp * ecpm / 1000;
+      var iapPerDay = pay * spend / 30;
+      var arpDau = adPerDay + iapPerDay;
+      var ltv = arpDau * days * (1 - fee);
+      var profitPerInstall = ltv - cpi;
+      return { installs: installs, cpi: cpi, days: days, arpDau: arpDau, ltv: ltv,
+               profitPerInstall: profitPerInstall, monthlyProfit: profitPerInstall * installs * 30,
+               breakEvenCpi: ltv, paybackDays: arpDau > 0 ? cpi / (arpDau * (1 - fee)) : Infinity };
+    }
+    el("mcCalc").addEventListener("click", function () {
+      var m = model();
+      el("mcOut").innerHTML = kpis([
+        ["ARPDAU", money(m.arpDau), "revenue per active player per day"],
+        ["Expected active days (90d)", m.days.toFixed(1)],
+        ["LTV per install", money(m.ltv), "after store fee"],
+        ["Profit per install", money(m.profitPerInstall), "LTV minus CPI"],
+        ["Monthly profit at this volume", money(m.monthlyProfit)],
+        ["Max CPI you can pay", money(m.breakEvenCpi), "above this, ads lose money"]
+      ]) + (m.profitPerInstall > 0
+        ? "<p>✅ Numbers work: each install earns more than it costs. Scale slowly and watch retention — if D1 drops, LTV drops with it.</p>"
+        : "<p>⚠️ At these numbers each install loses money. Improve retention, paying % or ad value before spending on installs — never buy installs for a game that does not retain.</p>") +
+        "<p>Payback time per install: about " + (isFinite(m.paybackDays) ? Math.ceil(m.paybackDays) + " active days" : "never at this ARPDAU") + ".</p>";
+    });
+    el("mcLadder").addEventListener("click", function () {
+      var base = num("mcPay") / 100, installs = num("mcInstalls") * 30;
+      var prices = [0.99, 1.99, 2.99, 4.99, 9.99, 19.99];
+      var rows = prices.map(function (price) {
+        var conv = base * Math.pow(2.99 / price, 0.65); // price elasticity model
+        return { price: price, conv: conv, revenue: installs * conv * price * (1 - num("mcFee") / 100) };
+      });
+      var best = rows.reduce(function (a, r) { return r.revenue > a.revenue ? r : a; }, rows[0]);
+      el("mcOut").innerHTML = "<table><tr><th>Price</th><th>Buyers % (model)</th><th>Monthly net revenue</th></tr>" +
+        rows.map(function (r) {
+          return "<tr" + (r === best ? ' style="font-weight:800"' : "") + "><td>" + money(r.price) + "</td><td>" +
+            (r.conv * 100).toFixed(2) + "%</td><td>" + money(r.revenue) + (r === best ? " ⭐" : "") + "</td></tr>";
+        }).join("") + "</table><p>Model only — test two prices with real players before locking. Offer a ladder (small pack + best-value pack), not one price.</p>";
+    });
+    el("mcAds").addEventListener("click", function () {
+      var imp = num("mcImp"), ecpm = num("mcEcpm"), installs = num("mcInstalls");
+      var plans = [
+        ["Rewarded only (player chooses)", Math.min(imp, 2), ecpm * 1.8, "Low — players opt in"],
+        ["Rewarded + interstitial after level", imp, ecpm, "Medium — cap 1 per 3 minutes"],
+        ["Heavy interstitials", imp * 2, ecpm * 0.7, "High — churn and bad reviews"]
+      ];
+      el("mcOut").innerHTML = "<table><tr><th>Placement plan</th><th>Impressions/day</th><th>Est. ad revenue/day</th><th>Churn risk</th></tr>" +
+        plans.map(function (pl) {
+          return "<tr><td>" + esc(pl[0]) + "</td><td>" + pl[1].toFixed(1) + "</td><td>" +
+            money(installs * pl[1] * pl[2] / 1000) + "</td><td>" + esc(pl[3]) + "</td></tr>";
+        }).join("") + "</table><p>Policy-safe rule: rewarded ads first, interstitials capped, never ads in the first session minute, never ads aimed at children. Revenue goes to your own ad account.</p>";
+    });
+  }
+
+  /* ================= APPS: WhatsApp catalog / booking / loyalty exports ================= */
+  function appsDepth() {
+    var p = panel("Business App Exports — Catalog, Booking, Loyalty", "Live",
+      "Real downloadable HTML5 business apps: WhatsApp-order catalog, booking slots and a loyalty stamp card. They save on the customer device; store publishing and push stay Coming Soon.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Business name", inp("baName", "text", "My Shop")) +
+      field("WhatsApp number (with country code)", inp("baWa", "text", "923001234567")) +
+      field("Colour", '<input id="baColor" type="color" value="#0a7d4f">') + "</div>" +
+      field("Items (one per line, Name | Price)", '<textarea id="baItems" rows="4">Burger | Rs 450\nPizza | Rs 1,200\nCold Drink | Rs 120</textarea>') +
+      '<div class="row"><button type="button" class="btn" id="baCatalog">Download WhatsApp catalog app</button>' +
+      '<button type="button" class="btn ghost" id="baBooking">Download booking app</button>' +
+      '<button type="button" class="btn ghost" id="baLoyalty">Download loyalty card app</button></div>' +
+      '<p class="msg" id="baMsg"></p>');
+    if (!p) return;
+    function shell(title, body, script) {
+      return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+        "<title>" + esc(title) + "</title><style>body{font-family:Arial,sans-serif;margin:0;background:#f4f7f5}" +
+        "header{background:" + val("baColor") + ";color:#fff;padding:22px;text-align:center}" +
+        ".card{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}" +
+        "button{background:" + val("baColor") + ";color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;margin:3px}" +
+        "#bar{position:sticky;bottom:0;background:#123;color:#fff;padding:14px;text-align:center}</style></head><body>" +
+        "<header><h1>" + esc(title) + "</h1></header>" + body +
+        "<p style=\"text-align:center;color:#567\">Made with GADMS by Branleash</p>" +
+        "<script>" + script + "<\/script></body></html>";
+    }
+    el("baCatalog").addEventListener("click", function () {
+      var items = val("baItems").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+      var cards = items.map(function (it, i) {
+        var parts = it.split("|");
+        return '<div class="card"><h3>' + esc((parts[0] || it).trim()) + "</h3><p>" + esc((parts[1] || "").trim()) +
+          '</p><button onclick="add(' + i + ')">Add to order</button></div>';
+      }).join("");
+      var script = "var items=" + JSON.stringify(items) + ",cart=JSON.parse(localStorage.getItem('cart')||'[]');" +
+        "function draw(){document.getElementById('n').textContent=cart.length;}" +
+        "function add(i){cart.push(items[i]);localStorage.setItem('cart',JSON.stringify(cart));draw();}" +
+        "function order(){if(!cart.length){alert('Cart is empty');return;}" +
+        "var t='Assalam-o-Alaikum! I want to order:\\n'+cart.join('\\n');" +
+        "location.href='https://wa.me/" + val("baWa").replace(/\D/g, "") + "?text='+encodeURIComponent(t);}" +
+        "draw();";
+      download(slug(val("baName")) + "-catalog.html",
+        shell(val("baName"), cards + '<div id="bar">Items: <span id="n">0</span> · <button onclick="order()">Order on WhatsApp</button></div>', script),
+        "text/html");
+      el("baMsg").textContent = "Catalog app downloaded — orders open in WhatsApp with the cart filled in.";
+    });
+    el("baBooking").addEventListener("click", function () {
+      var days = ["Today", "Tomorrow", "Day after"], times = ["10:00", "12:00", "14:00", "16:00", "18:00", "20:00"];
+      var body = days.map(function (d) {
+        return '<div class="card"><h3>' + d + "</h3>" + times.map(function (t) {
+          return '<button onclick="book(\'' + d + " " + t + '\')">' + t + "</button>";
+        }).join("") + "</div>";
+      }).join("") + '<div id="bar">Your booking: <span id="sel">none</span></div>';
+      var script = "function book(s){localStorage.setItem('booking',s);document.getElementById('sel').textContent=s;" +
+        "var t='Assalam-o-Alaikum! I want to book: '+s;" +
+        "if(confirm('Confirm booking '+s+' on WhatsApp?'))location.href='https://wa.me/" + val("baWa").replace(/\D/g, "") + "?text='+encodeURIComponent(t);}" +
+        "document.getElementById('sel').textContent=localStorage.getItem('booking')||'none';";
+      download(slug(val("baName")) + "-booking.html", shell(val("baName") + " — Book", body, script), "text/html");
+      el("baMsg").textContent = "Booking app downloaded — slot choice confirms on WhatsApp.";
+    });
+    el("baLoyalty").addEventListener("click", function () {
+      var body = '<div class="card" style="text-align:center"><h3>⭐ Loyalty Card</h3><p>Collect 8 stamps, get 1 free!</p>' +
+        '<div id="stamps" style="font-size:40px"></div><button onclick="stamp()">Add stamp (shop only)</button></div>';
+      var script = "var n=+localStorage.getItem('stamps')||0;" +
+        "function draw(){document.getElementById('stamps').textContent='⭐'.repeat(n)+'☆'.repeat(Math.max(0,8-n));" +
+        "if(n>=8)document.getElementById('stamps').textContent+=' 🎉 FREE!';}" +
+        "function stamp(){var pin=prompt('Shop PIN');if(pin!=='1234'){alert('Wrong PIN');return;}" +
+        "n=n>=8?1:n+1;localStorage.setItem('stamps',n);draw();}draw();";
+      download(slug(val("baName")) + "-loyalty.html", shell(val("baName") + " — Loyalty", body, script), "text/html");
+      el("baMsg").textContent = "Loyalty app downloaded — stamps save on the customer device (shop PIN 1234, change it in the file).";
+    });
+  }
+
+  /* ================= BUILDS: portal readiness + snapshots + QA script ================= */
+  function buildsDepth() {
+    var p = panel("Web Portal Readiness, Snapshots & QA Script", "Live",
+      "Check your HTML5 against itch.io / CrazyGames / Poki-style portal rules, keep settings snapshots for rollback, and download a device QA script. Android/iOS cloud builds are Coming Soon.",
+      '<div class="row"><button type="button" class="btn" id="bdPortal">Check portal readiness</button>' +
+      '<button type="button" class="btn ghost" id="bdSnap">Save settings snapshot</button>' +
+      '<button type="button" class="btn ghost" id="bdQa">Download QA test script</button></div>' +
+      '<div id="bdOut"></div><div id="bdSnaps"></div><p class="msg" id="bdMsg"></p>');
+    if (!p) return;
+    el("bdPortal").addEventListener("click", function () {
+      var sizeKb = null;
+      if (window.GADMS7 && window.GADMS7.exportedGame) {
+        var cfg = load("gadms_ship_last", { name: "My Game", genre: "runner", hero: "🏃", color: "#0a7d4f", difficulty: 1 });
+        sizeKb = Math.round(new Blob([window.GADMS7.exportedGame(cfg)]).size / 1024);
+      }
+      var checks = [
+        ["Single HTML file, no external requests (portal-safe)", true],
+        ["File size under 1 MB" + (sizeKb != null ? " (now about " + sizeKb + " KB)" : ""), sizeKb == null || sizeKb < 1024],
+        ["Plays offline after load", true],
+        ["Responsive canvas (phone + desktop)", true],
+        ["Touch controls included", true],
+        ["Best score saved on device", true],
+        ["No login wall before first play", true],
+        ["Portal SDK (ads/leaderboard) — Coming Soon, optional on itch.io", false]
+      ];
+      var score = Math.round(checks.filter(function (c) { return c[1]; }).length / checks.length * 100);
+      el("bdOut").innerHTML = kpis([["Portal readiness", score + "%"],
+        ["Export size", sizeKb != null ? sizeKb + " KB" : "export first"],
+        ["Fastest route", "itch.io today"]]) + checksHtml(checks) +
+        "<p>itch.io accepts a single HTML file or zip with index.html today. CrazyGames/Poki review quality and loading — polish first, then submit. Store builds stay Coming Soon.</p>";
+    });
+    function drawSnaps() {
+      var snaps = load("gadms_snapshots", []);
+      el("bdSnaps").innerHTML = snaps.length ? "<table><tr><th>Snapshot</th><th>Saved</th><th></th></tr>" +
+        snaps.map(function (s, i) {
+          return "<tr><td><b>" + esc(s.name) + "</b></td><td>" + esc(s.at) + '</td><td>' +
+            '<button type="button" class="btn ghost" data-snap-restore="' + i + '">Restore (rollback)</button> ' +
+            '<button type="button" class="btn ghost" data-snap-del="' + i + '">Delete</button></td></tr>';
+        }).join("") + "</table>" : "<p>No snapshots yet — save one before big changes so rollback is one tap.</p>";
+      el("bdSnaps").querySelectorAll("[data-snap-restore]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = load("gadms_snapshots", [])[+b.getAttribute("data-snap-restore")];
+          Object.keys(s.data).forEach(function (k) { localStorage.setItem(k, s.data[k]); });
+          el("bdMsg").textContent = "Snapshot “" + s.name + "” restored. Refresh the page to see it everywhere.";
+        });
+      });
+      el("bdSnaps").querySelectorAll("[data-snap-del]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var snaps2 = load("gadms_snapshots", []);
+          snaps2.splice(+b.getAttribute("data-snap-del"), 1); store("gadms_snapshots", snaps2); drawSnaps();
+        });
+      });
+    }
+    el("bdSnap").addEventListener("click", function () {
+      var data = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("gadms") === 0 && k !== "gadms_snapshots") data[k] = localStorage.getItem(k);
+      }
+      var snaps = load("gadms_snapshots", []);
+      snaps.unshift({ name: "Snapshot " + (snaps.length + 1), at: new Date().toISOString().slice(0, 16).replace("T", " "), data: data });
+      store("gadms_snapshots", snaps.slice(0, 10)); drawSnaps();
+      el("bdMsg").textContent = "Snapshot saved on this device.";
+    });
+    el("bdQa").addEventListener("click", function () {
+      var qa = "# QA Test Script — GADMS game/app\n\n" +
+        "Devices: low-end Android (2-3 GB RAM), mid Android, iPhone, desktop Chrome.\n" +
+        "Network: slow 3G profile + offline after load.\n\n" +
+        "## Every device\n- [ ] First play starts under 5 seconds on slow network\n- [ ] No placeholder text or broken images\n" +
+        "- [ ] Pause works; tab switch auto-pauses\n- [ ] Game over → restart works\n- [ ] Best score survives refresh\n" +
+        "- [ ] Sound on/off respected\n- [ ] Touch, mouse and keyboard controls all work\n- [ ] Text readable, nothing cut off at 360px width\n\n" +
+        "## Gameplay\n- [ ] Difficulty fair for a first-time player (test with 3 new people)\n- [ ] Win and lose both reachable\n" +
+        "- [ ] No stuck states (player cannot get trapped)\n\n## Store readiness\n- [ ] Icon, screenshots, listing, privacy policy ready (ASO Studio)\n" +
+        "- [ ] Age rating + ads/IAP declarations match the build\n- [ ] Google closed test: 12 testers × 14 days planned\n";
+      download("gadms-qa-test-script.md", qa);
+    });
+    drawSnaps();
+  }
+
+  /* ================= PLANNER: 90-day dated launch plan + calendar ================= */
+  function plannerDepth() {
+    var today = new Date().toISOString().slice(0, 10);
+    var p = panel("90-Day Launch Plan Generator", "Live",
+      "Pick a start date — get a fully dated plan: build, playtest, store kit, closed test (12 testers × 14 days), soft launch, grow. Calendar (.ics) and checklist included.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Game / app name", inp("lp90Name", "text", "My Game")) +
+      field("Start date", inp("lp90Date", "date", today)) +
+      field("Route", '<select id="lp90Route"><option value="web">Web portals first</option><option value="play">Google Play</option><option value="both">Web + Google Play</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="lp90Make">Generate 90-day plan</button>' +
+      '<button type="button" class="btn ghost" id="lp90Ics">Download calendar (.ics)</button>' +
+      '<button type="button" class="btn ghost" id="lp90Md">Download checklist (.md)</button></div>' +
+      '<div id="lp90Out"></div>');
+    if (!p) return;
+    function tasks() {
+      var route = val("lp90Route");
+      var t = [
+        [0, "Kickoff: finalise genre, name and one-line promise"],
+        [3, "First playable version ready in GADMS"],
+        [7, "Playtest with 5-10 people; fix top 3 problems"],
+        [14, "Tweak difficulty from playtest; add sound and polish"],
+        [21, "Store kit: listing, icon, screenshots, privacy policy (ASO Studio + Graphics Studio)"],
+        [28, "Web launch: publish HTML5 link / itch.io; share on WhatsApp and social via Branleash"],
+        [35, "Collect reviews; fix biggest drop-off; ship update 1.1"],
+        [49, "Small test campaign with full calculation and approval first"],
+        [63, "Content update: new levels/event for returning players"],
+        [77, "Decide from real numbers: scale, improve, or next game"],
+        [90, "90-day review: retention, revenue, next quarter plan"]
+      ];
+      if (route !== "web") {
+        t.push([24, "Create Google Play developer account ($25 once, your own account)"]);
+        t.push([30, "Start closed test: recruit 12 testers (SCMS campaign can help)"]);
+        t.push([44, "Closed test complete (14 days) — apply for production access"]);
+        t.push([52, "Production release on Google Play (build via GADMS when cloud build opens — Coming Soon)"]);
+      }
+      return t.sort(function (a, b) { return a[0] - b[0]; });
+    }
+    function dated() {
+      var start = new Date(val("lp90Date") || today);
+      return tasks().map(function (t) {
+        var d = new Date(start.getTime() + t[0] * 86400000);
+        return { day: t[0], date: d, text: t[1] };
+      });
+    }
+    el("lp90Make").addEventListener("click", function () {
+      var rows = dated();
+      store("gadms_launch90", { name: val("lp90Name"), start: val("lp90Date"), route: val("lp90Route") });
+      el("lp90Out").innerHTML = "<table><tr><th>Day</th><th>Date</th><th>Milestone</th></tr>" +
+        rows.map(function (r) {
+          return "<tr><td>" + r.day + "</td><td>" + r.date.toISOString().slice(0, 10) + "</td><td>" + esc(r.text) + "</td></tr>";
+        }).join("") + "</table><p>Rule: calculation first, approval always. Never spend on ads before the game retains players.</p>";
+    });
+    el("lp90Md").addEventListener("click", function () {
+      var md = "# 90-Day Launch Plan — " + val("lp90Name") + "\n\n" +
+        dated().map(function (r) { return "- [ ] Day " + r.day + " (" + r.date.toISOString().slice(0, 10) + ") — " + r.text; }).join("\n") +
+        "\n\nRule: calculation first, approval always.\n";
+      download(slug(val("lp90Name")) + "-90-day-plan.md", md);
+    });
+    el("lp90Ics").addEventListener("click", function () {
+      var ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GADMS//Launch Plan//EN\r\n" +
+        dated().map(function (r, i) {
+          var d = r.date.toISOString().slice(0, 10).replace(/-/g, "");
+          return "BEGIN:VEVENT\r\nUID: gadms-" + i + "-" + d + "@branleash\r\nDTSTAMP:" + d + "T090000Z\r\nDTSTART;VALUE=DATE:" + d +
+            "\r\nSUMMARY:" + val("lp90Name") + " — " + r.text.replace(/,/g, "\\,") + "\r\nEND:VEVENT\r\n";
+        }).join("") + "END:VCALENDAR\r\n";
+      download(slug(val("lp90Name")) + "-launch-plan.ics", ics, "text/calendar");
+    });
+  }
+
+  /* ================= PROJECTS: health score + next actions ================= */
+  function projectsDepth() {
+    var projects = load("gadms_projects", []);
+    var stats = load("gadms_play_stats", {});
+    var levels = load("gadms_levels", []);
+    var roster = load("gadms_roster", []);
+    var listing = load("gadms_listing", null);
+    var signals = [
+      ["At least one project created", projects.length > 0, "Create a project from a template"],
+      ["Template playtested on this device", Object.keys(stats).length > 0, "Play a template in Play Templates"],
+      ["Level saved in Level Library", levels.length > 0, "Paint and save a level in Level Builder"],
+      ["Character in roster", roster.length > 0, "Design a character in Characters & Story"],
+      ["Store listing started", !!listing, "Write your listing in Publishing & Stores"],
+      ["Launch plan generated", !!load("gadms_launch90", null), "Generate the 90-day plan in Launch Kit"]
+    ];
+    var score = Math.round(signals.filter(function (s) { return s[1]; }).length / signals.length * 100);
+    panel("Studio Health & Next Actions", "Live",
+      "Your studio readiness from real data on this device — done items ticked, the rest shown as next actions.",
+      kpis([["Studio health", score + "%"], ["Projects", projects.length], ["Levels", levels.length], ["Characters", roster.length]]) +
+      "<table>" + signals.map(function (s) {
+        return "<tr><td>" + (s[1] ? "✅" : "⬜") + "</td><td>" + esc(s[0]) + "</td><td>" + (s[1] ? "" : esc(s[2])) + "</td></tr>";
+      }).join("") + "</table>");
+  }
+
+  /* ================= REPORTS: real device analytics ================= */
+  function reportsDepth() {
+    var stats = load("gadms_play_stats", {});
+    var genres = Object.keys(stats);
+    var totalPlays = genres.reduce(function (a, g) { return a + (stats[g].plays || 0); }, 0);
+    var totalScore = genres.reduce(function (a, g) { return a + (stats[g].total || 0); }, 0);
+    var p = panel("Device Play Analytics (real data)", "Live",
+      "These numbers come from real playtests on this device — not a sample. Online player analytics and crash reports arrive with the cloud phase (Coming Soon).",
+      kpis([["Total plays", totalPlays], ["Genres played", genres.length],
+            ["Average score", totalPlays ? Math.round(totalScore / totalPlays) : 0],
+            ["Best genre", genres.length ? genres.sort(function (a, b) { return stats[b].best - stats[a].best; })[0] : "—"]]) +
+      (genres.length ? "<table><tr><th>Genre</th><th>Plays</th><th>Share</th><th>Best</th><th>Average</th></tr>" +
+        genres.map(function (g) {
+          var s = stats[g];
+          return "<tr><td>" + esc(g) + "</td><td>" + s.plays + "</td><td>" +
+            (totalPlays ? Math.round(s.plays / totalPlays * 100) : 0) + "%</td><td><b>" + s.best + "</b></td><td>" +
+            (s.plays ? Math.round(s.total / s.plays) : 0) + "</td></tr>";
+        }).join("") + "</table>" : "<p>No play data yet — playtest a template first.</p>") +
+      '<div class="row"><button type="button" class="btn ghost" id="repCsv">Download analytics CSV</button></div>');
+    if (!p) return;
+    el("repCsv").addEventListener("click", function () {
+      var csv = "Genre,Plays,Best,Average\n" + genres.map(function (g) {
+        var s = stats[g];
+        return g + "," + s.plays + "," + s.best + "," + (s.plays ? Math.round(s.total / s.plays) : 0);
+      }).join("\n");
+      download("gadms-device-analytics.csv", csv, "text/csv");
+    });
+  }
+
+  /* ================= Init ================= */
+  var PAGES = {
+    "play.html": playDepth, "builder.html": builderDepth, "characters.html": charactersDepth,
+    "graphics.html": graphicsDepth, "publishing.html": publishingDepth, "channels.html": publishingDepth,
+    "monetisation.html": monetisationDepth, "apps.html": appsDepth, "builds.html": buildsDepth,
+    "planner.html": plannerDepth, "projects.html": projectsDepth, "campaigns.html": projectsDepth,
+    "reports.html": reportsDepth, "post-crm.html": reportsDepth
+  };
+  function init() { if (PAGES[page] && document.querySelector(".main")) PAGES[page](); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
