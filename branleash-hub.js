@@ -42,7 +42,7 @@ window.BranleashHub.send=async function(toApp,title,detail,kind){
  if(!bid) throw new Error("Sign in first (same Branleash account), then send.");
  var row={business_id:bid,from_app:curApp(),to_app:toApp,title:title,detail:detail||"",kind:kind||"handoff",status:"waiting"};
  var r=await sb.from("branleash_handoffs").insert(row).select().single();
- if(r.error) throw new Error(r.error.message+" — run branleash-link-subscription-v1.sql in Supabase once.");
+ if(r.error) throw new Error(r.error.message+".");
  return r.data;
 };
 window.BranleashHub.inbox=async function(){
@@ -126,7 +126,7 @@ function applyGating(state){
  });
  var note=document.getElementById("bhGateNote");
  if(note){
-  if(!state.ok)note.textContent="Subscription check is not connected yet, so nothing is locked. Owner: run branleash-link-subscription-v1.sql once in Supabase.";
+  if(!state.ok)note.textContent="Subscription check is not available right now, so nothing is locked.";
   else if(state.owner)note.textContent="Owner account — all five softwares are open for you.";
   else if(!state.signedIn)note.textContent="Sign in with your Branleash account to see your softwares. Only the software in your subscription opens; the rest show Locked + Subscribe.";
   else if(state.legacy)note.textContent="Your existing SCMS subscription is recognised. Every other software needs its own subscription — tap Subscribe on its locked card.";

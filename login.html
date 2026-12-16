@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv18"><link rel="icon" href="/favicon.ico?v=gadmsv18" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v18"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v18"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v18"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv20"><link rel="icon" href="/favicon.ico?v=gadmsv20" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v18"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v18"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v18"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
@@ -125,8 +125,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms18">
-<script src="/owner-theme.js?v=gadms18"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms20">
+<script src="/owner-theme.js?v=gadms20"></script></head>
 <body>
 <div class="card">
   <div class="lang">
@@ -1323,7 +1323,7 @@ async function signIn(){
 }
 async function signInGoogle(){
   const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/login.html" } });
-  if (error) say("Google sign-in is not enabled yet. Please use email sign-in, or ask the owner to enable Google in Supabase.");
+  if (error) say("Google sign-in is not available yet. Please use email sign-in.");
 }
 async function sendReset(){
   const email = document.getElementById("fEmail").value.trim();
@@ -1331,11 +1331,12 @@ async function sendReset(){
   await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/reset-password.html" });
   say("If an account exists for this email, a reset link has been sent. Please check your inbox.");
 }
+function nextPage(){try{var n=new URLSearchParams(location.search).get("next");if(n&&/^[a-z0-9-]+\.html$/i.test(n))return "/"+n;}catch(e){}return "/dashboard.html";}
 async function checkBusiness(){
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
   const { data } = await sb.from("businesses").select("*").eq("auth_user_id", user.id);
-  if (data && data.length > 0){ window.location.href = "/dashboard.html"; }
+  if (data && data.length > 0){ window.location.href = nextPage(); }
   else {
     document.getElementById("authBox").style.display = "none";
     document.getElementById("continueBox").style.display = "none";
@@ -1382,7 +1383,7 @@ async function saveKyc(){
   }
   if (error){ say("Error: " + error.message); return; }
   say("Saved! Taking you to your dashboard...");
-  setTimeout(() => window.location.href = "/dashboard.html", 800);
+  setTimeout(() => window.location.href = nextPage(), 800);
 }
 async function loadPrice(){
   const box = document.getElementById("priceBox");
@@ -1472,7 +1473,7 @@ sb.auth.getSession().then(({ data }) => {
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms18"></script>
+<script src="/support.js?v=gadms20"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1567,7 +1568,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms18"></script>
-<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms18" defer></script>
-<script src="branleash-hub.js?v=gadms18" defer></script><script src="/micro-fix.js?v=gadms18"></script></body>
+<script src="lang.js?v=gadms20"></script>
+<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms20" defer></script>
+<script src="branleash-hub.js?v=gadms20" defer></script><script src="/micro-fix.js?v=gadms20"></script></body>
 </html>

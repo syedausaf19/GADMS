@@ -1,10 +1,11 @@
 // Owner theme: one theme system; UI colours come from CSS variables set from saved settings.
+(function(){try{var p=(location.pathname.split("/").pop()||"").replace(/\.html$/i,"").toLowerCase();var PUB={"":1,"index":1,"login":1,"subscription":1,"checkout":1,"hub":1,"guide":1,"faq":1,"terms":1,"reset-password":1,"partner":1,"bio":1,"status":1};if(PUB[p])return;var ok=false;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^sb-.*-auth-token$/.test(k)&&(localStorage.getItem(k)||"").indexOf("access_token")>-1){ok=true;break;}}if(!ok){document.documentElement.style.visibility="hidden";location.replace("/login.html?next="+encodeURIComponent(p+".html"));}}catch(e){}})();
 (function(){try{
  var SOFT="gadms",URL_="https://knobvpnvbvdgogkmldby.supabase.co",KEY_="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
  function hex(v,d){return /^#[0-9a-fA-F]{6}$/.test(v||"")?v:d;}
  function lum(h){h=h.replace("#","");var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
- function on(h){return lum(h)>0.25?"#1a1a1a":"#ffffff";}
- function ink(h){return lum(h)>0.25?"#1a1a1a":h;}
+ function on(h){return lum(h)>0.20?"#1a1a1a":"#ffffff";}
+ function ink(h){return lum(h)>0.18?"#065f3c":h;}
  function apply(s){
   function v(f,d){return hex(s["owner_theme_"+SOFT+"_"+f]||s["color_"+f]||s.brand_color,d);}
   var sidebar=v("sidebar","#0a7d4f"),btn=v("button","#0a7d4f"),head=v("heading","#0a7d4f"),

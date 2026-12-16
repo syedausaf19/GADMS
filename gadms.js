@@ -59,6 +59,18 @@ window.GADMS = (function () {
       if (genre === "platformer") S = { x: 40, y: 280, vy: 0, coins: [[150, 240], [280, 180], [420, 240], [540, 150]], got: [0, 0, 0, 0] };
       if (genre === "racing") S = { lane: 1, x: 320, cars: [], t: 0, speed: 5 };
       if (genre === "shooter") S = { x: 320, shots: [], foes: [], t: 0 };
+      if (genre === "quiz") S = { q: 0, sel: -1, qs: [
+        ["Which planet is known as the Red Planet?", ["Venus", "Mars", "Jupiter", "Saturn"], 1],
+        ["How many sides does a hexagon have?", ["5", "6", "7", "8"], 1],
+        ["What is 15 + 27?", ["32", "42", "52", "41"], 1],
+        ["Which ocean is the largest?", ["Atlantic", "Indian", "Arctic", "Pacific"], 3],
+        ["Water is made of hydrogen and…?", ["Carbon", "Oxygen", "Nitrogen", "Helium"], 1],
+        ["How many minutes are in 2.5 hours?", ["120", "140", "150", "160"], 2],
+        ["Which animal is the fastest on land?", ["Lion", "Horse", "Cheetah", "Gazelle"], 2],
+        ["What is the capital of Japan?", ["Seoul", "Tokyo", "Beijing", "Bangkok"], 1],
+        ["Which shape has three sides?", ["Square", "Circle", "Triangle", "Pentagon"], 2],
+        ["How many colours are in a rainbow?", ["5", "6", "7", "8"], 2]] };
+      if (genre === "tycoon") S = { coins: 0, per: 1, auto: 0, t: 0, goal: 500 };
       if (genre === "puzzle") {
         var icons = ["🍎", "🍌", "🍇", "🍓", "🍊"];
         S = { icons: icons, grid: [], sel: null, moves: 20 };
@@ -78,7 +90,28 @@ window.GADMS = (function () {
       return n + clearMatches(silent);
     }
     canvas.onclick = function (ev) {
-      if (genre !== "puzzle" || over || paused) return;
+      if (over || paused) return;
+      var rect0 = canvas.getBoundingClientRect();
+      var mx = (ev.clientX - rect0.left) / rect0.width * W;
+      var my = (ev.clientY - rect0.top) / rect0.height * H;
+      if (genre === "quiz") {
+        if (S.q >= S.qs.length) return;
+        var idx = Math.floor((my - 150) / 46);
+        if (idx < 0 || idx > 3 || mx < 120 || mx > 520) return;
+        if (idx === S.qs[S.q][2]) score += 100; else { lives--; if (lives <= 0) { end("Game Over"); return; } }
+        S.q++;
+        if (S.q >= S.qs.length) end(score >= 700 ? "🏆 You Win!" : "Quiz complete");
+        hud(); return;
+      }
+      if (genre === "tycoon") {
+        if (my > 250 && mx < 300 && S.coins >= 50) { S.coins -= 50; S.auto++; }
+        else if (my > 250 && mx >= 340 && S.coins >= 80) { S.coins -= 80; S.per++; }
+        else S.coins += S.per;
+        score = Math.floor(S.coins);
+        if (S.coins >= S.goal) end("🏆 You Win!");
+        hud(); return;
+      }
+      if (genre !== "puzzle") return;
       var rect = canvas.getBoundingClientRect();
       var c = Math.floor((ev.clientX - rect.left) / rect.width * 6);
       var r = Math.floor((ev.clientY - rect.top) / rect.height * 6);
@@ -139,6 +172,11 @@ window.GADMS = (function () {
           S.foes = S.foes.filter(function (f) { if (!hit && Math.abs(f[0] - s[0]) < 30 && Math.abs(f[1] - s[1]) < 30) { hit = true; score += 20; return false; } return true; });
           return !hit;
         });
+      } else if (genre === "tycoon") {
+        if ((keys.action || keys.up) && frame % 12 === 0) S.coins += S.per;
+        if (++S.t % 60 === 0) S.coins += S.auto;
+        score = Math.floor(S.coins);
+        if (S.coins >= S.goal) end("🏆 You Win!");
       }
       if (frame % 10 === 0) hud();
       draw();
@@ -166,6 +204,29 @@ window.GADMS = (function () {
         S.foes.forEach(function (f) { emoji("👾", f[0], f[1], 40); });
         ctx.fillStyle = "#ffd54f"; S.shots.forEach(function (s) { ctx.fillRect(s[0] - 3, s[1], 6, 16); });
         emoji("🚀", S.x, 330, 46);
+      } else if (genre === "quiz") {
+        bg("#4a2c00", "#ef6c00");
+        if (S.q < S.qs.length) {
+          txt("Question " + (S.q + 1) + " / " + S.qs.length, 320, 52, 20, "#ffe0b2");
+          txt(S.qs[S.q][0], 320, 104, 24);
+          S.qs[S.q][1].forEach(function (o, i) {
+            ctx.fillStyle = "rgba(255,255,255,.92)";
+            ctx.beginPath(); ctx.roundRect(120, 138 + i * 46, 400, 38, 10); ctx.fill();
+            txt(o, 320, 164 + i * 46, 20, "#4a2c00");
+          });
+        }
+      } else if (genre === "tycoon") {
+        bg("#00332b", "#00695c");
+        txt("🏙️ City Tycoon", 320, 56, 30);
+        txt("Coins: " + Math.floor(S.coins) + " / " + S.goal, 320, 104, 26, "#ffe082");
+        ctx.fillStyle = "#ffd54f"; ctx.beginPath(); ctx.arc(320, 180, 46, 0, 7); ctx.fill();
+        txt("TAP", 320, 188, 22, "#4a2c00");
+        txt("+" + S.per + " per tap · +" + S.auto + "/sec auto", 320, 248, 17, "#c8e6c9");
+        ctx.fillStyle = "rgba(255,255,255,.92)";
+        ctx.beginPath(); ctx.roundRect(60, 268, 230, 44, 10); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(350, 268, 230, 44, 10); ctx.fill();
+        txt("Buy auto · 50", 175, 296, 18, "#00332b");
+        txt("Upgrade tap · 80", 465, 296, 18, "#00332b");
       } else if (genre === "puzzle") {
         bg("#4a148c", "#7b1fa2");
         for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) {
