@@ -20,7 +20,7 @@
   }
   function slug(s) { return String(s || "my-game").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-game"; }
   function panel(title, badge, sub, inner) {
-    var main = document.querySelector(".main");
+    var main = document.querySelector(".main") || document.querySelector(".wrap");
     if (!main) return null;
     var d = document.createElement("section");
     d.className = "panel depth-panel";
@@ -827,15 +827,337 @@
     });
   }
 
+
+  /* ================= v25: depth for the remaining services =================
+     Same rule as the rest of Depth Studio: real on-device tools only.
+     Nothing sends, spends or publishes; live sending/payment/store steps
+     stay Coming Soon and are labelled as such. */
+  function copyText(id, msgId) {
+    var e = el(id); if (!e) return;
+    var done = function () { if (el(msgId)) el(msgId).textContent = "Copied — paste it where you need it."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(e.value).then(done, function () { e.select(); document.execCommand("copy"); done(); });
+    } else { e.select(); try { document.execCommand("copy"); } catch (err) {} done(); }
+  }
+  function outArea(id, label) {
+    return '<div style="margin-top:10px"><label>' + esc(label) + '</label>' +
+      '<textarea id="' + id + '" rows="5" readonly style="width:100%"></textarea></div>';
+  }
+
+  /* ---- Players & Playtesters: cohort planner (opt-in only) ---- */
+  function contactsDepth() {
+    var p = panel("Playtester Cohort Planner", "Live",
+      "Plan a test wave from your own opted-in players. Only people who agreed to hear from you are counted — never a bought or scraped list.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Total players on your list", inp("coTotal", "number", 500, 'min="0"')) +
+      field("Opted in (%)", inp("coOpt", "number", 60, 'min="0" max="100"')) +
+      field("Invites per day (safe pace)", inp("coPerDay", "number", 50, 'min="1"')) +
+      field("Android share (%)", inp("coAnd", "number", 70, 'min="0" max="100"')) +
+      '</div><div class="row"><button type="button" class="btn" id="coCalc">Plan the wave</button>' +
+      '<button type="button" class="btn ghost" id="coDl">Download wave checklist</button></div>' +
+      '<div id="coOut"></div>');
+    if (!p) return;
+    function calc() {
+      var total = Math.max(0, num("coTotal")), opt = Math.min(100, Math.max(0, num("coOpt")));
+      var perDay = Math.max(1, num("coPerDay", 50)), and = Math.min(100, Math.max(0, num("coAnd")));
+      var reachable = Math.round(total * opt / 100);
+      var days = reachable ? Math.ceil(reachable / perDay) : 0;
+      var android = Math.round(reachable * and / 100);
+      el("coOut").innerHTML = kpis([["Reachable (opted in)", reachable], ["Invite days", days],
+        ["Android testers", android], ["iOS / web testers", reachable - android]]) +
+        (reachable < 12 ? '<p class="sub">Google Play closed testing needs at least 12 testers for 14 days — grow the opted-in list first.</p>' : "");
+      return { reachable: reachable, days: days, android: android, other: reachable - android, perDay: perDay };
+    }
+    el("coCalc").addEventListener("click", calc); calc();
+    el("coDl").addEventListener("click", function () {
+      var r = calc();
+      download("gadms-playtester-wave.md",
+        "# Playtester wave checklist\n\n- Reachable (opted in): " + r.reachable +
+        "\n- Pace: " + r.perDay + " invites/day over " + r.days + " day(s)" +
+        "\n- Android: " + r.android + " · iOS/web: " + r.other +
+        "\n\n- [ ] Every tester opted in\n- [ ] Test build link + feedback form ready\n" +
+        "- [ ] Day 1: first wave out\n- [ ] Day 7: reminder to non-responders (once)\n" +
+        "- [ ] Day 14: collect feedback, thank testers\n", "text/markdown");
+    });
+  }
+
+  /* ---- Player Support: triage + first reply ---- */
+  function inboxDepth() {
+    var p = panel("Support Triage & First Reply", "Live",
+      "Paste a player message. It is scored on this device and a first reply is drafted for you to edit — nothing is sent from here.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Category", '<select id="inCat"><option>Cannot play / crash</option><option>Payment or credits</option><option>Account / login</option><option>Bug report</option><option>Suggestion</option><option>Other</option></select>') +
+      field("Player name (optional)", inp("inName", "text", "")) + '</div>' +
+      '<label>Player message</label><textarea id="inMsg" rows="4" style="width:100%" placeholder="Paste the message here"></textarea>' +
+      '<div class="row"><button type="button" class="btn" id="inGo">Triage & draft reply</button>' +
+      '<button type="button" class="btn ghost" id="inCopy">Copy reply</button></div>' +
+      '<div id="inOut"></div>' + outArea("inReply", "Draft reply (edit before sending)") + '<p class="msg" id="inCopyMsg"></p>');
+    if (!p) return;
+    el("inGo").addEventListener("click", function () {
+      var m = val("inMsg").toLowerCase(), cat = val("inCat"), name = val("inName").trim();
+      var urgent = ["crash", "cannot", "can't", "cant", "stuck", "lost", "charged", "refund", "angry", "urgent", "broken", "error"]
+        .filter(function (w) { return m.indexOf(w) > -1; }).length;
+      var score = Math.min(100, 20 + urgent * 18 + (cat.indexOf("crash") > -1 || cat.indexOf("Payment") > -1 ? 25 : 0));
+      var level = score >= 70 ? "High — reply today" : score >= 45 ? "Medium — reply within a day" : "Normal queue";
+      el("inOut").innerHTML = kpis([["Priority score", score + " / 100"], ["Queue", level], ["Urgency signals", urgent]]);
+      var hi = name ? "Hi " + name + "," : "Hi there,";
+      var body = cat.indexOf("Payment") > -1
+        ? "thank you for telling us. Please share the date and amount of the charge (never your full card number) and we will check it against your account and reply with the result."
+        : cat.indexOf("crash") > -1
+        ? "sorry the game stopped on you. Please tell us your device model and what you tapped just before it closed — that is exactly what we need to fix it in the next update."
+        : cat.indexOf("Account") > -1
+        ? "let us get you back in. Use Forgot Password on the sign-in page first; if that email does not arrive in 10 minutes, reply here and we will help manually. Never share your password with anyone."
+        : "thank you for writing in. We have noted it and will reply here once we have checked. Screenshots help us fix things faster, if you can add one.";
+      el("inReply").value = hi + " " + body + "\n\n— Player Support";
+    });
+    el("inCopy").addEventListener("click", function () { copyText("inReply", "inCopyMsg"); });
+  }
+
+  /* ---- Community Inbox: policy-safe reply drafts ---- */
+  function socialDepth() {
+    var p = panel("Community Reply Studio", "Live",
+      "Draft replies that stay inside platform rules: answer people who wrote to you first, inside their reply window. No bulk DM to followers — ever.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Platform", '<select id="soPlat"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>Telegram</option></select>') +
+      field("Tone", '<select id="soTone"><option>Friendly</option><option>Professional</option><option>Playful</option></select>') +
+      field("Topic", '<select id="soTopic"><option>Question about the game</option><option>Complaint</option><option>Praise</option><option>Price / where to play</option><option>Bug</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="soGo">Draft reply</button>' +
+      '<button type="button" class="btn ghost" id="soCopy">Copy reply</button></div>' +
+      outArea("soReply", "Draft reply (edit before posting)") + '<p class="msg" id="soCopyMsg"></p>' +
+      '<p class="sub">Live posting from here connects with the company phase (Coming Soon). Until then, copy the draft into the platform yourself.</p>');
+    if (!p) return;
+    el("soGo").addEventListener("click", function () {
+      var tone = val("soTone"), topic = val("soTopic");
+      var open = tone === "Playful" ? "Hey! 🎮 " : tone === "Professional" ? "Thank you for your message. " : "Hi, thanks for reaching out! ";
+      var body = topic === "Complaint" ? "We are sorry about that experience. Please send us the details in a private message so we can make it right."
+        : topic === "Praise" ? "That made our day — thank you for playing. New levels are on the way."
+        : topic === "Price / where to play" ? "You can play the web version from the link on our page, and the store version is coming soon. Prices are shown before you spend anything."
+        : topic === "Bug" ? "Thanks for spotting it. Tell us your device and the level you were on, and we will include the fix in the next update."
+        : "Great question. The short answer is on our page, and if you tell us a little more we will point you to the exact step.";
+      el("soReply").value = open + body;
+    });
+    el("soCopy").addEventListener("click", function () { copyText("soReply", "soCopyMsg"); });
+  }
+
+  /* ---- Player Reviews: response studio ---- */
+  function reviewsDepth() {
+    var p = panel("Review Response Studio", "Live",
+      "Turn a store review into a calm, public reply. No incentives for ratings, no arguing — thank, fix, invite back.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Stars", '<select id="rvStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>') +
+      field("Reviewer name (optional)", inp("rvName", "text", "")) + '</div>' +
+      '<label>Review text</label><textarea id="rvMsg" rows="3" style="width:100%" placeholder="Paste the review"></textarea>' +
+      '<div class="row"><button type="button" class="btn" id="rvGo">Draft response</button>' +
+      '<button type="button" class="btn ghost" id="rvCopy">Copy response</button>' +
+      '<button type="button" class="btn ghost" id="rvLog">Save to response log</button></div>' +
+      outArea("rvReply", "Draft response (edit before posting)") + '<p class="msg" id="rvCopyMsg"></p>');
+    if (!p) return;
+    el("rvGo").addEventListener("click", function () {
+      var stars = parseInt(val("rvStars"), 10), name = val("rvName").trim();
+      var hi = name ? "Hi " + name + ", " : "";
+      el("rvReply").value = stars >= 4
+        ? hi + "thank you for the " + stars + "-star review! Players like you keep the studio going. A new update is in the works — hope you enjoy it."
+        : stars === 3
+        ? hi + "thank you for the honest review. We are improving the parts you mentioned in the next update and would love another chance after it lands."
+        : hi + "we are sorry the game let you down. Please contact support from inside the game with your device model so we can fix your exact issue — and thank you for telling us plainly.";
+    });
+    el("rvCopy").addEventListener("click", function () { copyText("rvReply", "rvCopyMsg"); });
+    el("rvLog").addEventListener("click", function () {
+      var log = load("gadms_review_log", []);
+      log.push({ date: new Date().toISOString().slice(0, 10), stars: val("rvStars"),
+                 review: val("rvMsg").slice(0, 300), reply: val("rvReply").slice(0, 500) });
+      store("gadms_review_log", log);
+      el("rvCopyMsg").textContent = "Saved. Response log now has " + log.length + " entr" + (log.length === 1 ? "y." : "ies.");
+    });
+  }
+
+  /* ---- Agency: package calculator (owner-set prices) ---- */
+  function agencyDepth() {
+    var p = panel("Agency Package Calculator", "Live",
+      "Model your client pricing. Every price here is yours to set — change the numbers and the maths follows. Nothing is charged from this page.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Clients", inp("agClients", "number", 10, 'min="0"')) +
+      field("Price per client / month ($)", inp("agPrice", "number", 149, 'min="0"')) +
+      field("Your cost per client / month ($)", inp("agCost", "number", 40, 'min="0"')) +
+      field("Setup fee per client ($)", inp("agSetup", "number", 99, 'min="0"')) +
+      '</div><div class="row"><button type="button" class="btn" id="agCalc">Calculate</button></div><div id="agOut"></div>');
+    if (!p) return;
+    function calc() {
+      var c = Math.max(0, num("agClients")), price = Math.max(0, num("agPrice")),
+          cost = Math.max(0, num("agCost")), setup = Math.max(0, num("agSetup"));
+      var mrr = c * price, profit = c * (price - cost);
+      el("agOut").innerHTML = kpis([["Monthly revenue", money(mrr)], ["Monthly profit", money(profit)],
+        ["Margin", price ? Math.round((price - cost) / price * 100) + "%" : "—"],
+        ["Year 1 (incl. setup)", money(mrr * 12 + c * setup)]]) +
+        (price <= cost ? '<p class="sub">Price is at or below your cost — raise the price or lower the cost before selling this package.</p>' : "");
+    }
+    el("agCalc").addEventListener("click", calc); calc();
+  }
+
+  /* ---- Partner: revenue-share calculator + term sheet ---- */
+  function partnerDepth() {
+    var p = panel("Partner Share Calculator", "Live",
+      "Work out a fair split before you promise anything. The term sheet is a draft for discussion — final terms are agreed in writing, not on this page.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Monthly revenue ($)", inp("paRev", "number", 5000, 'min="0"')) +
+      field("Monthly costs ($)", inp("paCost", "number", 1500, 'min="0"')) +
+      field("Partner share of profit (%)", inp("paShare", "number", 30, 'min="0" max="100"')) +
+      '</div><div class="row"><button type="button" class="btn" id="paCalc">Calculate split</button>' +
+      '<button type="button" class="btn ghost" id="paDl">Download draft term sheet</button></div><div id="paOut"></div>');
+    if (!p) return;
+    function calc() {
+      var rev = Math.max(0, num("paRev")), cost = Math.max(0, num("paCost")),
+          share = Math.min(100, Math.max(0, num("paShare")));
+      var profit = rev - cost, partner = profit * share / 100;
+      el("paOut").innerHTML = kpis([["Monthly profit", money(profit)], ["Partner gets", money(partner)],
+        ["You keep", money(profit - partner)], ["Partner / year", money(partner * 12)]]);
+      return { rev: rev, cost: cost, share: share, profit: profit, partner: partner };
+    }
+    el("paCalc").addEventListener("click", calc); calc();
+    el("paDl").addEventListener("click", function () {
+      var r = calc();
+      download("gadms-partner-term-sheet-draft.md",
+        "# Partner term sheet (DRAFT for discussion)\n\n- Monthly revenue assumption: " + money(r.rev) +
+        "\n- Monthly costs assumption: " + money(r.cost) +
+        "\n- Monthly profit: " + money(r.profit) +
+        "\n- Partner share: " + r.share + "% of profit = " + money(r.partner) + "/month at these assumptions" +
+        "\n\n- [ ] Roles and responsibilities written down\n- [ ] Who owns the brand, code and customer data\n" +
+        "- [ ] Payout day and method\n- [ ] Exit terms\n- [ ] Signed agreement before money moves\n", "text/markdown");
+    });
+  }
+
+  /* ---- Game Preview: device sizes + safe-area checklist ---- */
+  function previewDepth() {
+    var DEVICES = [["Budget Android (360×800)", 360, 800], ["Android (412×915)", 412, 915],
+      ["iPhone (390×844)", 390, 844], ["iPhone Max (430×932)", 430, 932],
+      ["Tablet (820×1180)", 820, 1180], ["Desktop (1280×720)", 1280, 720]];
+    var p = panel("Device Preview Planner", "Live",
+      "Check your game against the screens players actually use — budget Android first, because that is where most players are.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Device", '<select id="pvDev">' + DEVICES.map(function (d, i) {
+        return '<option value="' + i + '">' + esc(d[0]) + "</option>"; }).join("") + "</select>") +
+      field("Orientation", '<select id="pvOri"><option>Portrait</option><option>Landscape</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="pvGo">Show preview plan</button>' +
+      '<button type="button" class="btn ghost" id="pvDl">Download QA checklist</button></div><div id="pvOut"></div>');
+    if (!p) return;
+    function calc() {
+      var d = DEVICES[parseInt(val("pvDev"), 10) || 0], land = val("pvOri") === "Landscape";
+      var w = land ? d[2] : d[1], h = land ? d[1] : d[2];
+      el("pvOut").innerHTML = kpis([["Viewport", w + "×" + h], ["Aspect ratio", (w / h).toFixed(2) + " : 1"],
+        ["Safe tap target", "44px+"], ["Keep HUD inside", "5% margins"]]) +
+        checksHtml([["Title and score readable without zoom", true],
+          ["Buttons at least 44px and away from screen edges", true],
+          ["Game still playable with one thumb", w <= 430],
+          ["No horizontal scrolling", true]]);
+      return d;
+    }
+    el("pvGo").addEventListener("click", calc); calc();
+    el("pvDl").addEventListener("click", function () {
+      var d = calc();
+      download("gadms-device-qa.md", "# Device QA — " + d[0] + "\n\n" +
+        "- [ ] Opens in under 3 seconds on a slow connection\n- [ ] Sound on/off works\n" +
+        "- [ ] Pause when the tab/app is hidden\n- [ ] Text readable in sunlight\n" +
+        "- [ ] One-thumb play\n- [ ] Back button does not lose progress\n", "text/markdown");
+    });
+  }
+
+  /* ---- Integrations: connection readiness (company phase, honest) ---- */
+  function integrationsDepth() {
+    var ITEMS = [["Company registered (SMC) with matching legal name", "company"],
+      ["Business bank account open", "bank"],
+      ["Domain + business email with matching name/address/phone", "domain"],
+      ["Meta business verification approved", "meta"],
+      ["Payment processor chosen and connected", "pay"],
+      ["AI keys connected inside Branleash (your own keys)", "ai"]];
+    var saved = load("gadms_conn_ready", {});
+    var p = panel("Connection Readiness", "Live",
+      "Live channels switch on in this order — company first, then bank, then verification. Tick what is done; the next step is shown honestly. Nothing here connects an account by itself.",
+      ITEMS.map(function (it) {
+        return '<label style="display:block;margin:7px 0"><input type="checkbox" id="cr_' + it[1] + '"' +
+          (saved[it[1]] ? " checked" : "") + "> " + esc(it[0]) + "</label>";
+      }).join("") +
+      '<div class="row"><button type="button" class="btn" id="crGo">Check readiness</button></div><div id="crOut"></div>');
+    if (!p) return;
+    function calc() {
+      var state = {}, done = 0, next = "";
+      ITEMS.forEach(function (it) {
+        state[it[1]] = !!(el("cr_" + it[1]) && el("cr_" + it[1]).checked);
+        if (state[it[1]]) done++; else if (!next) next = it[0];
+      });
+      store("gadms_conn_ready", state);
+      el("crOut").innerHTML = kpis([["Ready", Math.round(done / ITEMS.length * 100) + "%"],
+        ["Done", done + " / " + ITEMS.length], ["Next step", next || "All connected"]]) +
+        (next ? '<p class="sub">Until then, channels that need verification stay Coming Soon — drafts and previews still work.</p>' : "");
+    }
+    el("crGo").addEventListener("click", calc); calc();
+  }
+
+  /* ---- Services & AI Credits: prepaid runway ---- */
+  function servicesDepth() {
+    var p = panel("AI Credits Runway", "Live",
+      "Prepaid means no surprise bill: see exactly what a batch of work costs before you approve it. Unit costs are yours to adjust.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Credit balance ($)", inp("svBal", "number", 50, 'min="0"')) +
+      field("AI designs planned", inp("svDesign", "number", 10, 'min="0"')) +
+      field("Cost per design ($)", inp("svDesignCost", "number", 1.5, 'min="0" step="0.1"')) +
+      field("Graphics / sound jobs", inp("svMedia", "number", 20, 'min="0"')) +
+      field("Cost per media job ($)", inp("svMediaCost", "number", 0.8, 'min="0" step="0.1"')) +
+      '</div><div class="row"><button type="button" class="btn" id="svCalc">Calculate before spending</button></div><div id="svOut"></div>');
+    if (!p) return;
+    function calc() {
+      var bal = Math.max(0, num("svBal"));
+      var total = Math.max(0, num("svDesign")) * Math.max(0, num("svDesignCost")) +
+                  Math.max(0, num("svMedia")) * Math.max(0, num("svMediaCost"));
+      el("svOut").innerHTML = kpis([["Batch cost", money(total)], ["Balance after", money(bal - total)],
+        ["Covered?", total <= bal ? "Yes" : "No — top up first"]]) +
+        (total > bal ? '<p class="sub">This batch is bigger than your balance. Reduce the batch or recharge first — work never starts without balance and your approval.</p>' : "");
+    }
+    el("svCalc").addEventListener("click", calc); calc();
+  }
+
+  /* ---- Command Center: estimate before approval ---- */
+  function commandDepth() {
+    var p = panel("Command Cost Estimator", "Live",
+      "Estimate a command before you give it. Paid work always shows the total first and runs only after your approval — this estimator spends nothing.",
+      '<div class="row" style="align-items:flex-start">' +
+      field("Job", '<select id="cmJob"><option>Game design document</option><option>Level pack</option><option>Character set</option><option>Store listing kit</option><option>Launch campaign draft</option></select>') +
+      field("Quantity", inp("cmQty", "number", 1, 'min="1"')) +
+      field("Unit cost ($) — owner adjustable", inp("cmUnit", "number", 5, 'min="0" step="0.5"')) +
+      field("Redo rounds included", '<select id="cmRedo"><option>2</option><option>3</option></select>') +
+      '</div><div class="row"><button type="button" class="btn" id="cmCalc">Estimate</button>' +
+      '<button type="button" class="btn ghost" id="cmDl">Download estimate</button></div><div id="cmOut"></div>');
+    if (!p) return;
+    function calc() {
+      var qty = Math.max(1, num("cmQty", 1)), unit = Math.max(0, num("cmUnit"));
+      var total = qty * unit;
+      el("cmOut").innerHTML = kpis([["Estimated total", money(total)], ["Per job", money(unit)],
+        ["Approval", "Required before spend"]]);
+      return total;
+    }
+    el("cmCalc").addEventListener("click", calc); calc();
+    el("cmDl").addEventListener("click", function () {
+      download("gadms-command-estimate.md",
+        "# Command estimate\n\n- Job: " + val("cmJob") + "\n- Quantity: " + val("cmQty") +
+        "\n- Unit cost: " + money(num("cmUnit")) + "\n- Estimated total: " + money(calc()) +
+        "\n- Redo rounds included: " + val("cmRedo") +
+        "\n\nPaid work runs only after the total is shown and approved.\n", "text/markdown");
+    });
+  }
+
   /* ================= Init ================= */
   var PAGES = {
     "play.html": playDepth, "builder.html": builderDepth, "characters.html": charactersDepth,
     "graphics.html": graphicsDepth, "publishing.html": publishingDepth, "channels.html": publishingDepth,
     "monetisation.html": monetisationDepth, "apps.html": appsDepth, "builds.html": buildsDepth,
     "planner.html": plannerDepth, "projects.html": projectsDepth, "campaigns.html": projectsDepth,
-    "reports.html": reportsDepth, "post-crm.html": reportsDepth
+    "reports.html": reportsDepth, "post-crm.html": reportsDepth,
+    "contacts.html": contactsDepth, "inbox.html": inboxDepth,
+    "social_inbox.html": socialDepth, "reviews.html": reviewsDepth,
+    "agency.html": agencyDepth, "partner.html": partnerDepth,
+    "preview.html": previewDepth, "integrations.html": integrationsDepth,
+    "services.html": servicesDepth, "command.html": commandDepth
   };
-  function init() { if (PAGES[page] && document.querySelector(".main")) PAGES[page](); }
+  function init() { if (PAGES[page] && (document.querySelector(".main") || document.querySelector(".wrap"))) PAGES[page](); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

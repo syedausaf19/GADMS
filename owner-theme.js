@@ -4,8 +4,8 @@
  var SOFT="gadms",URL_="https://knobvpnvbvdgogkmldby.supabase.co",KEY_="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
  function hex(v,d){return /^#[0-9a-fA-F]{6}$/.test(v||"")?v:d;}
  function lum(h){h=h.replace("#","");var r=parseInt(h.substr(0,2),16)/255,g=parseInt(h.substr(2,2),16)/255,b=parseInt(h.substr(4,2),16)/255;function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
- function on(h){return lum(h)>0.20?"#1a1a1a":"#ffffff";}
- function ink(h){return lum(h)>0.18?"#065f3c":h;}
+ function on(h){var L=lum(h);return (L+0.05)/0.05>1.05/(L+0.05)?"#000000":"#ffffff";}
+ function ink(h){return lum(h)>0.16?"color-mix(in srgb,"+h+" 38%,#000000)":h;}
  function apply(s){
   function v(f,d){return hex(s["owner_theme_"+SOFT+"_"+f]||s["color_"+f]||s.brand_color,d);}
   var sidebar=v("sidebar","#0a7d4f"),btn=v("button","#0a7d4f"),head=v("heading","#0a7d4f"),
@@ -21,17 +21,33 @@
   r.setProperty("--g-green",btn);r.setProperty("--g-green-d",sidebar);r.setProperty("--g-bg",bg1);r.setProperty("--g-card",card);r.setProperty("--brand-on",on(btn));r.setProperty("--brand-ink",ink(btn));
   r.setProperty("--brand-on-sidebar",on(sidebar));r.setProperty("--brand-sidebar-ink",ink(sidebar));
   r.setProperty("--brand-heading-ink",ink(head));
+  r.setProperty("--brand-on-card",on(card));
+  r.setProperty("--brand-card-muted","color-mix(in srgb,"+on(card)+" 72%,"+card+")");
+  r.setProperty("--brand-on-bg",on(bg1));
+  r.setProperty("--brand-sidebar-deep","color-mix(in srgb,"+sidebar+" 58%,#000000)");
+  r.setProperty("--brand-shade",on(btn)==="#ffffff"?"color-mix(in srgb,"+btn+" 70%,#000000)":"color-mix(in srgb,"+btn+" 80%,#ffffff)");
+  r.setProperty("--brand-sidebar-shade",on(sidebar)==="#ffffff"?"color-mix(in srgb,"+sidebar+" 66%,#000000)":"color-mix(in srgb,"+sidebar+" 82%,#ffffff)");
+  r.setProperty("--brand-sidebar-soft-text","color-mix(in srgb,"+on(sidebar)+" 80%,"+sidebar+")");
+  r.setProperty("--brand-on-soft",ink(btn));
+  r.setProperty("--brand-on-card",on(card));
+  r.setProperty("--brand-card-muted","color-mix(in srgb,"+on(card)+" 72%,"+card+")");
+  r.setProperty("--brand-on-bg",on(bg1));
+  r.setProperty("--brand-sidebar-deep","color-mix(in srgb,"+sidebar+" 58%,#000000)");
+  r.setProperty("--brand-shade",on(btn)==="#ffffff"?"color-mix(in srgb,"+btn+" 70%,#000000)":"color-mix(in srgb,"+btn+" 80%,#ffffff)");
+  r.setProperty("--brand-sidebar-shade",on(sidebar)==="#ffffff"?"color-mix(in srgb,"+sidebar+" 66%,#000000)":"color-mix(in srgb,"+sidebar+" 82%,#ffffff)");
+  r.setProperty("--brand-sidebar-soft-text","color-mix(in srgb,"+on(sidebar)+" 80%,"+sidebar+")");
+  r.setProperty("--brand-on-soft",ink(btn));
   try{var cache={color:btn,sidebar:sidebar,button:btn,heading:head,bg1:bg1,bg2:bg2,card:card,style:s.theme_style||"matte"};
       localStorage.setItem("lm_theme_"+SOFT,JSON.stringify(cache));
       localStorage.setItem("lm_theme",JSON.stringify(cache));}catch(e){}
   var css=""
    +"html body{background:linear-gradient(135deg,var(--brand-bg1),var(--brand-bg2) 60%,var(--brand-bg1))!important}"
-   +"html body .sidebar,html body>.topbar{background:var(--brand-sidebar)!important}html body .layout .topbar{background:transparent!important}"
+   +"html body .sidebar,html body>.topbar{background:linear-gradient(180deg,var(--brand-sidebar-shade),var(--brand-sidebar))!important}html body .layout .topbar{background:transparent!important}"
    +"html body .sidebar a,html body .brand,html body .brandsub,html body .logout,html body>.topbar a{color:var(--brand-on-sidebar)!important}html body .layout .topbar h1,html body .layout .topbar h2,html body .layout .topbar h3{color:var(--brand-heading-ink)!important}"
    +"html body .sidebar a.active{background:#fff!important;color:var(--brand-sidebar-ink)!important}"
    +"html body .logout{border-color:var(--brand-on-sidebar)!important;background:transparent!important}"
-   +"html body :is(h1,h2,h3,h4,h5,h6):not(.sidebar *):not(.topbar *):not(.hero *):not(.cta *){color:var(--brand-heading-ink)!important}"
-   +"html body .hero,html body .cta{background:linear-gradient(135deg,var(--brand),var(--brand-dark))!important;color:var(--brand-on)!important}"
+   +"html body :is(h1,h2,h3,h4,h5,h6):not(.sidebar *):not(.topbar *):not(.hero *):not(.cta *):not(.pro-hero *):not(.footer *):not(.bl-public-bar *):not(.pro-device *){color:var(--brand-heading-ink)!important}"
+   +"html body .hero,html body .cta{background:linear-gradient(135deg,var(--brand-shade),var(--brand))!important;color:var(--brand-on)!important}"
    +"html body .hero :is(h1,h2,h3,p),html body .cta :is(h1,h2,h3,p){color:var(--brand-on)!important}"
    +"html body a{color:var(--brand-ink)}"
    +"html body .mainbtn,html body .btn:not(.ghost):not(.white),html body .sendbtn,html body .approvebtn,html body .linkbtn,html body .svc a.btn,html body .actions a,html body .btn.green,html body .stepnum,html body button[type=submit]{background:var(--brand)!important;color:var(--brand-on)!important;border-color:var(--brand)!important}"
@@ -40,7 +56,7 @@
    +"html body .tabs button.active,html body .toggle button.on,html body .styleBtn.on,html body .seg button.on,html body .chip.on,html body .pill.on,html body button.on:not(.ghost){background:var(--brand)!important;color:var(--brand-on)!important;border-color:var(--brand)!important}"
    +"html body .danger,html body .rejectbtn,html body .pausebtn,html body .cancelbtn{background:#fff!important;color:#c62828!important;border-color:#c62828!important}"
    +"html body .resumebtn{background:#fff!important;color:#1565c0!important;border-color:#1565c0!important}"
-   +"html body .card,html body .panel,html body .campaign,html body .stat{background:var(--brand-card)!important}"
+   +"html body .card,html body .panel,html body .campaign,html body .stat{background:var(--brand-card)!important;color:var(--brand-on-card)!important}"
    +"html body .stat{border-top:4px solid var(--brand)!important}html body .stat b{color:var(--brand-ink)!important}"
    +"html body .chip,html body .tag,html body .badge{background:var(--brand-soft)!important;color:var(--brand-ink)!important;border-color:var(--brand)!important}"
    +"html body .link,html body .prevnext a{color:var(--brand-ink)!important;border-color:var(--brand)!important}"

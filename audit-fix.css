@@ -6,11 +6,18 @@
   --af-green:#0a7d4f; --af-green-dark:#065f3c; --af-green-deep:#043d27;
   --af-ink:#14201a; --af-ink-soft:#2c4237; --af-muted:#3f5548;
   --af-bg:#f2f7f4; --af-surface:#ffffff; --af-line:#cfded4;
-  --brand:#0a7d4f !important; --brand-dark:#065f3c !important;
-  --brand-bg1:#f2f7f4 !important; --brand-bg2:#e7f1ea !important;
-  --brand-on:#ffffff !important;
-  --bms-button:#0a7d4f !important; --bms-bg1:#f2f7f4 !important; --bms-bg2:#e7f1ea !important;
-  --g-green:#0a7d4f !important; --g-green-d:#065f3c !important; --g-green-dd:#043d27 !important;
+  /* Defaults only (no !important): owner-theme.js sets these inline from the
+     saved owner colours and must win. v24 pinned them with !important, which
+     silently killed the owner colour on every page. */
+  --brand:#0a7d4f; --brand-dark:#065f3c; --brand-sidebar:#065f3c;
+  --brand-sidebar-deep:#043d27; --brand-on-sidebar:#ffffff;
+  --brand-sidebar-soft-text:#d9eee2; --brand-sidebar-ink:#065f3c;
+  --brand-bg1:#f2f7f4; --brand-bg2:#e7f1ea; --brand-card:#ffffff;
+  --brand-on:#ffffff; --brand-ink:#065f3c; --brand-heading-ink:#0b3d2a;
+  --brand-on-card:#14201a; --brand-card-muted:#2c4237;
+  --brand-soft:#e8f4ed; --brand-on-soft:#065f3c;
+  --brand-shade:#043d27; --brand-sidebar-shade:#043d27;
+  --g-green:var(--brand); --g-green-d:var(--brand-dark); --g-green-dd:var(--brand-sidebar-deep);
 }
 /* (1) Rang animation band: no hue/rainbow/animated gradient anywhere. */
 html body *,html body *::before,html body *::after{
@@ -27,14 +34,14 @@ html body{
   height:auto !important; max-height:none !important; padding-bottom:118px;
 }
 html body .hero,html body .cta{
-  background:linear-gradient(135deg,#043d27,#065f3c) !important; color:#ffffff !important;
+  background:linear-gradient(135deg,var(--brand-dark,#043d27),var(--brand,#065f3c)) !important; color:var(--brand-on,#ffffff) !important;
 }
 html body .sidebar,html body .pro-rail{
   background:linear-gradient(180deg,#043d27,#065f3c) !important; color:#ffffff !important;
 }
-html body .footer{background:#043d27 !important;color:#eaf6f0 !important}
+html body .footer{background:var(--brand-sidebar-deep,#043d27) !important;color:var(--brand-on-sidebar,#eaf6f0) !important}
 html body body>.topbar,html body .bl-public-bar{
-  background:#065f3c !important;color:#ffffff !important;
+  background:var(--brand-sidebar,#065f3c) !important;color:var(--brand-on-sidebar,#ffffff) !important;
 }
 /* (4) Contrast: readable headings/body, no white-on-white, no grey-on-teal. */
 html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#0b3d2a;line-height:1.3}
@@ -99,7 +106,7 @@ html body .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-wi
 html body .grid,html body .stats,html body .actions{max-width:100%}
 html body table{max-width:100%}
 html body #bhBtn{position:fixed !important;right:14px !important;bottom:78px !important;z-index:99998 !important;
-  background:#0a7d4f !important;color:#ffffff !important;border:0 !important;border-radius:999px !important;
+  background:var(--brand,#0a7d4f) !important;color:var(--brand-on,#ffffff) !important;border:0 !important;border-radius:999px !important;
   padding:11px 16px !important;font:700 14px system-ui,sans-serif !important;box-shadow:0 6px 20px rgba(0,0,0,.25) !important}
 html body #bhPanel{position:fixed !important;right:14px !important;bottom:132px !important;z-index:99999 !important;
   width:min(340px,92vw) !important;max-height:calc(100dvh - 150px) !important;overflow:auto !important;
@@ -110,7 +117,7 @@ html body .sb-panel{position:fixed !important;right:18px !important;bottom:132px
   max-height:calc(100dvh - 150px) !important;overflow:auto !important}
 html body #lmGuideBar{position:fixed !important;left:50% !important;transform:translateX(-50%) !important;
   bottom:16px !important;z-index:99990 !important;max-width:min(680px,calc(100vw - 230px)) !important;
-  background:#043d27 !important;color:#ffffff !important;flex-wrap:wrap !important}
+  background:var(--brand-sidebar-deep,#043d27) !important;color:var(--brand-on-sidebar,#ffffff) !important;flex-wrap:wrap !important}
 html body #lmGuideBar a,html body #lmGuideBar span{color:#ffffff !important}
 html[dir="rtl"] body #bhBtn,html[dir="rtl"] body #bhPanel,
 html[dir="rtl"] body .sb-btn,html[dir="rtl"] body .sb-panel{right:auto !important;left:14px !important}
@@ -157,3 +164,282 @@ html[dir="rtl"] body .price,html[dir="rtl"] body .bigprice,html[dir="rtl"] body 
   html body #lmGuideBar{left:8px !important;right:8px !important;transform:none !important;
     bottom:132px !important;max-width:none !important;justify-content:center !important}
 }
+
+/* ===== GADMS v24 contrast layer (kept; v25 layer below overrides) (every page) =====
+   Rule: dark surface -> white/light text; light surface -> dark text;
+   dark theme (html.pro-dark, from lm_dark) -> dark surfaces + light text.
+   This layer is last in audit-fix.css and uses html body + class
+   specificity with !important so older inline theme-flash styles and
+   generic heading rules can never put dark text on a dark surface
+   (sidebar links, Studio Overview .pro-hero) or white text on light. */
+
+/* --- Dark surfaces: white text, every descendant --- */
+html body .sidebar,html body .pro-rail,html body .pro-hero,
+html body .hero,html body .cta,html body .footer,
+html body .bl-public-bar,html body #lmGuideBar{
+  background:linear-gradient(180deg,var(--brand-sidebar-deep,#043d27),var(--brand-sidebar,#065f3c)) !important;color:var(--brand-on-sidebar,#ffffff) !important;
+}
+html body .pro-hero{
+  background:radial-gradient(560px 240px at 12% -20%,rgba(64,224,160,.35),transparent 60%),
+    linear-gradient(125deg,#052e20,#065f3c 58%,#0b2a4a) !important;
+}
+html body .hero,html body .cta{background:linear-gradient(135deg,var(--brand-dark,#043d27),var(--brand,#065f3c)) !important;color:var(--brand-on,#ffffff) !important}
+html body>.topbar{background:linear-gradient(90deg,var(--brand-sidebar-deep,#043d27),var(--brand-sidebar,#065f3c)) !important;color:var(--brand-on-sidebar,#ffffff) !important}
+html body .sidebar :is(h1,h2,h3,h4,h5,h6,p,span,small,div,b,em,label,li),
+html body .pro-rail :is(h1,h2,h3,p,span,small,div,b),
+html body .pro-hero :is(h1,h2,h3,h4,p,span,small,div,b,em),
+html body .hero :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .cta :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .footer :is(h1,h2,h3,p,span,small,div,b,li),
+html body>.topbar :is(h1,h2,h3,p,span,small,div,b),
+html body .bl-public-bar :is(h1,h2,h3,p,span,small,div,b),
+html body #lmGuideBar :is(p,span,small,div,b){color:#ffffff !important}
+html body .sidebar small,html body .pro-hero p,html body .hero p,html body .cta p,
+html body .footer small,html body .pro-brand span,html body .pro-pipe span{color:#d9eee2 !important}
+html body .pro-group{color:#a9d8bf !important}
+html body .sidebar a,html body .pro-rail a,
+html body .sidebar a.pro-link,html body .sidebar a.pro-tile,
+html body .pro-pipe a,html body .footer a,html body>.topbar a,
+html body .bl-public-bar a,html body #lmGuideBar a{color:#ffffff !important;text-decoration:none}
+html body .sidebar a :is(span,b,small),html body .pro-pipe a :is(b,em,span),
+html body>.topbar a :is(span,b),html body .footer a :is(span,b){color:#ffffff !important}
+html body .pro-pipe span{color:#d9eee2 !important}
+html body .sidebar a:hover,html body .pro-pipe a:hover,html body>.topbar a:hover{
+  background:rgba(255,255,255,.16) !important;color:#ffffff !important}
+html body .pro-genre .art b,html body .pro-store-icon,html body .pro-device .scr,
+html body .pro-brand .mark{color:#ffffff !important}
+html body .sidebar .logout{background:transparent !important;color:#ffffff !important;
+  border:1.5px solid rgba(255,255,255,.65) !important}
+html body .pro-menu-btn,html body #bhBtn,html body .sb-btn,html body .sb-head,
+html body .sb-user,html body .sb-input button{
+  background:#065f3c !important;color:#ffffff !important}
+html body .sb-head :is(span,a,button,b){color:#ffffff !important;background:transparent !important}
+html body .actions a,html body .actions button,html body .mainbtn,
+html body .btn:not(.ghost):not(.white):not(.secondary),
+html body button[type="submit"],html body .pro-genre .row a:not(.ghost),
+html body .tabs button.active,html body .toggle button.on,html body .chip.on,
+html body .pill.on,html body .seg button.on{
+  background:var(--brand,#0a7d4f) !important;color:var(--brand-on,#ffffff) !important;border-color:var(--brand,#0a7d4f) !important}
+html body .actions a :is(span,b),html body .btn:not(.ghost):not(.white) :is(span,b){
+  color:#ffffff !important}
+/* White/light islands inside dark surfaces: dark text */
+html body .sidebar a.active,html body .sidebar a.on,
+html body .sidebar a.pro-link.active,html body .sidebar a.pro-tile.active,
+html body>.topbar a[href="/login.html"]:last-child{
+  background:#ffffff !important;color:#065f3c !important}
+html body .sidebar a.active :is(span,b,small),html body .sidebar a.on :is(span,b,small){
+  color:#065f3c !important}
+html body .pro-genre .art .pro-chip{background:rgba(255,255,255,.94) !important;color:#065f3c !important}
+html body>.topbar select,html body .bl-public-bar select,html body .sidebar select{
+  background:#ffffff !important;color:#14201a !important}
+
+/* --- Light surfaces: dark text (light theme) --- */
+html body .panel,html body .card,html body .stat,html body .box,html body .tile,
+html body .pro-panel,html body .campaign,html body .review,html body .pricebox,
+html body .svc,html body .plan,html body details,html body #bhPanel,
+html body .sb-panel,html body .pro-genre,html body .pro-phone .scr{
+  background:#ffffff !important;color:#14201a !important;border-color:#cfded4}
+html body .panel :is(h1,h2,h3,h4,b,summary),html body .card :is(h1,h2,h3,h4,b),
+html body .pro-panel :is(h1,h2,h3,h4),html body .pro-head h3,
+html body .stat b,html body .pro-kpi b{color:#0b3d2a !important}
+html body .panel :is(p,li,span,small,label,td),html body .card :is(p,li,span,small),
+html body .pro-panel :is(p,li,span,small,label,td),html body .pro-sub,
+html body .pro-note,html body .pro-genre .meta,html body .meta,html body .muted,
+html body .sub,html body .hint,html body .note,html body .empty,
+html body #bhPanel :is(p,span,small,div),html body .sb-panel :is(p,span,small,div){
+  color:#2c4237 !important}
+html body .pro-kpi{background:linear-gradient(180deg,#fbfdfc,#f2f8f4) !important;color:#14201a !important}
+html body .pro-kpi :is(span,small){color:#3f5548 !important}
+html body .pro-field label{color:#3f5548 !important}
+html body input,html body select,html body textarea{
+  background:#ffffff !important;color:#14201a !important;border-color:#9db8aa}
+html body input::placeholder,html body textarea::placeholder{color:#5a6b62 !important;opacity:1}
+html body table th{background:#eaf3ed !important;color:#0b3d2a !important}
+html body table td{color:#24352c !important}
+html body .btn.ghost,html body .btn.white,html body .btn.secondary,
+html body button.secondary,html body .pro-genre .row a.ghost,
+html body .prevnext a,html body .tabs button:not(.active),
+html body .toggle button:not(.on),html body .sb-chips button{
+  background:#ffffff !important;color:#065f3c !important;border:1.5px solid #0a7d4f !important}
+html body .pro-chip,html body .chip:not(.on),html body .tag,html body .badge{
+  background:#e8f4ed !important;color:#065f3c !important;border-color:#bcd8c8 !important}
+html body .pro-chip.soon{background:#fff4e0 !important;color:#7a4d00 !important;border-color:#f0d9a8 !important}
+html body .pro-chip.info{background:#e8f0fe !important;color:#1d4e9e !important;border-color:#c6d9f8 !important}
+html body .badge.queued{background:#fff8e1 !important;color:#8a4b00 !important;border-color:#d98a00 !important}
+html body .badge.paused{background:#ffebee !important;color:#b71c1c !important;border-color:#c62828 !important}
+html body .badge.scheduled{background:#e3f2fd !important;color:#0d47a1 !important;border-color:#1565c0 !important}
+html body .badge.draft{background:#f5f5f5 !important;color:#424242 !important;border-color:#9e9e9e !important}
+html body .danger,html body .rejectbtn,html body .pausebtn,html body .cancelbtn{
+  background:#ffffff !important;color:#b71c1c !important;border-color:#c62828 !important}
+html body .sb-msgs{background:#f4f7f5 !important}
+html body .sb-bot{background:#ffffff !important;color:#14201a !important}
+html body #bhPanel a{color:#14201a !important}
+html body a{color:#065f3c}
+
+/* --- Dark theme: surfaces go dark, text goes light (adopt theme) --- */
+html.pro-dark body{background:#101714 !important;color:#e8f1ec !important}
+html.pro-dark body .main,html.pro-dark body main{color:#e8f1ec !important}
+html.pro-dark body :is(h1,h2,h3,h4,h5,h6,summary){color:#f2f8f4 !important}
+html.pro-dark body :is(p,li,label,td,dd,dt){color:#d7e6dc !important}
+html.pro-dark body :is(small,.muted,.sub,.hint,.note,.meta,.empty){color:#b7cdc0 !important}
+html.pro-dark body a{color:#7ee2b8}
+html.pro-dark body .panel,html.pro-dark body .card,html.pro-dark body .stat,
+html.pro-dark body .box,html.pro-dark body .tile,html.pro-dark body .pro-panel,
+html.pro-dark body .campaign,html.pro-dark body .review,html.pro-dark body .pricebox,
+html.pro-dark body .svc,html.pro-dark body .plan,html.pro-dark body details,
+html.pro-dark body #bhPanel,html.pro-dark body .sb-panel,
+html.pro-dark body .pro-genre,html.pro-dark body .pro-phone .scr,
+html.pro-dark body #bhLock>div{
+  background:#18211c !important;color:#e8f1ec !important;border-color:#2a3a32 !important}
+html.pro-dark body .panel :is(h1,h2,h3,h4,b,summary),html.pro-dark body .card :is(h1,h2,h3,h4,b),
+html.pro-dark body .pro-panel :is(h1,h2,h3,h4),html.pro-dark body .pro-head h3{
+  color:#f2f8f4 !important}
+html.pro-dark body .panel :is(p,li,span,small,label,td),
+html.pro-dark body .card :is(p,li,span,small),
+html.pro-dark body .pro-panel :is(p,li,span,small,label,td),
+html.pro-dark body .pro-sub,html.pro-dark body .pro-note,
+html.pro-dark body .pro-genre .meta,html.pro-dark body #bhPanel :is(p,span,small,div),
+html.pro-dark body .sb-panel :is(p,span,small,div),
+html.pro-dark body #bhLock :is(p,span,small){color:#c9dcd0 !important}
+html.pro-dark body .stat b,html.pro-dark body .pro-kpi b,
+html.pro-dark body .price,html.pro-dark body .bigprice{color:#7ee2b8 !important}
+html.pro-dark body .pro-kpi{background:#1b2721 !important;color:#e8f1ec !important;border-color:#2a3a32 !important}
+html.pro-dark body .pro-kpi :is(span,small),html.pro-dark body .pro-field label{color:#b7cdc0 !important}
+html.pro-dark body input,html.pro-dark body select,html.pro-dark body textarea{
+  background:#121b16 !important;color:#e8f1ec !important;border-color:#33463a !important}
+html.pro-dark body input::placeholder,html.pro-dark body textarea::placeholder{
+  color:#9fb3ae !important;opacity:1}
+html.pro-dark body table th{background:#1e2d25 !important;color:#cfe8da !important}
+html.pro-dark body table td{color:#d7e6dc !important}
+html.pro-dark body .btn.ghost,html.pro-dark body .btn.white,html.pro-dark body .btn.secondary,
+html.pro-dark body button.secondary,html.pro-dark body .pro-genre .row a.ghost,
+html.pro-dark body .prevnext a,html.pro-dark body .tabs button:not(.active),
+html.pro-dark body .toggle button:not(.on),html.pro-dark body .sb-chips button,
+html.pro-dark body .danger,html.pro-dark body .rejectbtn,
+html.pro-dark body .pausebtn,html.pro-dark body .cancelbtn{
+  background:#18211c !important;color:#a9e6c6 !important;border:1.5px solid #2f7a57 !important}
+html.pro-dark body .danger,html.pro-dark body .rejectbtn,
+html.pro-dark body .pausebtn,html.pro-dark body .cancelbtn{color:#ffb4a2 !important;border-color:#c62828 !important}
+html.pro-dark body .pro-chip,html.pro-dark body .chip:not(.on),
+html.pro-dark body .tag,html.pro-dark body .badge{
+  background:#1e2d25 !important;color:#a9e6c6 !important;border-color:#2f7a57 !important}
+html.pro-dark body .pro-chip.soon,html.pro-dark body .badge.queued{
+  background:#33270e !important;color:#ffd88a !important;border-color:#8a6d1f !important}
+html.pro-dark body .badge.paused{background:#331612 !important;color:#ffb4a2 !important}
+html.pro-dark body .badge.scheduled{background:#12283f !important;color:#a8cdf5 !important}
+html.pro-dark body .sb-msgs{background:#121b16 !important}
+html.pro-dark body .sb-bot{background:#1e2d25 !important;color:#e8f1ec !important}
+html.pro-dark body #bhPanel a,html.pro-dark body #bhLock a[href="/hub.html"]{color:#e8f1ec !important}
+html.pro-dark body .sidebar a.active,html.pro-dark body .sidebar a.pro-link.active,
+html.pro-dark body .sidebar a.pro-tile.active{background:#ffffff !important;color:#065f3c !important}
+html.pro-dark body .sidebar a.active :is(span,b,small){color:#065f3c !important}
+/* Re-assert dark-surface white inside dark theme + support bubbles */
+html body .sb-panel .sb-head,html body .sb-panel .sb-user{color:#ffffff !important}
+html body .sb-panel .sb-head :is(span,a,button,b){color:#ffffff !important}
+html.pro-dark body .sidebar a,html.pro-dark body .sidebar a.pro-link,
+html.pro-dark body .sidebar a.pro-tile,html.pro-dark body .pro-hero :is(h2,p,b,em,span),
+html.pro-dark body .hero :is(h1,h2,p,span),html.pro-dark body .cta :is(h1,h2,p,span),
+html.pro-dark body .footer :is(p,span,a),html.pro-dark body>.topbar a,
+html.pro-dark body .sb-panel .sb-head :is(span,a,button),
+html.pro-dark body .sb-panel .sb-user{color:#ffffff !important}
+html.pro-dark body .pro-hero p,html.pro-dark body .pro-pipe span{color:#d9eee2 !important}
+html.pro-dark body .sidebar a.active,html.pro-dark body .sidebar a.active span{color:#065f3c !important}
+
+/* ===== GADMS v25 final layer: owner colour + contrast, verified =====
+   v24 fixed black-on-green by hardcoding deep green + white everywhere,
+   which also killed the owner colour (sidebar/hero/buttons ignored the
+   saved theme). This layer keeps the contrast guarantee and restores the
+   owner colour: every coloured surface uses the owner variable, and its
+   text uses the contrast-picked on-colour from owner-theme.js
+   (--brand-on / --brand-on-sidebar / --brand-on-card: white on dark,
+   near-black on light, whichever has the higher WCAG ratio).
+   Default (no owner colour saved) is the same deep-green/white as v24. */
+html body .sidebar,html body .sidebar.pro-shell,html body .pro-rail,
+html body>.topbar,html body .footer,html body .bl-public-bar,html body #lmGuideBar{
+  background:linear-gradient(180deg,var(--brand-sidebar-shade,#043d27),var(--brand-sidebar,#065f3c)) !important;
+  color:var(--brand-on-sidebar,#ffffff) !important}
+html body>.topbar,html body .bl-public-bar{
+  background:linear-gradient(90deg,var(--brand-sidebar-shade,#043d27),var(--brand-sidebar,#065f3c)) !important}
+html body .hero,html body .cta,html body .pro-hero{
+  background:radial-gradient(560px 240px at 12% -20%,color-mix(in srgb,var(--brand-shade,#043d27) 55%,transparent),transparent 60%),
+    linear-gradient(125deg,var(--brand-shade,#052e20),var(--brand,#065f3c) 70%) !important;
+  color:var(--brand-on,#ffffff) !important}
+html body .sidebar :is(h1,h2,h3,h4,h5,h6,p,span,small,div,b,em,label,li),
+html body .sidebar.pro-shell a.pro-link,html body .sidebar.pro-shell a.pro-tile,
+html body .pro-brand b,html body .pro-rail :is(h1,h2,h3,p,span,small,div,b),
+html body>.topbar :is(h1,h2,h3,p,span,small,div,b),
+html body .footer :is(h1,h2,h3,p,span,small,div,b,li),
+html body .bl-public-bar :is(h1,h2,h3,p,span,small,div,b),
+html body #lmGuideBar :is(p,span,small,div,b),
+html body .sidebar a,html body .pro-rail a,html body .footer a,
+html body>.topbar a,html body .bl-public-bar a,html body #lmGuideBar a,
+html body .sidebar .brand,html body .sidebar .brandsub,html body .sidebar .logout{
+  color:var(--brand-on-sidebar,#ffffff) !important}
+html body .hero :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .cta :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .pro-hero :is(h1,h2,h3,h4,p,span,small,div,b,em){
+  color:var(--brand-on,#ffffff) !important}
+html body .sidebar small,html body .brandsub,html body .pro-brand span,
+html body .pro-group,html body .footer small{
+  color:var(--brand-sidebar-soft-text,#d9eee2) !important}
+html body .hero p,html body .cta p,html body .pro-hero p{
+  color:color-mix(in srgb,var(--brand-on,#ffffff) 86%,var(--brand,#065f3c)) !important}
+html body .sidebar a:hover,html body .sidebar.pro-shell a.pro-link:hover,
+html body .sidebar.pro-shell a.pro-tile:hover,html body>.topbar a:hover{
+  background:color-mix(in srgb,var(--brand-on-sidebar,#ffffff) 16%,transparent) !important;
+  color:var(--brand-on-sidebar,#ffffff) !important}
+html body .sidebar a.active,html body .sidebar a.on,
+html body .sidebar.pro-shell a.pro-link.active,html body .sidebar.pro-shell a.pro-tile.active,
+html body>.topbar a[href="/login.html"]:last-child{
+  background:#ffffff !important;color:var(--brand-sidebar-ink,#065f3c) !important}
+html body .sidebar a.active :is(span,b,small),html body .sidebar a.on :is(span,b,small){
+  color:var(--brand-sidebar-ink,#065f3c) !important}
+html body .sidebar .logout{background:transparent !important;
+  border:1.5px solid color-mix(in srgb,var(--brand-on-sidebar,#ffffff) 65%,transparent) !important}
+html body .pro-brand .mark{background:linear-gradient(145deg,var(--brand,#12a56b),var(--brand-dark,#065f3c)) !important;
+  color:var(--brand-on,#ffffff) !important}
+html body .pro-menu-btn,html body #bhBtn,html body .sb-btn,html body .sb-head,
+html body .sb-user,html body .sb-input button,html body .sb-panel .sb-head{
+  background:var(--brand-sidebar,#065f3c) !important;color:var(--brand-on-sidebar,#ffffff) !important}
+html body .sb-head :is(span,a,button,b),html body .sb-panel .sb-head :is(span,a,button,b){
+  color:var(--brand-on-sidebar,#ffffff) !important;background:transparent !important}
+html body .actions a,html body .actions button,html body .mainbtn,
+html body .btn:not(.ghost):not(.white):not(.secondary),
+html body button[type="submit"],html body .tabs button.active,
+html body .toggle button.on,html body .chip.on,html body .pill.on,html body .seg button.on{
+  background:var(--brand,#0a7d4f) !important;color:var(--brand-on,#ffffff) !important;
+  border-color:var(--brand,#0a7d4f) !important}
+html body .btn.ghost,html body .btn.white,html body .btn.secondary,html body button.secondary{
+  background:var(--brand-card,#ffffff) !important;color:var(--brand-ink,#065f3c) !important;
+  border:1.5px solid var(--brand,#0a7d4f) !important}
+html body .panel,html body .card,html body .stat,html body .box,html body .tile,
+html body .pro-panel,html body .campaign,html body .review,html body .pricebox,
+html body .svc,html body .plan,html body details{
+  background:var(--brand-card,#ffffff) !important;color:var(--brand-on-card,#14201a) !important}
+html body .panel :is(p,li,span,small,label,td),html body .card :is(p,li,span,small),
+html body .pro-panel :is(p,li,span,small,label,td),html body .meta,html body .muted,
+html body .sub,html body .hint,html body .note,html body .empty{
+  color:var(--brand-card-muted,#2c4237) !important}
+html body :is(h1,h2,h3,h4):not(.sidebar *):not(.hero *):not(.cta *):not(.pro-hero *):not(.footer *):not(body>.topbar *):not(.bl-public-bar *){
+  color:var(--brand-heading-ink,#0b3d2a) !important}
+html body .price,html body .bigprice,html body [id^="price"],html body [id^="homePrice"],
+html body a{color:var(--brand-ink,#065f3c)}
+html body .pro-chip,html body .chip:not(.on),html body .tag,html body .badge.sent{
+  background:var(--brand-soft,#e8f4ed) !important;color:var(--brand-on-soft,#065f3c) !important}
+html body :focus-visible{outline:3px solid var(--brand,#0a7d4f) !important;outline-offset:2px}
+/* Dark preference: surfaces stay dark, sidebar still follows owner colour. */
+html.pro-dark body .panel,html.pro-dark body .card,html.pro-dark body .pro-panel,
+html.pro-dark body .campaign,html.pro-dark body .svc,html.pro-dark body .plan,
+html.pro-dark body details{background:#18211c !important;color:#e8f1ec !important}
+html.pro-dark body .panel :is(p,li,span,small,label,td),
+html.pro-dark body .card :is(p,li,span,small),html.pro-dark body .meta,
+html.pro-dark body .muted,html.pro-dark body .sub{color:#c9dcd0 !important}
+html.pro-dark body :is(h1,h2,h3,h4):not(.sidebar *):not(.hero *):not(.cta *):not(.pro-hero *){
+  color:#f2f8f4 !important}
+html.pro-dark body .sidebar a,html.pro-dark body .sidebar.pro-shell a.pro-link,
+html.pro-dark body .sidebar.pro-shell a.pro-tile,html.pro-dark body .pro-brand b{
+  color:var(--brand-on-sidebar,#ffffff) !important}
+html.pro-dark body .sidebar a.active,html.pro-dark body .sidebar a.active :is(span,b,small){
+  background:#ffffff !important;color:var(--brand-sidebar-ink,#065f3c) !important}
+html.pro-dark body a{color:#7ee2b8}
+html.pro-dark body .sidebar a,html.pro-dark body .footer a{color:var(--brand-on-sidebar,#ffffff) !important}
