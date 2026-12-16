@@ -103,6 +103,12 @@
     help: "M12 21a9 9 0 109-9 9 9 0 00-9 9zm0-13a2.5 2.5 0 012.4 3.2c-.7.3-1.4.8-1.4 1.8M12 17h.01",
     award: "M12 14a6 6 0 106-6 6 6 0 00-6 6zm-3.5-1L7 21l5-2.6L17 21l-1.5-8",
     brief: "M3 8a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 6V5a3 3 0 016 0v1M3 13h18",
+    mask: "M4 5h16v6a8 8 0 01-16 0zM8 9h.01M16 9h.01M9 15a4 4 0 006 0",
+    cal: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
+    kanban: "M4 3h4v18H4zM10 3h4v12h-4zM16 3h4v15h-4z",
+    headset: "M4 13a8 8 0 0116 0M4 13v4a2 2 0 002 2h1v-7H6a2 2 0 00-2 1zm16 0v4a2 2 0 01-2 2h-1v-7h1a2 2 0 012 1zM18 19v1a3 3 0 01-3 3h-3",
+    handshake: "M8 12l3 3a2 2 0 003 0l2-2M3 8l5-3 4 3 4-3 5 3-3 6-2-2-2 2a2 2 0 01-3 0l-3-3-2 2-3-5z",
+    receipt: "M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22zM9 7h6M9 11h6",
     game: "M6 9h12a4 4 0 014 4v2a3 3 0 01-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 012 15v-2a4 4 0 014-4zM7 12h4M9 10v4M16 11h.01M18.5 13.5h.01"
   };
   function icon(name) {
@@ -112,23 +118,23 @@
   // [group, [[href, label, icon], ...]] — every section, grouped like a studio.
   var NAV = [
     ["", [["dashboard.html", "Dashboard", "home"], ["command.html", "Command Center", "target"]]],
-    ["Create", [["composer.html", "AI Game Designer", "wand"], ["characters.html", "Characters & Story", "user"],
+    ["Create", [["composer.html", "AI Game Designer", "wand"], ["characters.html", "Characters & Story", "mask"],
       ["graphics.html", "Graphics Studio", "palette"], ["assets.html", "Asset Library", "folder"],
       ["ai-tools.html", "AI Game Tools", "bot"]]],
-    ["Build", [["projects.html", "Projects", "grid"], ["builder.html", "Level Builder", "layers"],
+    ["Build", [["projects.html", "Projects", "kanban"], ["builder.html", "Level Builder", "layers"],
       ["apps.html", "App Builder", "phone"], ["play.html", "Play Templates", "play"]]],
     ["Ship", [["approvals.html", "Playtests", "flask"], ["builds.html", "Builds & Testing", "box"],
       ["publishing.html", "Publishing & Stores", "rocket"]]],
     ["Grow", [["monetisation.html", "Monetisation", "coin"], ["reports.html", "Analytics", "chart"],
-      ["planner.html", "Launch Kit", "mega"], ["team.html", "Studio Team", "users"]]]
+      ["planner.html", "Launch Kit", "cal"], ["team.html", "Studio Team", "users"]]]
   ];
   var TILES = [
-    ["campaigns.html", "My Games", "game"], ["channels.html", "Publish", "rocket"],
-    ["subscription.html", "Plans", "card"], ["contacts.html", "Players", "users"],
-    ["inbox.html", "Support", "msg"], ["social_inbox.html", "Community", "msg"],
+    ["campaigns.html", "My Games", "game"], ["channels.html", "Publish", "mega"],
+    ["subscription.html", "Plans", "card"], ["contacts.html", "Players", "user"],
+    ["inbox.html", "Support", "headset"], ["social_inbox.html", "Community", "msg"],
     ["reviews.html", "Reviews", "star"], ["integrations.html", "Integrations", "plug"],
-    ["services.html", "Services", "cart"], ["checkout.html", "Checkout", "card"],
-    ["collab.html", "Teamwork", "users"], ["agency.html", "Partners", "brief"],
+    ["services.html", "Services", "cart"], ["checkout.html", "Checkout", "receipt"],
+    ["collab.html", "Teamwork", "handshake"], ["agency.html", "Partners", "brief"],
     ["licence.html", "Licence", "award"], ["guide.html", "Guide", "book"],
     ["faq.html", "FAQs", "help"]
   ];
@@ -171,7 +177,7 @@
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "pro-menu-btn"; btn.id = "proMenuBtn";
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = icon("grid") + "<span>Menu</span>";
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' + "<span>Menu</span>";
     layout.parentNode.insertBefore(btn, layout);
     var scrim = document.createElement("div"); scrim.className = "pro-scrim";
     document.body.appendChild(scrim);
