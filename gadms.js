@@ -14,7 +14,7 @@ window.GADMS = (function () {
   }
   // Calculation + approval box. rows: [[label, amountText],...]; onApprove runs
   // only after the customer taps Approve. Nothing is charged by this box:
-  // wallet deduction is server-enforced in the connection phase.
+  // wallet deduction is server-enforced in the coming soon.
   function calcBox(el, title, rows, onApprove) {
     if (!el) return;
     el.innerHTML = '<div class="panel" style="border:2px solid #0a7d4f"><h3>🧾 Calculation before you spend</h3>' +

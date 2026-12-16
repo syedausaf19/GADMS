@@ -21,10 +21,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 /* ---------- Public top bar: one row, never wraps or overlaps ---------- */
 .topbar{position:sticky;top:0;z-index:60;backdrop-filter:saturate(1.4) blur(10px);
   box-shadow:0 10px 30px -18px rgba(0,0,0,.55)}
-body>.topbar{flex-wrap:nowrap !important;gap:14px;padding:12px 20px !important;
+body>.topbar{flex-wrap:wrap !important;gap:14px;padding:12px 20px !important;
   background:linear-gradient(90deg,var(--g-green-dd),var(--g-green-d) 55%,var(--g-green)) !important}
-body>.topbar>div:last-child{display:flex;align-items:center;gap:2px;overflow-x:auto;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:2px}
+body>.topbar>div:last-child{display:flex;align-items:center;gap:2px;overflow-x:visible;flex-wrap:wrap;justify-content:flex-end;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:2px}
 body>.topbar>div:last-child::-webkit-scrollbar{display:none}
 body>.topbar a{padding:8px 11px !important;border-radius:999px;font-size:14px;flex:0 0 auto}
 body>.topbar a:hover{background:rgba(255,255,255,.16)}

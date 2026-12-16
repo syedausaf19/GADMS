@@ -1,7 +1,4 @@
-// Owner Panel theme — SINGLE theme system for gadms (v14)
-// Root-cause fix: puranay 3 theme systems (head flash + universal fetch + owner-theme)
-// race karte thay aur 2,300+ jagah green hard-coded tha. Ab: har UI colour
-// CSS variable hai, ye file Owner Panel settings se variables set karti hai.
+// Owner theme: one theme system; UI colours come from CSS variables set from saved settings.
 (function(){try{
  var SOFT="gadms",URL_="https://knobvpnvbvdgogkmldby.supabase.co",KEY_="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
  function hex(v,d){return /^#[0-9a-fA-F]{6}$/.test(v||"")?v:d;}
@@ -28,15 +25,15 @@
       localStorage.setItem("lm_theme",JSON.stringify(cache));}catch(e){}
   var css=""
    +"html body{background:linear-gradient(135deg,var(--brand-bg1),var(--brand-bg2) 60%,var(--brand-bg1))!important}"
-   +"html body .sidebar,html body .topbar{background:var(--brand-sidebar)!important}"
-   +"html body .sidebar a,html body .brand,html body .brandsub,html body .logout,html body .topbar a,html body .topbar h1,html body .topbar h2,html body .topbar h3{color:var(--brand-on-sidebar)!important}"
+   +"html body .sidebar,html body>.topbar{background:var(--brand-sidebar)!important}html body .layout .topbar{background:transparent!important}"
+   +"html body .sidebar a,html body .brand,html body .brandsub,html body .logout,html body>.topbar a{color:var(--brand-on-sidebar)!important}html body .layout .topbar h1,html body .layout .topbar h2,html body .layout .topbar h3{color:var(--brand-heading-ink)!important}"
    +"html body .sidebar a.active{background:#fff!important;color:var(--brand-sidebar-ink)!important}"
    +"html body .logout{border-color:var(--brand-on-sidebar)!important;background:transparent!important}"
    +"html body :is(h1,h2,h3,h4,h5,h6):not(.sidebar *):not(.topbar *):not(.hero *):not(.cta *){color:var(--brand-heading-ink)!important}"
    +"html body .hero,html body .cta{background:linear-gradient(135deg,var(--brand),var(--brand-dark))!important;color:var(--brand-on)!important}"
    +"html body .hero :is(h1,h2,h3,p),html body .cta :is(h1,h2,h3,p){color:var(--brand-on)!important}"
    +"html body a{color:var(--brand-ink)}"
-   +"html body .mainbtn,html body .main,html body .btn:not(.ghost):not(.white),html body .sendbtn,html body .approvebtn,html body .linkbtn,html body .svc a.btn,html body .actions a,html body .btn.green,html body .stepnum,html body button[type=submit]{background:var(--brand)!important;color:var(--brand-on)!important;border-color:var(--brand)!important}"
+   +"html body .mainbtn,html body .btn:not(.ghost):not(.white),html body .sendbtn,html body .approvebtn,html body .linkbtn,html body .svc a.btn,html body .actions a,html body .btn.green,html body .stepnum,html body button[type=submit]{background:var(--brand)!important;color:var(--brand-on)!important;border-color:var(--brand)!important}"
    +"html body .btn.white{background:#fff!important;color:var(--brand-ink)!important}"
    +"html body .btn.ghost,html body .varbtn,html body .toolbtn,html body .refreshbtn,html body .tabs button,html body .toggle button,html body .styleBtn,html body .sb-chips button{background:#fff!important;color:var(--brand-ink)!important;border-color:var(--brand)!important}"
    +"html body .tabs button.active,html body .toggle button.on,html body .styleBtn.on,html body .seg button.on,html body .chip.on,html body .pill.on,html body button.on:not(.ghost){background:var(--brand)!important;color:var(--brand-on)!important;border-color:var(--brand)!important}"
@@ -61,14 +58,14 @@
   st.textContent=css;
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=btn;
  }
- // cache-first (per-software, paint se pehle — script head me hai)
+ // Cache-first (per software, before paint)
  try{var t=JSON.parse(localStorage.getItem("lm_theme_"+SOFT)||localStorage.getItem("lm_theme")||"{}");
      if(t.button)apply({brand_color:t.button,color_sidebar:t.sidebar,color_button:t.button,color_heading:t.heading,color_card:t.card,color_bg1:t.bg1,color_bg2:t.bg2,theme_style:t.style});}catch(e){}
- // Owner Panel settings — hamesha fresh, race koi nahi (aik hi system)
+ // Saved owner settings, refreshed on load (one system)
  fetch(URL_+"/rest/v1/settings?select=key,value",{headers:{apikey:KEY_,Authorization:"Bearer "+KEY_},cache:"no-store"})
   .then(function(r){return r.json();})
   .then(function(rows){var s={};(rows||[]).forEach(function(x){s[x.key]=x.value;});apply(s);})
   .catch(function(){});
- // Reset button (pehle function missing tha — dead button)
+ // Reset button
  window.resetTheme=function(){try{localStorage.removeItem("lm_theme");localStorage.removeItem("lm_theme_"+SOFT);}catch(e){}location.reload();};
 }catch(e){}})();

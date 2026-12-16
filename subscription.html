@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv17"><link rel="icon" href="/favicon.ico?v=gadmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v17"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv18"><link rel="icon" href="/favicon.ico?v=gadmsv18" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v18"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v18"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v18"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Monetise — GADMS</title><meta name="description" content="Monetise — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms17"></script>
-<script src="/conn.js?v=gadms17"></script>
-<script src="/media.js?v=gadms17"></script>
-<script src="/gadms.js?v=gadms17"></script>
+<script src="/lang.js?v=gadms18"></script>
+<script src="/conn.js?v=gadms18"></script>
+<script src="/media.js?v=gadms18"></script>
+<script src="/gadms.js?v=gadms18"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms17">
-<script src="/owner-theme.js?v=gadms17"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms18">
+<script src="/owner-theme.js?v=gadms18"></script></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -216,11 +216,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3>💰 Monetise — Plans & Earnings</h3>
-      <p class="meta">One subscription = one studio. Change or cancel anytime. Prices in USD, set by the owner in Owner Panel — never hard-coded.</p>
+      <p class="meta">One subscription = one studio. Change or cancel anytime. Prices in USD. Prices can change anytime — the current price is always shown before you pay.</p>
       <div class="stats">
-        <div class="stat"><b id="priceBase">—</b><span>Base / month</span></div>
-        <div class="stat"><b id="priceAdvance">—</b><span>Advance / month</span></div>
-        <div class="stat"><b id="pricePro">—</b><span>Pro / month</span></div>
+        <div class="stat"><b id="priceBase">$72</b><span>Base / month</span></div>
+        <div class="stat"><b id="priceAdvance">$149</b><span>Advance / month</span></div>
+        <div class="stat"><b id="pricePro">$199</b><span>Pro / month</span></div>
         <div class="stat"><b id="revTotal">$0</b><span>💵 Total Game Revenue</span></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -289,7 +289,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms17"></script>
+<script src="/support.js?v=gadms18"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -302,7 +302,7 @@ function setLang(l){ localStorage.setItem("lang", l); location.reload(); }
 function logout(){ sb.auth.signOut().then(function(){ location.href = "/index.html"; }); }
 function money(n){ return "$" + (parseFloat(n) || 0).toFixed(2); }
 function isTableMissing(err){ if (!err) return false; var m = String(err.message || err.code || ""); return err.code === "PGRST205" || m.indexOf("does not exist") >= 0 || m.indexOf("Could not find the table") >= 0 || m.indexOf("schema cache") >= 0; }
-function tableMsg(table){ return "Table " + table + " is not set up yet. Run gadms-setup.sql in Supabase SQL Editor, then reload this page."; }
+function tableMsg(table){ return "This section is not ready yet. Please try again shortly or contact support."; }
 async function loadBiz(){
   var ls = document.getElementById("langSelect"); if (ls) ls.value = localStorage.getItem("lang") || "en";
   const { data: { user } } = await sb.auth.getUser();
@@ -317,7 +317,7 @@ async function loadBiz(){
 }
 function installApp(){ if (window.__gadmsInstall){ window.__gadmsInstall(); } else { say("Use your browser menu: Add to Home Screen / Install App."); } }
 
-let PRICES = { base: null, advance: null, pro: null };
+let PRICES = { base: 72, advance: 149, pro: 199 };
 let WALLET = 0, PUBLISH_FEE = 0;
 async function init(){
   if (!await loadBiz()) return;
@@ -328,13 +328,11 @@ async function init(){
     if (r.key === "gadms_advance_price_usd") PRICES.advance = parseFloat(r.value) || null;
     if (r.key === "gadms_pro_price_usd") PRICES.pro = parseFloat(r.value) || null;
     if (r.key === "gadms_publish_fee_usd") PUBLISH_FEE = parseFloat(r.value) || 0;
-    if (r.key === "subscription_price_usd" && !PRICES.base) PRICES.base = parseFloat(r.value) || null;
-    if (r.key === "advance_price_usd" && !PRICES.advance) PRICES.advance = parseFloat(r.value) || null;
-    if (r.key === "pro_price_usd" && !PRICES.pro) PRICES.pro = parseFloat(r.value) || null;
+
   });
-  document.getElementById("priceBase").innerText = PRICES.base != null ? money(PRICES.base) : "Owner sets price";
-  document.getElementById("priceAdvance").innerText = PRICES.advance != null ? money(PRICES.advance) : "Owner sets price";
-  document.getElementById("pricePro").innerText = PRICES.pro != null ? money(PRICES.pro) : "Owner sets price";
+  document.getElementById("priceBase").innerText = money(PRICES.base);
+  document.getElementById("priceAdvance").innerText = money(PRICES.advance);
+  document.getElementById("pricePro").innerText = money(PRICES.pro);
   const { data: games, error } = await sb.from("gadms_games").select("id, name").eq("business_id", myBusiness.id).order("created_at", { ascending:false });
   if (error){ if (isTableMissing(error)) say(tableMsg("gadms_games")); return; }
   var opts = (games || []).map(function(g){ return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join("") || '<option value="">No games yet</option>';
@@ -418,6 +416,6 @@ async function loadRevenue(){
 init();
 
 </script>
-<script src="/gadms-ui.js?v=gadms17" defer></script>
-<script src="branleash-hub.js?v=gadms17" defer></script><script src="/micro-fix.js?v=gadms17"></script></body>
+<script src="/gadms-ui.js?v=gadms18" defer></script>
+<script src="branleash-hub.js?v=gadms18" defer></script><script src="/micro-fix.js?v=gadms18"></script></body>
 </html>

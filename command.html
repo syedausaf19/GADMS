@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv17"><link rel="icon" href="/favicon.ico?v=gadmsv17" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v17"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v17"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v17"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadmsv18"><link rel="icon" href="/favicon.ico?v=gadmsv18" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v18"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v18"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v18"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Command Center — GADMS</title><meta name="description" content="Command Center — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms17"></script>
-<script src="/conn.js?v=gadms17"></script>
-<script src="/media.js?v=gadms17"></script>
-<script src="/gadms.js?v=gadms17"></script>
+<script src="/lang.js?v=gadms18"></script>
+<script src="/conn.js?v=gadms18"></script>
+<script src="/media.js?v=gadms18"></script>
+<script src="/gadms.js?v=gadms18"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -186,8 +186,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms17">
-<script src="/owner-theme.js?v=gadms17"></script></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms18">
+<script src="/owner-theme.js?v=gadms18"></script></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -300,8 +300,8 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
 
     <div class="panel">
       <h3>🎙️ Voice Management</h3>
-      <p class="meta">Manage your whole software by voice or text command — team, contacts, campaigns, budget, language and pages.</p>
-      <p class="meta">Examples: "make level 2 harder" • "start a weekend event" • "show revenue this week" • "add team member ali@example.com as manager" • "pause campaign" • "budget 200 monthly" • "language urdu" • "open my games"</p>
+      <p class="meta">Manage your whole studio by voice or text command — games, team, players, budget, language and pages.</p>
+      <p class="meta">Examples: "make level 2 harder" • "start a weekend event" • "show revenue this week" • "add team member ali@example.com as manager" • "pause live event" • "budget 200 monthly" • "language urdu" • "open my games"</p>
       <div class="cmdrow">
         <button type="button" class="cmdbtn ghost" onclick="voiceManageMic()">🎤 Speak</button>
         <input id="vmText" type="text" placeholder="Type or speak your management command" style="flex:1;min-width:220px;padding:11px;border:1px solid #ccc;border-radius:8px;">
@@ -317,11 +317,11 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
 
     <div class="panel">
-      <h3>👥 Contacts Campaign Fit</h3>
-      <p class="meta">Your saved contacts, auto-filtered: how many are right for each campaign type.</p>
+      <h3>👥 Players &amp; Playtesters</h3>
+      <p class="meta">Your saved players and playtesters, with opt-in, phone and email counts.</p>
       <div class="stats" style="margin-top:14px;">
-        <div class="stat"><b id="fitTotal">0</b><span>Total Contacts</span></div>
-        <div class="stat"><b id="fitOptin">0</b><span>Opt-in Contacts</span></div>
+        <div class="stat"><b id="fitTotal">0</b><span>Total Players</span></div>
+        <div class="stat"><b id="fitOptin">0</b><span>Opted In</span></div>
         <div class="stat"><b id="fitPhone">0</b><span>With Phone</span></div>
         <div class="stat"><b id="fitEmail">0</b><span>With Email</span></div>
       </div>
@@ -330,18 +330,18 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
 
     <div class="panel">
-      <h3>🔄 Your Product Cycle</h3>
+      <h3>🔄 Your Game Cycle</h3>
       <div class="cycle">
-        <div class="step"><b>🏢 BMS</b><div class="meta">Business Management System — you give the command here</div></div>
+        <div class="step"><b>🎮 Design</b><div class="meta">AI Game Designer drafts your game document</div></div>
         <div class="arrow">→</div>
-        <div class="step"><b>🎨 Content Creation</b><div class="meta">Posts, messages and creatives are prepared</div></div>
+        <div class="step"><b>🧱 Build</b><div class="meta">Templates and visual builder make it playable</div></div>
         <div class="arrow">→</div>
-        <div class="step"><b>🌿 GADMS</b><div class="meta">Campaigns run on WhatsApp, Email, SMS and Social</div></div>
+        <div class="step"><b>🧪 Test</b><div class="meta">Playtests, bug reports and balance checks</div></div>
         <div class="arrow">→</div>
-        <div class="step"><b>🤝 CMS</b><div class="meta">Customer Management System — replies, leads and follow-ups</div></div>
+        <div class="step"><b>🚀 Publish &amp; Earn</b><div class="meta">Web link, stores, ads and in-app purchases</div></div>
       </div>
-      <p class="meta" style="margin-top:14px;">You can enter this cycle from any product — BMS, Content Creation, GADMS or CMS. One command operates all of them through AI.</p>
-      <p class="meta">All results show on your BMS main screen, and the final report comes to you on email and on BMS.</p>
+      <p class="meta" style="margin-top:14px;">One command moves your game through every stage — design, build, test, publish, monetise, manage and market.</p>
+      <p class="meta">All results show on your GADMS dashboard, with the full report before anything is published or spent.</p>
     </div>
 
     <div class="panel">
@@ -1019,7 +1019,7 @@ loadContactsFit();
   } catch(e) {}
 })();
 </script>
-<script src="/support.js?v=gadms17"></script>
-<script src="/gadms-ui.js?v=gadms17" defer></script>
-<script src="branleash-hub.js?v=gadms17" defer></script><script src="/micro-fix.js?v=gadms17"></script></body>
+<script src="/support.js?v=gadms18"></script>
+<script src="/gadms-ui.js?v=gadms18" defer></script>
+<script src="branleash-hub.js?v=gadms18" defer></script><script src="/micro-fix.js?v=gadms18"></script></body>
 </html>
