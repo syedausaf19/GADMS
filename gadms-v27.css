@@ -1,0 +1,126 @@
+/* GADMS v28 audit-fix layer — loaded LAST on every page.
+   Pins dark surfaces to deep green + white text (>=4.5:1) so an owner-theme
+   light/teal colour can never produce black-on-green/teal again; login and
+   disabled buttons stay visible; Urdu Nastaliq/RTL; header/sidebar fit. */
+:root{--v28-deep:#043d27;--v28-green:#065f3c;--v28-ink:#14201a;--v28-soft:#d9eee2;--v28-group:#a9d8bf}
+html{scroll-padding-top:110px;overflow-x:clip}
+body{overflow-x:clip;color:var(--v28-ink)}
+[id]{scroll-margin-top:110px}
+
+/* ---- 1. Dark surfaces: deep green, white text, no hue animation ---- */
+html body .sidebar,html body .pro-shell,html body .pro-rail,html body .hero,
+html body .pro-hero,html body .cta,html body .footer,html body>.topbar,
+html body .bl-public-bar,html body #lmGuideBar,html body #bhBtn{
+  background:linear-gradient(160deg,var(--v28-deep),var(--v28-green))!important;
+  color:#ffffff!important;filter:none!important;animation:none!important}
+html body .pro-hero{background:radial-gradient(560px 240px at 12% -20%,rgba(64,224,160,.28),transparent 60%),linear-gradient(125deg,#052e20,var(--v28-green) 58%,#0b2a4a)!important}
+html body .sidebar :is(h1,h2,h3,h4,h5,h6,p,span,small,div,b,em,label,li),
+html body .pro-shell :is(h1,h2,h3,p,span,small,div,b),
+html body .pro-hero :is(h1,h2,h3,h4,p,span,small,div,b,em),
+html body .hero :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .cta :is(h1,h2,h3,h4,p,span,small,div,b,em,li),
+html body .footer :is(h1,h2,h3,p,span,small,div,b,li),
+html body>.topbar :is(h1,h2,h3,p,span,small,div,b),
+html body .bl-public-bar :is(h1,h2,h3,p,span,small,div,b),
+html body #lmGuideBar :is(p,span,small,div,b){color:#ffffff!important;filter:none!important;animation:none!important}
+html body .sidebar small,html body .pro-hero p,html body .hero p,html body .cta p,
+html body .footer small,html body .pro-brand span,html body .brandsub{color:var(--v28-soft)!important;opacity:1!important}
+html body .pro-group{color:var(--v28-group)!important}
+html body .sidebar a,html body .pro-shell a,html body .pro-rail a,
+html body>.topbar a,html body .bl-public-bar a,html body #lmGuideBar a{color:#ffffff!important}
+html body .sidebar a:hover,html body .pro-shell a:hover,html body>.topbar a:hover{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
+html body .sidebar a.active,html body .pro-shell a.active,html body .pro-tile.active{
+  background:#ffffff!important;color:var(--v28-deep)!important}
+html body .sidebar a.active *,html body .pro-shell a.active *{color:var(--v28-deep)!important}
+html body .sidebar .logout,html body .pro-shell .logout{
+  background:transparent!important;color:#ffffff!important;border:1.5px solid #ffffff!important}
+html body .pro-pipe a,html body .pro-pipe span{background:rgba(255,255,255,.14)!important;color:#ffffff!important;border-color:rgba(255,255,255,.45)!important}
+/* hero / CTA buttons: white on deep, or deep on white — both >=4.5:1 */
+html body .hero .btn,html body .cta .btn,html body .pro-hero .btn{
+  background:#ffffff!important;color:var(--v28-deep)!important;border:2px solid #ffffff!important;font-weight:800}
+html body .hero .btn.outline,html body .cta .btn.outline{
+  background:transparent!important;color:#ffffff!important;border:2px solid #ffffff!important}
+html body>.topbar a[href="/login.html"]:last-child{background:#ffffff!important;color:var(--v28-deep)!important}
+
+/* ---- 2. Buttons incl. login + disabled: always visible ---- */
+html body .btn:not(.white):not(.ghost):not(.outline),html body .mainbtn,
+html body button.main,html body #loginBtn,html body #createBtn,html body #resetBtn,
+html body #contBtn,html body #kycBtn,html body .sendbtn,html body .approvebtn{
+  background:var(--v28-green)!important;color:#ffffff!important;border:2px solid var(--v28-green)!important;opacity:1!important}
+html body .btn.white,html body .btn.ghost{background:#ffffff!important;color:var(--v28-deep)!important;border:2px solid var(--v28-green)!important;opacity:1!important}
+html body button:disabled,html body .btn:disabled,html body input:disabled,html body select:disabled{
+  background:#52665a!important;color:#ffffff!important;border-color:#52665a!important;opacity:1!important;cursor:not-allowed!important}
+html body button:disabled *,html body .btn:disabled *{color:#ffffff!important}
+html body #tabIn,html body #tabUp{background:#ffffff!important;color:var(--v28-ink)!important;border:2px solid var(--v28-green)!important;opacity:1!important}
+html body #tabIn.active,html body #tabUp.active{background:var(--v28-green)!important;color:#ffffff!important}
+html body .gbtn{background:#ffffff!important;color:var(--v28-ink)!important;border:2px solid #52665a!important;opacity:1!important}
+
+/* ---- 3. Urdu Nastaliq >=1.9 RTL, no clipping/mixing ---- */
+html[lang="ur"] body,html.af-ur body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif!important;line-height:2!important}
+html[lang="ur"] :is(p,li,span,a,button,h1,h2,h3,h4,label,small,td,th,input,select,textarea),
+html.af-ur :is(p,li,span,a,button,h1,h2,h3,h4,label,small,td,th,input,select,textarea){
+  font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif!important;line-height:1.95!important}
+html[dir="rtl"] .sidebar a,html[dir="rtl"] .pro-shell a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html[dir="rtl"] .topbar,html[dir="rtl"] .hero,html[dir="rtl"] .section{text-align:right}
+html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{text-align:right}
+.v28-bdi{unicode-bidi:isolate}
+
+/* ---- 4. One SVG icon set ---- */
+.af-ic,.v28-ic{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar svg,.pro-shell svg{width:19px;height:19px;flex:0 0 19px}
+.v28-card-ic{width:40px;height:40px;color:var(--v28-green)}
+
+/* ---- 5. Header + sidebar fit, hamburger on narrow ---- */
+html body>.topbar{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px 14px;max-width:100vw;box-sizing:border-box}
+html body>.topbar>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;min-width:0}
+html body>.topbar select{background:#ffffff!important;color:var(--v28-ink)!important;max-width:170px;min-height:38px}
+html body .layout .topbar,html body .main>.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+html body .layout .topbar select,html body .main select{max-width:180px}
+.sidebar,.pro-shell{overflow-y:auto;scrollbar-width:thin}
+.pro-link,.sidebar a{padding-top:5px!important;padding-bottom:5px!important;font-size:13.5px}
+.pro-group{margin-top:10px!important;padding-top:2px!important;padding-bottom:2px!important}
+.pro-tiles{gap:6px!important}
+.v28-burger{display:none;background:#ffffff!important;color:var(--v28-deep)!important;border:2px solid #ffffff!important;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+@media(max-width:860px){
+  .v28-burger{display:inline-flex;align-items:center;gap:6px}
+  html body>.topbar>div:last-child{display:none;width:100%}
+  html body>.topbar.v28-nav-open>div:last-child{display:flex}
+  html body>.topbar select{display:block!important;visibility:visible!important}
+}
+@media(max-height:820px){.pro-link,.sidebar a{padding-top:3.5px!important;padding-bottom:3.5px!important;font-size:13px}.pro-group{margin-top:6px!important}}
+
+/* ---- 7. Pricing scrolls, amounts plain and readable ---- */
+#pricing,.plans,.pricing,.price-grid{overflow:visible!important;max-height:none!important;height:auto!important}
+#homePriceBase,#homePriceAdvance,#homePricePro,#priceBase,#priceAdvance,#pricePro{color:var(--v28-green)!important}
+.v28-price-note{background:#eef7f1;border:1px solid #bcd8c6;border-radius:12px;padding:14px 16px;color:var(--v28-ink)!important;line-height:1.7;margin:14px 0;text-align:left}
+html[dir="rtl"] .v28-price-note{text-align:right}
+.v28-price-note b{color:var(--v28-deep)!important}
+
+/* ---- v31 screen audit ---- */
+/* Exactly one Menu: real button, SVG icon + label, white on deep green (AA) */
+.v31-menu-btn{display:none}
+@media(max-width:900px){
+  .v31-menu-btn{display:inline-flex!important;position:fixed;top:12px;inset-inline-start:12px;z-index:99997;
+    align-items:center;gap:8px;background:var(--v28-green)!important;color:#ffffff!important;
+    border:2px solid #ffffff!important;border-radius:11px;min-height:46px;padding:9px 14px;
+    font:800 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+  .v31-menu-btn svg{width:20px;height:20px;stroke:#ffffff}
+}
+/* Sidebar: icon + label hamesha, label kabhi clip nahi */
+html body .sidebar a .bl-nav-label,html body .pro-shell a .bl-nav-label,html body .pro-rail a .bl-nav-label{
+  position:static!important;width:auto!important;height:auto!important;clip:auto!important;
+  overflow:visible!important;opacity:1!important;visibility:visible!important;white-space:normal!important}
+html body .sidebar a svg.v31-ic,html body .pro-shell a svg.v31-ic{width:20px;height:20px;flex:0 0 20px}
+html body .sidebar a,html body .pro-shell a{color:#ffffff!important}
+html body .sidebar a.active,html body .pro-shell a.active{color:var(--v28-deep)!important}
+/* Login primary button hamesha nazar aaye: white on deep green */
+html body button.main,html body #loginBtn,html body #createBtn,html body #resetBtn,
+html body #contBtn,html body #kycBtn{background:var(--v28-green)!important;color:#ffffff!important;
+  opacity:1!important;visibility:visible!important;border:2px solid var(--v28-green)!important}
+html body .brandline{color:var(--v28-green)!important}
+html body .divider{color:#595959!important}
+/* Pricing note har pricing page par saaf parha jaye */
+.v31-price-note{font-size:15px}
+html[dir="rtl"] .v31-price-note{text-align:right}
+/* Urdu Nastaliq: select/option bhi, clipping nahi */
+html[lang="ur"] select,html.af-ur select{line-height:1.9!important;min-height:48px}

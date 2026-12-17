@@ -49,7 +49,7 @@
     "Social & Marketing": "سوشل اور مارکیٹنگ", "Content Creation": "مواد سازی",
     "Customer Management": "کسٹمر انتظام",
     "Included with every software": "ہر سافٹ ویئر کے ساتھ شامل",
-    "Included with every software — works only on your open softwares":
+    "Included with every software — works only on your open software":
       "ہر سافٹ ویئر کے ساتھ شامل — صرف آپ کے کھلے سافٹ ویئرز پر کام کرتا ہے",
     "Data flow & handoffs": "ڈیٹا کا بہاؤ اور حوالگی",
     "Prices are owner-adjustable and may change anytime.":

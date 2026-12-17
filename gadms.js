@@ -3,7 +3,7 @@
 // Honest labels only: a thing is Connected/Live only when it really is.
 window.GADMS = (function () {
   "use strict";
-  var version = "gadms26";
+  var version = "gadms31";
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }

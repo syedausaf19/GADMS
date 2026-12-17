@@ -6216,7 +6216,9 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
   function norm(t){ return t.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u25BC\u25B2]/gu, "").replace(/\s+/g, " ").trim(); }
   var normDict = null;
   function lookup(t){
+    if (!t || !t.trim()) return null;
     var dict = window.LM_DICT[lang];
+    if (!dict) return null;
     if (dict[t]) return dict[t];
     if (!normDict) {
       normDict = {};
@@ -6225,7 +6227,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     return normDict[norm(t)] || null;
   }
   function apply(){
-    if (!window.LM_DICT || !window.LM_DICT[lang]) return;
+    if (!document.body || !window.LM_DICT || !window.LM_DICT[lang]) return;
     var dict = window.LM_DICT[lang];
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function(n){
@@ -6258,8 +6260,8 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms26";
-  sc.onload = function(){ apply(); var n = 0; var iv = setInterval(function(){ apply(); if (++n > 20) clearInterval(iv); }, 500); var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(apply, 400); }); obs.observe(document.body, { childList: true, subtree: true }); };
+  sc.src = "dict-" + lang + ".js?v=gadms32";
+  sc.onload = function(){ var n = 0; var iv = setInterval(function(){ try { apply(); } catch (e) {} if (++n > 24) clearInterval(iv); }, 500); function watch(){ if (!document.body) { setTimeout(watch, 200); return; } try { apply(); } catch (e) {} var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(function(){ try { apply(); } catch (e) {} }, 400); }); obs.observe(document.body, { childList: true, subtree: true }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch(); };
   document.head.appendChild(sc);
 })();
 

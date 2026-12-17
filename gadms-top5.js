@@ -1,4 +1,4 @@
-// GADMS Top-5 Studio v26 — professional, browser-real tools for small,
+// GADMS Top-5 Studio v28 — professional, browser-real tools for small,
 // medium and large businesses. Everything runs on this device: plan,
 // simulate, check and download. Nothing spends, sends or publishes.
 // Android/iOS cloud build, store publishing, multiplayer and live

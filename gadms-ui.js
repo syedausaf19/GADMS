@@ -143,6 +143,7 @@
     "preview.html": "play.html", "status.html": "guide.html", "terms.html": "guide.html" };
   function buildShell() {
     if (PUBLIC[page]) return;
+    if (document.getElementById("proMenuBtn") || document.getElementById("afMenuBtn") || document.getElementById("blMenuBtn") || document.querySelector(".v28-burger") || document.querySelector(".sidebar.pro-shell")) return;
     var layout = document.querySelector(".layout");
     var main = mainEl();
     if (!main) return;

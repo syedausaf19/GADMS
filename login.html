@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadmsv26"><link rel="icon" href="/favicon.ico?v=gadmsv26" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=v18"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=v18"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=v18"><meta charset="utf-8">
+<head><link rel="manifest" href="/manifest.json?v=gadms32"><link rel="icon" href="/favicon.ico?v=gadms32" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=gadms32"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=gadms32"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=gadms32"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
-<title>GADMS — Sign In / Sign Up</title><meta name="description" content="GADMS — Sign In / Sign Up — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
+<title>Sign In — GADMS by Branleash</title><meta name="description" content="Sign in to GADMS by Branleash — Game App Development and Management System. Design, build, test, publish, monetise, manage and market games and apps.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#EAF4EF,#DCEEE5); margin:0; padding:20px; min-height:100vh; }
   .card { background:white; max-width:460px; margin:30px auto; padding:30px; border-radius:16px; box-shadow:0 10px 40px rgba(10,125,79,.18); }
   h1 { color:var(--brand,#0a7d4f); text-align:center; margin:6px 0; }
   .sub { text-align:center; color:#555; margin-top:0; }
-  .price { text-align:center; background:#e8f6ef; border:1px solid var(--brand,#0a7d4f); border-radius:10px; padding:10px; font-weight:bold; color:var(--brand,#0a7d4f); }
+  .price { text-align:center; background:#e8f6ef; border:1px solid #065f3c; border-radius:10px; padding:10px; font-weight:bold; color:#043d27; }
   .trust { color:#444; font-size:14px; line-height:1.7; }
   .tabs { display:flex; gap:8px; margin:18px 0; }
   .tabs button { flex:1; padding:12px; border:2px solid var(--brand,#0a7d4f); background:white; color:var(--brand,#0a7d4f); border-radius:10px; font-size:16px; cursor:pointer; }
@@ -23,7 +23,8 @@
   .main:hover { background:#096b43; }
   .gbtn { width:100%; padding:12px; background:#ffffff !important; color:#333333 !important; border:1px solid #dadce0; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:8px; display:flex; align-items:center; justify-content:center; gap:10px; }
   .gbtn:hover { background:#f8f9fa !important; }
-  .divider { display:flex; align-items:center; gap:10px; color:#888; font-size:14px; margin:16px 0 4px; }
+  .brandline { text-align:center; font-weight:800; color:#065f3c; margin:0; letter-spacing:.4px; }
+  .divider { display:flex; align-items:center; gap:10px; color:#595959; font-size:14px; margin:16px 0 4px; }
   .divider::before, .divider::after { content:''; flex:1; border-top:1px solid #ddd; }
   .link { color:var(--brand,#0a7d4f); cursor:pointer; text-decoration:underline; font-size:14px; }
   .row { display:flex; justify-content:space-between; align-items:center; font-size:14px; margin:6px 0; }
@@ -125,8 +126,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms26">
-<script src="/owner-theme.js?v=gadms26"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms26"></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms32">
+<script src="/owner-theme.js?v=gadms32"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms32"><link rel="stylesheet" href="/gadms-v27.css?v=gadms32"></head>
 <body>
 <div class="card">
   <div class="lang">
@@ -138,10 +139,10 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option>
     </select>
   </div>
-  <div class="brandmark">B</div><h1 id="welcome">Welcome</h1>
-  <p class="sub" id="subText">GADMS — Design, Build, Test, Publish, Monetise, Manage & Market Your Game</p>
+  <div class="brandmark" aria-hidden="true">G</div><p class="brandline">GADMS by Branleash</p><h1 id="welcome">Welcome back</h1>
+  <p class="sub" id="subText">Game App Development and Management System — design, build, test, publish, monetise, manage and market your game or app.</p>
   <p class="price" id="priceBox" style="display:none;"></p>
-  <p class="trust" id="trustText">✓ Safe growth system (anti-block)<br>✓ Your data is yours — export anytime<br>✓ 15 languages • Mobile friendly</p>
+  <p class="trust" id="trustText">✓ Playable templates and builder in your browser<br>✓ Full calculation before you spend — nothing is charged without your approval<br>✓ 15 languages • Mobile friendly</p>
 
   <div id="authBox">
     <button type="button" class="gbtn" id="googleBtn" onclick="signInGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.002,0.003-0.003l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg> <span id="googleBtnText">Continue with Google</span></button>
@@ -159,7 +160,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
         <label><input type="checkbox" id="remember" checked style="width:auto"> <span id="rememberText">Remember me</span></label>
         <span class="link" id="forgotLink" onclick="showForgot()">Forgot password?</span>
       </div>
-      <p style="text-align:center;margin-top:12px;"><a href="/partner.html" style="color:var(--brand,#0a7d4f);font-weight:bold;">🤝 Referral Business? Register as Partner & Earn Commission</a></p>
+      <p style="text-align:center;margin-top:12px;"><a href="/partner.html" style="color:var(--brand,#0a7d4f);font-weight:bold;">Referral partner? Register and earn commission</a></p>
       <label><input type="checkbox" onclick="togglePass('inPass',this)" style="width:auto"> <span id="showPass1">Show password</span></label>
       <button type="button" class="main" id="loginBtn" onclick="signIn()">Sign In</button>
     </div>
@@ -189,21 +190,21 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
   </div>
 
   <div id="kycBox" style="display:none">
-    <h1 id="kycTitle">Tell us about your business</h1>
+    <h1 id="kycTitle">Tell us about your studio</h1>
     <input id="kOwner" placeholder="Your full name">
-    <input id="kBiz" placeholder="Business name">
+    <input id="kBiz" placeholder="Studio / business name">
     <label id="catLabel" style="display:block;text-align:left;font-weight:bold;margin:10px 0 4px;">I am signing up as:</label>
     <select id="kCategory">
-      <option value="owner" id="catOwner">🏪 Business Owner — I run my own business</option>
-      <option value="agency" id="catAgency">🏢 Marketing Agency — I manage clients' marketing</option>
-      <option value="partner" id="catPartner">🤝 Referral Partner — I sell &amp; earn commission</option>
+      <option value="owner" id="catOwner">Game / app creator — I build my own games or apps</option>
+      <option value="agency" id="catAgency">Studio / agency — I build games or apps for clients</option>
+      <option value="partner" id="catPartner">Referral partner — I refer customers and earn commission</option>
     </select>
     <select id="kSector">
-      <option value="">Business sector</option><option value="Healthcare">Healthcare</option><option value="Fitness / Gym">Fitness / Gym</option>
-      <option value="Beauty / Salon">Beauty / Salon</option><option value="Food / Restaurant">Food / Restaurant</option><option value="Retail / Shop">Retail / Shop</option>
-      <option value="Real Estate">Real Estate</option><option value="Education">Education</option><option value="Services">Services</option><option value="E-commerce">E-commerce</option><option value="Other">Other</option>
+      <option value="">What will you build first?</option><option value="Casual game">Casual game</option><option value="Puzzle game">Puzzle game</option>
+      <option value="Runner / platformer">Runner / platformer</option><option value="Racing / sports game">Racing / sports game</option><option value="Business app">Business app</option>
+      <option value="E-commerce app">E-commerce app</option><option value="Booking app">Booking app</option><option value="Education app">Education app</option><option value="Other">Other</option>
     </select>
-    <input id="kType" placeholder="Business type / category (e.g. Clinic, Gym, Salon)">
+    <input id="kType" placeholder="Game / app idea (e.g. puzzle game, booking app)">
     <select id="kCountry" onchange="fillCities()">
       <option value="">Country</option>
     </select>
@@ -211,18 +212,18 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <option value="">City (select country first)</option>
     </select>
     <input id="kAddress" placeholder="Full address">
-    <input id="kWhats" placeholder="WhatsApp number (with country code)">
+    <input id="kWhats" placeholder="Phone / WhatsApp number (with country code)">
     <select id="kExisting">
-      <option value="">Existing customers</option><option>0-100</option><option>101-500</option>
+      <option value="">Existing players / users</option><option>0-100</option><option>101-500</option>
       <option>501-1000</option><option>1001-5000</option><option>5000+</option>
     </select>
     <select id="kSize">
-      <option value="">Business size (people)</option><option>1-5</option><option>6-20</option><option>21-50</option><option>50+</option>
+      <option value="">Team size (people)</option><option>1-5</option><option>6-20</option><option>21-50</option><option>50+</option>
     </select>
-    <label id="chanLabel">Channels interested:</label><br>
-    <label><input type="checkbox" class="kChan" value="WhatsApp" style="width:auto"> WhatsApp</label>
-    <label><input type="checkbox" class="kChan" value="Email" style="width:auto"> Email</label>
-    <label><input type="checkbox" class="kChan" value="SMS" style="width:auto"> SMS</label>
+    <label id="chanLabel">Platforms you want to publish on:</label><br>
+    <label><input type="checkbox" class="kChan" value="Android" style="width:auto"> Android</label>
+    <label><input type="checkbox" class="kChan" value="iOS" style="width:auto"> iOS</label>
+    <label><input type="checkbox" class="kChan" value="Web" style="width:auto"> Web</label>
     <select id="kHeard">
       <option value="">How did you hear about us?</option><option value="Google">Google</option><option value="Social Media">Social Media</option>
       <option value="Friend / Referral">Friend / Referral</option><option value="Partner Website">Partner Website</option><option value="Other">Other</option>
@@ -242,17 +243,17 @@ function makeClient(remember){
 let sb = makeClient(true);
 const words = {
  "en": {
-  "welcome": "Welcome",
+  "welcome": "Welcome back",
   "signin": "Sign In",
   "signup": "Sign Up",
   "forgot": "Forgot password?",
   "remember": "Remember me",
   "create": "Create Account",
-  "kyc": "Tell us about your business",
+  "kyc": "Tell us about your studio",
     "catLabel": "I am signing up as:",
-    "catOwner": "🏪 Business Owner — I run my own business",
-    "catAgency": "🏢 Marketing Agency — I manage clients' marketing",
-    "catPartner": "🤝 Referral Partner — I sell & earn commission",
+    "catOwner": "Game / app creator — I build my own games or apps",
+    "catAgency": "Studio / agency — I build games or apps for clients",
+    "catPartner": "Referral partner — I refer customers and earn commission",
   "save": "Save & Continue",
   "rtl": false,
   "email": "Email",
@@ -267,24 +268,24 @@ const words = {
   "alreadyIn": "You are already signed in.",
   "continueDash": "Continue to Dashboard →",
   "signOut": "Sign out / Use another account",
-  "sub": "GADMS — Design, Build, Test, Publish, Monetise, Manage & Market Your Game",
-  "trust1": "✓ Safe growth system (anti-block)",
-  "trust2": "✓ Your data is yours — export anytime",
+  "sub": "Game App Development and Management System — design, build, test, publish, monetise, manage and market your game or app.",
+  "trust1": "✓ Playable templates and builder in your browser",
+  "trust2": "✓ Full calculation before you spend — nothing is charged without your approval",
   "trust3": "✓ 15 languages • Mobile friendly",
   "weak": "Weak",
   "medium": "Medium",
   "strong": "Strong",
   "ownerName": "Your full name",
-  "bizName": "Business name",
-  "sector": "Business sector",
-  "type": "Business type / category (e.g. Clinic, Gym, Salon)",
+  "bizName": "Studio / business name",
+  "sector": "What will you build first?",
+  "type": "Game / app idea (e.g. puzzle game, booking app)",
   "country": "Country",
   "city": "City (select country first)",
   "address": "Full address",
-  "whats": "WhatsApp number (with country code)",
-  "existing": "Existing customers",
-  "size": "Business size (people)",
-  "channels": "Channels interested:",
+  "whats": "Phone / WhatsApp number (with country code)",
+  "existing": "Existing players / users",
+  "size": "Team size (people)",
+  "channels": "Platforms you want to publish on:",
   "heard": "How did you hear about us?",
   "referral": "Referral code (optional — if a partner sent you)",
   "sec_health": "Healthcare",
@@ -312,11 +313,11 @@ const words = {
   "forgot": "پاس ورڈ بھول گئے؟",
   "remember": "مجھے یاد رکھیں",
   "create": "اکاؤنٹ بنائیں",
-  "kyc": "اپنے کاروبار کے بارے میں بتائیں",
+  "kyc": "اپنے اسٹوڈیو کے بارے میں بتائیں",
     "catLabel": "میں سائن اپ کر رہا ہوں بطور:",
-    "catOwner": "🏪 کاروباری مالک — اپنا کاروبار خود چلاتا ہوں",
-    "catAgency": "🏢 مارکیٹنگ ایجنسی — کلائنٹس کی مارکیٹنگ سنبھالتا ہوں",
-    "catPartner": "🤝 ریفرل پارٹنر — بیچ کر کمیشن لیتا ہوں",
+    "catOwner": "گیم / ایپ بنانے والا — میں اپنی گیمز یا ایپس بناتا ہوں",
+    "catAgency": "اسٹوڈیو / ایجنسی — میں کلائنٹس کے لیے گیمز یا ایپس بناتا ہوں",
+    "catPartner": "ریفرل پارٹنر — میں کسٹمرز بھیجتا ہوں اور کمیشن کماتا ہوں",
   "save": "محفوظ کریں اور آگے بڑھیں",
   "rtl": true,
   "email": "ای میل",
@@ -331,24 +332,24 @@ const words = {
   "alreadyIn": "آپ پہلے سے سائن ان ہیں۔",
   "continueDash": "ڈیش بورڈ پر جاری رکھیں →",
   "signOut": "سائن آؤٹ کریں / دوسرا اکاؤنٹ استعمال کریں",
-  "sub": "لوک میڈک مارکیٹنگ — آپ کے کاروبار کے لیے واٹس ایپ + ای میل + ایس ایم ایس",
-  "trust1": "✓ محفوظ ترقی کا نظام (اینٹی بلاک)",
-  "trust2": "✓ آپ کا ڈیٹا آپ کا ہے — کسی بھی وقت ایکسپورٹ کریں",
+  "sub": "گیم ایپ ڈویلپمنٹ اور مینجمنٹ سسٹم — اپنی گیم یا ایپ ڈیزائن کریں، بنائیں، ٹیسٹ کریں، شائع کریں، کمائی کریں، سنبھالیں اور مارکیٹ کریں۔",
+  "trust1": "✓ آپ کے براؤزر میں قابلِ کھیل ٹیمپلیٹس اور بلڈر",
+  "trust2": "✓ خرچ سے پہلے مکمل حساب — آپ کی منظوری کے بغیر کوئی رقم نہیں کٹتی",
   "trust3": "✓ 15 زبانیں • موبائل دوست",
   "weak": "کمزور",
   "medium": "درمیانہ",
   "strong": "مضبوط",
   "ownerName": "آپ کا پورا نام",
-  "bizName": "کاروبار کا نام",
-  "sector": "کاروبار کا شعبہ",
-  "type": "کاروبار کی قسم / زمرہ (مثلاً کلینک، جم، سیلون)",
+  "bizName": "اسٹوڈیو / کاروبار کا نام",
+  "sector": "پہلے کیا بنائیں گے؟",
+  "type": "گیم / ایپ کا خیال (مثلاً پہیلی گیم، بکنگ ایپ)",
   "country": "ملک",
   "city": "شہر (پہلے ملک منتخب کریں)",
   "address": "مکمل پتہ",
-  "whats": "واٹس ایپ نمبر (ملک کے کوڈ کے ساتھ)",
-  "existing": "موجودہ گاہک",
-  "size": "کاروبار کا سائز (افراد)",
-  "channels": "دلچسپی والے چینلز:",
+  "whats": "فون / واٹس ایپ نمبر (ملک کے کوڈ کے ساتھ)",
+  "existing": "موجودہ کھلاڑی / صارفین",
+  "size": "ٹیم کا سائز (افراد)",
+  "channels": "جن پلیٹفارمز پر شائع کرنا چاہتے ہیں:",
   "heard": "آپ نے ہمارے بارے میں کیسے سنا؟",
   "referral": "ریفرل کوڈ (اختیاری — اگر کسی پارٹنر نے بھیجا ہو)",
   "sec_health": "صحت",
@@ -376,7 +377,7 @@ const words = {
   "forgot": "نسيت كلمة المرور؟",
   "remember": "تذكرني",
   "create": "إنشاء حساب",
-  "kyc": "أخبرنا عن عملك",
+  "kyc": "أخبرنا عن الاستوديو الخاص بك",
     "catLabel": "أسجل بصفتي:",
     "catOwner": "🏪 صاحب عمل — أدير عملي الخاص",
     "catAgency": "🏢 وكالة تسويق — أدير تسويق العملاء",
@@ -395,9 +396,9 @@ const words = {
   "alreadyIn": "لقد سجلت الدخول بالفعل.",
   "continueDash": "المتابعة إلى لوحة التحكم →",
   "signOut": "تسجيل الخروج / استخدام حساب آخر",
-  "sub": "لوك ميديك للتسويق — واتساب + بريد إلكتروني + رسائل نصية لعملك",
-  "trust1": "✓ نظام نمو آمن (مضاد للحظر)",
-  "trust2": "✓ بياناتك لك — صدّرها في أي وقت",
+  "sub": "نظام تطوير وإدارة الألعاب والتطبيقات — صمّم لعبتك أو تطبيقك وابنه واختبره وانشره وحقق منه الدخل وأدره وسوّقه.",
+  "trust1": "✓ قوالب قابلة للعب وأداة بناء في متصفحك",
+  "trust2": "✓ حساب كامل قبل الإنفاق — لا يُخصم شيء دون موافقتك",
   "trust3": "✓ 15 لغة • مناسب للجوال",
   "weak": "ضعيفة",
   "medium": "متوسطة",
@@ -440,7 +441,7 @@ const words = {
   "forgot": "رمز عبور را فراموش کردید؟",
   "remember": "مرا به خاطر بسپار",
   "create": "ساخت حساب",
-  "kyc": "درباره کسب‌وکار خود بگویید",
+  "kyc": "درباره استودیوی خود بگویید",
     "catLabel": "به‌عنوان چه کسی ثبت‌نام می‌کنم:",
     "catOwner": "🏪 صاحب کسب‌وکار — کسب‌وکار خودم را اداره می‌کنم",
     "catAgency": "🏢 آژانس بازاریابی — بازاریابی مشتریان را مدیریت می‌کنم",
@@ -459,9 +460,9 @@ const words = {
   "alreadyIn": "شما قبلاً وارد شده‌اید.",
   "continueDash": "ادامه به داشبورد →",
   "signOut": "خروج / استفاده از حساب دیگر",
-  "sub": "لوک‌مدیک مارکتینگ — واتساپ + ایمیل + پیامک برای کسب‌وکار شما",
-  "trust1": "✓ سیستم رشد امن (ضد مسدودیت)",
-  "trust2": "✓ داده‌های شما متعلق به شماست — هر وقت خروجی بگیرید",
+  "sub": "سیستم توسعه و مدیریت بازی و اپلیکیشن — بازی یا اپ خود را طراحی، بسازید، آزمایش، منتشر، درآمدزا، مدیریت و بازاریابی کنید.",
+  "trust1": "✓ قالب‌های قابل بازی و سازنده در مرورگر شما",
+  "trust2": "✓ محاسبه کامل پیش از خرج — بدون تأیید شما مبلغی کسر نمی‌شود",
   "trust3": "✓ ۱۵ زبان • مناسب موبایل",
   "weak": "ضعیف",
   "medium": "متوسط",
@@ -504,7 +505,7 @@ const words = {
   "forgot": "पासवर्ड भूल गए?",
   "remember": "मुझे याद रखें",
   "create": "खाता बनाएं",
-  "kyc": "अपने व्यवसाय के बारे में बताएं",
+  "kyc": "अपने स्टूडियो के बारे में बताएं",
     "catLabel": "मैं किस रूप में साइन अप कर रहा हूँ:",
     "catOwner": "🏪 व्यवसाय मालिक — अपना व्यवसाय खुद चलाता हूँ",
     "catAgency": "🏢 मार्केटिंग एजेंसी — क्लाइंट्स की मार्केटिंग संभालता हूँ",
@@ -523,9 +524,9 @@ const words = {
   "alreadyIn": "आप पहले से साइन इन हैं।",
   "continueDash": "डैशबोर्ड पर जारी रखें →",
   "signOut": "साइन आउट करें / दूसरा खाता उपयोग करें",
-  "sub": "लोकमेडिक मार्केटिंग — आपके व्यवसाय के लिए व्हाट्सएप + ईमेल + एसएमएस",
-  "trust1": "✓ सुरक्षित विकास प्रणाली (एंटी-ब्लॉक)",
-  "trust2": "✓ आपका डेटा आपका है — कभी भी एक्सपोर्ट करें",
+  "sub": "गेम ऐप डेवलपमेंट और मैनेजमेंट सिस्टम — अपना गेम या ऐप डिज़ाइन करें, बनाएं, टेस्ट करें, प्रकाशित करें, कमाएं, संभालें और मार्केट करें।",
+  "trust1": "✓ आपके ब्राउज़र में खेलने योग्य टेम्पलेट और बिल्डर",
+  "trust2": "✓ खर्च से पहले पूरा हिसाब — आपकी मंज़ूरी के बिना कोई शुल्क नहीं",
   "trust3": "✓ 15 भाषाएँ • मोबाइल अनुकूल",
   "weak": "कमज़ोर",
   "medium": "मध्यम",
@@ -568,7 +569,7 @@ const words = {
   "forgot": "পাসওয়ার্ড ভুলে গেছেন?",
   "remember": "আমাকে মনে রাখুন",
   "create": "অ্যাকাউন্ট তৈরি করুন",
-  "kyc": "আপনার ব্যবসা সম্পর্কে বলুন",
+  "kyc": "আপনার স্টুডিও সম্পর্কে বলুন",
     "catLabel": "আমি হিসেবে সাইন আপ করছি:",
     "catOwner": "🏪 ব্যবসার মালিক — নিজের ব্যবসা নিজে চালাই",
     "catAgency": "🏢 মার্কেটিং এজেন্সি — ক্লায়েন্টদের মার্কেটিং সামলাই",
@@ -587,9 +588,9 @@ const words = {
   "alreadyIn": "আপনি ইতিমধ্যে সাইন ইন করেছেন।",
   "continueDash": "ড্যাশবোর্ডে চালিয়ে যান →",
   "signOut": "সাইন আউট করুন / অন্য অ্যাকাউন্ট ব্যবহার করুন",
-  "sub": "লোকমেডিক মার্কেটিং — আপনার ব্যবসার জন্য হোয়াটসঅ্যাপ + ইমেইল + এসএমএস",
-  "trust1": "✓ নিরাপদ বৃদ্ধির ব্যবস্থা (অ্যান্টি-ব্লক)",
-  "trust2": "✓ আপনার ডেটা আপনারই — যেকোনো সময় এক্সপোর্ট করুন",
+  "sub": "গেম অ্যাপ ডেভেলপমেন্ট ও ম্যানেজমেন্ট সিস্টেম — আপনার গেম বা অ্যাপ ডিজাইন, তৈরি, পরীক্ষা, প্রকাশ, আয়, পরিচালনা ও বিপণন করুন।",
+  "trust1": "✓ আপনার ব্রাউজারে খেলার টেমপ্লেট ও বিল্ডার",
+  "trust2": "✓ খরচের আগে পূর্ণ হিসাব — আপনার অনুমোদন ছাড়া কোনো চার্জ নয়",
   "trust3": "✓ ১৫টি ভাষা • মোবাইল-বান্ধব",
   "weak": "দুর্বল",
   "medium": "মাঝারি",
@@ -632,7 +633,7 @@ const words = {
   "forgot": "¿Olvidaste tu contraseña?",
   "remember": "Recuérdame",
   "create": "Crear cuenta",
-  "kyc": "Cuéntanos sobre tu negocio",
+  "kyc": "Cuéntanos sobre tu estudio",
     "catLabel": "Me registro como:",
     "catOwner": "🏪 Dueño de negocio — manejo mi propio negocio",
     "catAgency": "🏢 Agencia de marketing — gestiono el marketing de clientes",
@@ -651,9 +652,9 @@ const words = {
   "alreadyIn": "Ya has iniciado sesión.",
   "continueDash": "Continuar al Panel →",
   "signOut": "Cerrar sesión / Usar otra cuenta",
-  "sub": "GADMS — WhatsApp + Email + SMS para tu negocio",
-  "trust1": "✓ Sistema de crecimiento seguro (anti-bloqueo)",
-  "trust2": "✓ Tus datos son tuyos — expórtalos cuando quieras",
+  "sub": "Sistema de desarrollo y gestión de juegos y apps: diseña, crea, prueba, publica, monetiza, gestiona y promociona tu juego o app.",
+  "trust1": "✓ Plantillas jugables y creador en tu navegador",
+  "trust2": "✓ Cálculo completo antes de gastar: nada se cobra sin tu aprobación",
   "trust3": "✓ 15 idiomas • Compatible con móvil",
   "weak": "Débil",
   "medium": "Media",
@@ -696,7 +697,7 @@ const words = {
   "forgot": "Mot de passe oublié ?",
   "remember": "Se souvenir de moi",
   "create": "Créer un compte",
-  "kyc": "Parlez-nous de votre entreprise",
+  "kyc": "Parlez-nous de votre studio",
     "catLabel": "Je m'inscris en tant que :",
     "catOwner": "🏪 Propriétaire d'entreprise — je gère ma propre entreprise",
     "catAgency": "🏢 Agence marketing — je gère le marketing de clients",
@@ -715,9 +716,9 @@ const words = {
   "alreadyIn": "Vous êtes déjà connecté(e).",
   "continueDash": "Continuer vers le tableau de bord →",
   "signOut": "Se déconnecter / Utiliser un autre compte",
-  "sub": "GADMS — WhatsApp + E-mail + SMS pour votre entreprise",
-  "trust1": "✓ Système de croissance sûr (anti-blocage)",
-  "trust2": "✓ Vos données vous appartiennent — exportez-les quand vous voulez",
+  "sub": "Système de développement et de gestion de jeux et d'apps : concevez, créez, testez, publiez, monétisez, gérez et promouvez votre jeu ou app.",
+  "trust1": "✓ Modèles jouables et créateur dans votre navigateur",
+  "trust2": "✓ Calcul complet avant de dépenser : rien n'est facturé sans votre accord",
   "trust3": "✓ 15 langues • Compatible mobile",
   "weak": "Faible",
   "medium": "Moyenne",
@@ -760,7 +761,7 @@ const words = {
   "forgot": "Esqueceu a senha?",
   "remember": "Lembrar de mim",
   "create": "Criar conta",
-  "kyc": "Conte sobre seu negócio",
+  "kyc": "Conte-nos sobre seu estúdio",
     "catLabel": "Estou me cadastrando como:",
     "catOwner": "🏪 Dono de negócio — gerencio meu próprio negócio",
     "catAgency": "🏢 Agência de marketing — gerencio o marketing de clientes",
@@ -779,9 +780,9 @@ const words = {
   "alreadyIn": "Você já está conectado.",
   "continueDash": "Continuar para o Painel →",
   "signOut": "Sair / Usar outra conta",
-  "sub": "GADMS — WhatsApp + E-mail + SMS para o seu negócio",
-  "trust1": "✓ Sistema de crescimento seguro (anti-bloqueio)",
-  "trust2": "✓ Seus dados são seus — exporte quando quiser",
+  "sub": "Sistema de desenvolvimento e gestão de jogos e apps: projete, crie, teste, publique, monetize, gerencie e divulgue seu jogo ou app.",
+  "trust1": "✓ Modelos jogáveis e criador no seu navegador",
+  "trust2": "✓ Cálculo completo antes de gastar: nada é cobrado sem sua aprovação",
   "trust3": "✓ 15 idiomas • Compatível com celular",
   "weak": "Fraca",
   "medium": "Média",
@@ -824,7 +825,7 @@ const words = {
   "forgot": "Şifrenizi mi unuttunuz?",
   "remember": "Beni hatırla",
   "create": "Hesap oluştur",
-  "kyc": "İşletmenizden bahsedin",
+  "kyc": "Stüdyonuzdan bahsedin",
     "catLabel": "Şu şekilde kaydoluyorum:",
     "catOwner": "🏪 İşletme Sahibi — kendi işimi yönetiyorum",
     "catAgency": "🏢 Pazarlama Ajansı — müşterilerin pazarlamasını yönetiyorum",
@@ -843,9 +844,9 @@ const words = {
   "alreadyIn": "Zaten giriş yaptınız.",
   "continueDash": "Panele Devam Et →",
   "signOut": "Çıkış yap / Başka hesap kullan",
-  "sub": "GADMS Pazarlama — İşletmeniz için WhatsApp + E-posta + SMS",
-  "trust1": "✓ Güvenli büyüme sistemi (engel karşıtı)",
-  "trust2": "✓ Verileriniz sizindir — istediğiniz zaman dışa aktarın",
+  "sub": "Oyun ve Uygulama Geliştirme ve Yönetim Sistemi — oyununuzu veya uygulamanızı tasarlayın, oluşturun, test edin, yayınlayın, kazanın, yönetin ve pazarlayın.",
+  "trust1": "✓ Tarayıcınızda oynanabilir şablonlar ve oluşturucu",
+  "trust2": "✓ Harcamadan önce tam hesaplama — onayınız olmadan ücret alınmaz",
   "trust3": "✓ 15 dil • Mobil uyumlu",
   "weak": "Zayıf",
   "medium": "Orta",
@@ -888,7 +889,7 @@ const words = {
   "forgot": "Lupa kata sandi?",
   "remember": "Ingat saya",
   "create": "Buat akun",
-  "kyc": "Ceritakan bisnis Anda",
+  "kyc": "Ceritakan tentang studio Anda",
     "catLabel": "Saya mendaftar sebagai:",
     "catOwner": "🏪 Pemilik Bisnis — saya menjalankan bisnis sendiri",
     "catAgency": "🏢 Agensi Pemasaran — saya mengelola pemasaran klien",
@@ -907,9 +908,9 @@ const words = {
   "alreadyIn": "Anda sudah masuk.",
   "continueDash": "Lanjut ke Dasbor →",
   "signOut": "Keluar / Gunakan akun lain",
-  "sub": "GADMS — WhatsApp + Email + SMS untuk bisnis Anda",
-  "trust1": "✓ Sistem pertumbuhan yang aman (anti-blokir)",
-  "trust2": "✓ Data Anda milik Anda — ekspor kapan saja",
+  "sub": "Sistem Pengembangan dan Manajemen Game & Aplikasi — desain, buat, uji, terbitkan, monetisasi, kelola, dan pasarkan game atau aplikasi Anda.",
+  "trust1": "✓ Template yang dapat dimainkan dan pembuat di browser Anda",
+  "trust2": "✓ Perhitungan lengkap sebelum Anda mengeluarkan biaya — tidak ada tagihan tanpa persetujuan Anda",
   "trust3": "✓ 15 bahasa • Ramah seluler",
   "weak": "Lemah",
   "medium": "Sedang",
@@ -952,7 +953,7 @@ const words = {
   "forgot": "忘记密码？",
   "remember": "记住我",
   "create": "创建账户",
-  "kyc": "告诉我们您的业务",
+  "kyc": "介绍一下您的工作室",
     "catLabel": "我注册的身份是：",
     "catOwner": "🏪 企业主 — 我经营自己的生意",
     "catAgency": "🏢 营销代理 — 我管理客户的营销",
@@ -971,9 +972,9 @@ const words = {
   "alreadyIn": "您已登录。",
   "continueDash": "继续前往仪表板 →",
   "signOut": "退出登录 / 使用其他账号",
-  "sub": "GADMS 营销 — 为您的业务提供 WhatsApp + 电子邮件 + 短信",
-  "trust1": "✓ 安全增长系统（防封禁）",
-  "trust2": "✓ 您的数据属于您 — 随时导出",
+  "sub": "游戏与应用开发管理系统——设计、构建、测试、发布、变现、管理和推广您的游戏或应用。",
+  "trust1": "✓ 在浏览器中即可游玩的模板和构建器",
+  "trust2": "✓ 花费前完整计算——未经您批准不会扣费",
   "trust3": "✓ 15 种语言 • 适配手机",
   "weak": "弱",
   "medium": "中",
@@ -1016,7 +1017,7 @@ const words = {
   "forgot": "Забыли пароль?",
   "remember": "Запомнить меня",
   "create": "Создать аккаунт",
-  "kyc": "Расскажите о вашем бизнесе",
+  "kyc": "Расскажите о своей студии",
     "catLabel": "Я регистрируюсь как:",
     "catOwner": "🏪 Владелец бизнеса — веду свой бизнес",
     "catAgency": "🏢 Маркетинговое агентство — веду маркетинг клиентов",
@@ -1035,9 +1036,9 @@ const words = {
   "alreadyIn": "Вы уже вошли.",
   "continueDash": "Перейти к панели →",
   "signOut": "Выйти / Использовать другой аккаунт",
-  "sub": "GADMS — WhatsApp + Email + SMS для вашего бизнеса",
-  "trust1": "✓ Безопасная система роста (анти-блок)",
-  "trust2": "✓ Ваши данные — ваши: экспортируйте в любое время",
+  "sub": "Система разработки и управления играми и приложениями: проектируйте, создавайте, тестируйте, публикуйте, монетизируйте, управляйте и продвигайте свою игру или приложение.",
+  "trust1": "✓ Играбельные шаблоны и конструктор в вашем браузере",
+  "trust2": "✓ Полный расчёт перед тратой — без вашего одобрения ничего не списывается",
   "trust3": "✓ 15 языков • Удобно на телефоне",
   "weak": "Слабый",
   "medium": "Средний",
@@ -1080,7 +1081,7 @@ const words = {
   "forgot": "Passwort vergessen?",
   "remember": "Angemeldet bleiben",
   "create": "Konto erstellen",
-  "kyc": "Erzählen Sie uns von Ihrem Unternehmen",
+  "kyc": "Erzählen Sie uns von Ihrem Studio",
     "catLabel": "Ich registriere mich als:",
     "catOwner": "🏪 Geschäftsinhaber — ich führe mein eigenes Geschäft",
     "catAgency": "🏢 Marketingagentur — ich betreue Kundenmarketing",
@@ -1099,9 +1100,9 @@ const words = {
   "alreadyIn": "Sie sind bereits angemeldet.",
   "continueDash": "Weiter zum Dashboard →",
   "signOut": "Abmelden / Anderes Konto verwenden",
-  "sub": "GADMS — WhatsApp + E-Mail + SMS für Ihr Unternehmen",
-  "trust1": "✓ Sicheres Wachstumssystem (Anti-Sperrung)",
-  "trust2": "✓ Ihre Daten gehören Ihnen — jederzeit exportierbar",
+  "sub": "System zur Entwicklung und Verwaltung von Spielen und Apps: Entwerfen, erstellen, testen, veröffentlichen, monetarisieren, verwalten und vermarkten Sie Ihr Spiel oder Ihre App.",
+  "trust1": "✓ Spielbare Vorlagen und Builder in Ihrem Browser",
+  "trust2": "✓ Vollständige Berechnung vor dem Ausgeben — ohne Ihre Zustimmung wird nichts berechnet",
   "trust3": "✓ 15 Sprachen • Mobilfreundlich",
   "weak": "Schwach",
   "medium": "Mittel",
@@ -1144,7 +1145,7 @@ const words = {
   "forgot": "パスワードをお忘れですか？",
   "remember": "ログインを保持",
   "create": "アカウントを作成",
-  "kyc": "ビジネスについて教えてください",
+  "kyc": "スタジオについて教えてください",
     "catLabel": "登録区分：",
     "catOwner": "🏪 ビジネスオーナー — 自分のビジネスを運営",
     "catAgency": "🏢 マーケティング代理店 — クライアントのマーケティングを管理",
@@ -1163,9 +1164,9 @@ const words = {
   "alreadyIn": "すでにログインしています。",
   "continueDash": "ダッシュボードへ進む →",
   "signOut": "ログアウト / 別のアカウントを使用",
-  "sub": "GADMSマーケティング — あなたのビジネスのためのWhatsApp + メール + SMS",
-  "trust1": "✓ 安全な成長システム（ブロック防止）",
-  "trust2": "✓ あなたのデータはあなたのもの — いつでもエクスポート",
+  "sub": "ゲーム・アプリ開発管理システム — ゲームやアプリを設計・構築・テスト・公開・収益化・運営・宣伝できます。",
+  "trust1": "✓ ブラウザで遊べるテンプレートとビルダー",
+  "trust2": "✓ 使う前に完全な計算 — 承認なしに請求されません",
   "trust3": "✓ 15言語 • モバイル対応",
   "weak": "弱い",
   "medium": "普通",
@@ -1371,7 +1372,7 @@ async function saveKyc(){
     language: localStorage.getItem("lang") || "en", plan: "trial",
     terms_accepted_at: new Date().toISOString(), terms_version: "1.0"
   };
-  if (!row.name || !row.phone){ say("Business name and WhatsApp number are required."); return; }
+  if (!row.name || !row.phone){ say("Studio name and phone number are required."); return; }
   const { data: existing } = await sb.from("businesses").select("*").eq("email", user.email);
   let error = null;
   if (existing && existing.length > 0){
@@ -1473,7 +1474,7 @@ sb.auth.getSession().then(({ data }) => {
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms26"></script>
+<script src="/support.js?v=gadms32"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -1568,7 +1569,7 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="lang.js?v=gadms26"></script>
-<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms26" defer></script>
-<script src="branleash-hub.js?v=gadms26" defer></script><script src="/micro-fix.js?v=gadms26"></script></body>
-<script src="/audit-fix.js?v=gadms26" defer></script></html>
+<script src="lang.js?v=gadms32"></script>
+<p style="text-align:center;color:#555;font-weight:bold;padding:16px;">Business, On Your Command.</p><script src="/gadms-ui.js?v=gadms32" defer></script>
+<script src="branleash-hub.js?v=gadms32" defer></script><script src="/micro-fix.js?v=gadms32"></script><script src="/gadms-v27.js?v=gadms32" defer></script><script src="/sidebar-fix.js?v=gadms32" defer></script></body>
+<script src="/audit-fix.js?v=gadms32" defer></script></html>

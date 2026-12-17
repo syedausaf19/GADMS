@@ -1,9 +1,9 @@
-// GADMS service worker v26: versioned static assets (js/css with ?v=, images,
+// GADMS service worker v31: versioned static assets (js/css with ?v=, images,
 // fonts) cache-first so repeat browsing does not wait on the network; HTML and
 // everything else network-first with cache fallback. Old caches are deleted on
 // activate and open pages reload once so the new version is what the customer sees.
-const CACHE = "gadms-v26";
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms26","/gadms-ui.js?v=gadms26","/gadms-v8.js?v=gadms26","/gadms.js?v=gadms26","/gadms-depth.js?v=gadms26","/gadms-top5.js?v=gadms26","/audit-fix.css?v=gadms26","/owner-theme.js?v=gadms26","/micro-fix.js?v=gadms26","/gadms-v7.js?v=gadms26","/lang.js?v=gadms26","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
+const CACHE = "gadms-v32";
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms32","/gadms-ui.js?v=gadms32","/gadms-v8.js?v=gadms32","/gadms.js?v=gadms32","/gadms-depth.js?v=gadms32","/gadms-top5.js?v=gadms32","/audit-fix.css?v=gadms32","/gadms-v27.css?v=gadms32","/gadms-v27.js?v=gadms32","/owner-theme.js?v=gadms32","/micro-fix.js?v=gadms32","/gadms-v7.js?v=gadms32","/lang.js?v=gadms32","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => {
     const hadOld = keys.some((k) => k !== CACHE);
