@@ -89,3 +89,30 @@
   }
   window.LMConn = { CHANNELS: CHANNELS, norm: norm, fetch: fetchStatus, mergeAccounts: mergeAccounts };
 })();
+
+/* v34 guard: if Supabase CDN fails, pages must not die on createClient.
+   Stub is defined before the CDN script tag; a loaded CDN overwrites it. */
+(function(){try{
+ if(!window.esc)window.esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+ if(window.supabase&&window.supabase.createClient)return;
+ function chain(){var p={data:null,error:{message:"offline"},count:0};
+   var fn=function(){return proxy;};
+   var proxy=new Proxy(fn,{get:function(t,k){
+     if(k==="then")return function(res){res(p);};
+     if(k==="data")return null; if(k==="error")return p.error;
+     return proxy;},apply:function(){return proxy;}});
+   return proxy;}
+ var client={auth:{getSession:function(){return Promise.resolve({data:{session:null},error:null});},
+   getUser:function(){return Promise.resolve({data:{user:null},error:null});},
+   onAuthStateChange:function(){return{data:{subscription:{unsubscribe:function(){}}}};},
+   signOut:function(){return Promise.resolve({error:null});},
+   signInWithOAuth:function(){return Promise.resolve({data:null,error:{message:"offline"}});},
+   signInWithPassword:function(){return Promise.resolve({data:null,error:{message:"offline"}});},
+   signUp:function(){return Promise.resolve({data:null,error:{message:"offline"}});},
+   resetPasswordForEmail:function(){return Promise.resolve({data:null,error:{message:"offline"}});},
+   updateUser:function(){return Promise.resolve({data:null,error:{message:"offline"}});}},
+  from:function(){return chain();},rpc:function(){return chain();},
+  channel:function(){return chain();},removeChannel:function(){},
+  storage:{from:function(){return chain();}},functions:{invoke:function(){return Promise.resolve({data:null,error:{message:"offline"}});}}};
+ window.supabase={createClient:function(){return client;},__gadmsStub:true};
+}catch(e){}})();

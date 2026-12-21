@@ -323,10 +323,10 @@
     var els = document.querySelectorAll(
       ".main h1,.main h2,.main h3,.main h4,.main p,.main li,.main label,.main small,.main span," +
       "main h1,main h2,main h3,main h4,main p,main li,main label,main small,main span," +
-      ".panel h3,.panel p,.panel small,.card h3,.card p,.card span,.hero p,.hero h1,.sidebar a,.sidebar span");
+      ".panel h3,.panel p,.panel small,.card h3,.card p,.card span");
     var count = 0;
     els.forEach(function (el) {
-      if (count > 2500 || el.closest("button,.btn,.actions a,svg")) return;
+      if (count > 2500 || el.closest("button,.btn,.actions a,svg,.sidebar,.pro-rail,.pro-shell,.footer,.hero,.pro-hero,.cta,#bhBtn,.sb-btn")) return;
       if (!(el.textContent || "").trim()) return;
       var fg = parseRgb(getComputedStyle(el).color);
       if (!fg) return;

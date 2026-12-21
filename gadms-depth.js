@@ -1161,3 +1161,240 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* GADMS v36 Depth Studio — real usable builders (browser only).
+   Physics platformer + multi-level export, app screens/data builder,
+   character stat lab, graphics scene maker, economy/cohort simulator,
+   release gate. Store/cloud/ads/IAP stay Coming Soon. */
+(function(){
+"use strict";
+var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function el(id){return document.getElementById(id);}
+function num(id,d){var e=el(id),v=e?parseFloat(e.value):NaN;return isNaN(v)?(d||0):v;}
+function val(id){var e=el(id);return e?e.value:"";}
+function dl(name,content,type){var b=content instanceof Blob?content:new Blob([content],{type:type||"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function panel(title,sub,inner){var main=document.querySelector(".main")||document.querySelector(".wrap");if(!main)return null;var d=document.createElement("section");d.className="panel depth-panel v36-panel";d.innerHTML="<h3>"+esc(title)+' <span class="badge live">Live</span></h3>'+(sub?'<p class="sub">'+esc(sub)+"</p>":"")+inner;main.appendChild(d);return d;}
+function field(label,inner){return '<div style="flex:1;min-width:150px"><label>'+esc(label)+"</label>"+inner+"</div>";}
+function range(id,label,min,max,step,v){return field(label,'<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><b id="'+id+'V">'+v+"</b>");}
+function bindRange(id){var e=el(id);if(e)e.addEventListener("input",function(){el(id+"V").textContent=this.value;});}
+function kpis(rows){return '<div class="grid" style="margin:12px 0">'+rows.map(function(r){return '<div class="card"><b style="font-size:20px;color:var(--brand,#0a7d4f)">'+esc(r[1])+"</b><br><span>"+esc(r[0])+"</span></div>";}).join("")+"</div>";}
+
+/* ---------- GAME: physics platformer studio ---------- */
+function gameStudio(){
+ var cfg=load("gadms_physics",{gravity:0.55,jump:11,speed:3.2,enemy:1.2,damage:1,coin:25,lives:3,time:90});
+ var p=panel("Physics Platformer Studio","Real gravity, jumping, moving enemies, coins, timer and lives. Tune it, play it here, then export a playable game file.",
+ '<div class="row">'+range("phGrav","Gravity",0.2,1.2,0.05,cfg.gravity)+range("phJump","Jump power",7,16,0.5,cfg.jump)+range("phSpeed","Hero speed",1.5,6,0.1,cfg.speed)+range("phEnemy","Enemy speed",0,3,0.1,cfg.enemy)+"</div>"+
+ '<div class="row">'+range("phCoin","Coin value",5,100,5,cfg.coin)+range("phLives","Lives",1,9,1,cfg.lives)+range("phTime","Time limit (seconds)",30,300,10,cfg.time)+range("phDmg","Enemy damage",1,3,1,cfg.damage)+"</div>"+
+ '<canvas id="phCanvas" width="720" height="300" style="width:100%;max-width:720px;border-radius:14px;background:#0b2a4a;display:block"></canvas>'+
+ '<p id="phHud"></p><div class="pad"><button type="button" class="btn" id="phPlay">Play physics level</button>'+
+ '<button type="button" class="btn ghost" id="phLeft">◀</button><button type="button" class="btn ghost" id="phJumpBtn">Jump</button><button type="button" class="btn ghost" id="phRight">▶</button>'+
+ '<button type="button" class="btn ghost" id="phSave">Save physics settings</button>'+
+ '<button type="button" class="btn" id="phExport">Export playable game (HTML)</button></div><p class="msg" id="phMsg"></p>');
+ if(!p)return;
+ ["phGrav","phJump","phSpeed","phEnemy","phCoin","phLives","phTime","phDmg"].forEach(bindRange);
+ function readCfg(){return{gravity:num("phGrav",0.55),jump:num("phJump",11),speed:num("phSpeed",3.2),enemy:num("phEnemy",1.2),coin:num("phCoin",25),lives:num("phLives",3),time:num("phTime",90),damage:num("phDmg",1)};}
+ var cv=el("phCanvas"),x=cv.getContext("2d"),raf=null,keys={},st=null;
+ var plats=[[0,262,720,38],[90,205,130,14],[300,160,130,14],[510,205,130,14],[380,105,110,14]];
+ var coins=[[130,175],[350,130],[560,175],[425,75],[240,232],[650,232]];
+ function start(){var c=readCfg();st={c:c,hx:30,hy:220,vx:0,vy:0,ground:false,score:0,lives:c.lives,t:c.time*60,coins:coins.map(function(q){return[q[0],q[1],false];}),foes:[[260,232,1],[560,232,-1]],over:false,win:false,inv:0};
+  if(raf)cancelAnimationFrame(raf);loop();}
+ function loop(){if(!st)return;step();draw();if(!st.over)raf=requestAnimationFrame(loop);}
+ function step(){var c=st.c;st.vx=(keys.left?-c.speed:0)+(keys.right?c.speed:0);
+  if(keys.jump&&st.ground){st.vy=-c.jump;st.ground=false;}
+  st.vy+=c.gravity;st.hx+=st.vx;st.hy+=st.vy;st.ground=false;
+  plats.forEach(function(q){if(st.hx+26>q[0]&&st.hx<q[0]+q[2]&&st.hy+30>=q[1]&&st.hy+30<=q[1]+18&&st.vy>=0){st.hy=q[1]-30;st.vy=0;st.ground=true;}});
+  st.hx=Math.max(0,Math.min(694,st.hx));if(st.hy>300){st.lives--;st.hx=30;st.hy=220;st.vy=0;}
+  st.coins.forEach(function(q){if(!q[2]&&Math.abs(st.hx+13-q[0])<24&&Math.abs(st.hy+15-q[1])<28){q[2]=true;st.score+=c.coin;}});
+  if(st.inv>0)st.inv--;
+  st.foes.forEach(function(f){f[0]+=f[2]*c.enemy;if(f[0]<180||f[0]>660)f[2]*=-1;
+   if(st.inv===0&&Math.abs(st.hx-f[0])<26&&Math.abs(st.hy-f[1])<30){st.lives-=c.damage;st.inv=90;st.vy=-7;}});
+  if(st.hx>665&&st.hy>200){st.win=true;st.over=true;st.score+=100;}
+  st.t--;if(st.t<=0||st.lives<=0)st.over=true;
+  el("phHud").innerHTML="<b>Score:</b> "+st.score+" · <b>Lives:</b> "+Math.max(0,st.lives)+" · <b>Time:</b> "+Math.max(0,Math.ceil(st.t/60))+(st.over?(st.win?" · 🏆 You Win!":" · Game Over"):"");
+  if(st.over){var best=load("gadms_physics_best",0);if(st.score>best)store("gadms_physics_best",st.score);}}
+ function draw(){x.clearRect(0,0,720,300);var g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,"#123a6b");g.addColorStop(1,"#0a7d4f");x.fillStyle=g;x.fillRect(0,0,720,300);
+  x.fillStyle="#14532d";plats.forEach(function(q){x.fillRect(q[0],q[1],q[2],q[3]);});
+  x.font="24px serif";st.coins.forEach(function(q){if(!q[2])x.fillText("🪙",q[0]-12,q[1]+8);});
+  st.foes.forEach(function(f){x.fillText("👾",f[0],f[1]+24);});
+  x.fillText("🚪",672,256);if(st.inv%10<7)x.fillText("🦸",st.hx,st.hy+26);}
+ document.addEventListener("keydown",function(e){if(!st||st.over)return;if(e.key==="ArrowLeft")keys.left=true;if(e.key==="ArrowRight")keys.right=true;if(e.key==="ArrowUp"||e.key===" "){keys.jump=true;e.preventDefault();}});
+ document.addEventListener("keyup",function(e){if(e.key==="ArrowLeft")keys.left=false;if(e.key==="ArrowRight")keys.right=false;if(e.key==="ArrowUp"||e.key===" ")keys.jump=false;});
+ function hold(id,k){var b=el(id);b.addEventListener("pointerdown",function(){keys[k]=true;});b.addEventListener("pointerup",function(){keys[k]=false;});b.addEventListener("pointerleave",function(){keys[k]=false;});}
+ hold("phLeft","left");hold("phRight","right");hold("phJumpBtn","jump");
+ el("phPlay").addEventListener("click",start);
+ el("phSave").addEventListener("click",function(){store("gadms_physics",readCfg());el("phMsg").textContent="Physics settings saved on this device.";});
+ el("phExport").addEventListener("click",function(){var c=readCfg();store("gadms_physics",c);
+  var html="<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>My GADMS Game</title></head><body style='font-family:system-ui;text-align:center;background:#0b2a4a;color:#fff'><h1>My GADMS Game</h1><p id=hud></p><canvas id=cv width=720 height=300 style='max-width:96vw;background:#123a6b;border-radius:14px'></canvas><p>Arrow keys / touch buttons</p><button id=L>◀</button> <button id=J>Jump</button> <button id=R>▶</button><script>var C="+JSON.stringify(c)+";"+
+  "var cv=document.getElementById('cv'),x=cv.getContext('2d'),keys={},plats=[[0,262,720,38],[90,205,130,14],[300,160,130,14],[510,205,130,14],[380,105,110,14]],coins=[[130,175,0],[350,130,0],[560,175,0],[425,75,0],[240,232,0],[650,232,0]],foes=[[260,232,1],[560,232,-1]],hx=30,hy=220,vy=0,ground=0,score=0,lives=C.lives,t=C.time*60,over=0,win=0,inv=0;"+
+  "function loop(){var vx=(keys.l?-C.speed:0)+(keys.r?C.speed:0);if(keys.j&&ground){vy=-C.jump;ground=0;}vy+=C.gravity;hx+=vx;hy+=vy;ground=0;plats.forEach(function(q){if(hx+26>q[0]&&hx<q[0]+q[2]&&hy+30>=q[1]&&hy+30<=q[1]+18&&vy>=0){hy=q[1]-30;vy=0;ground=1;}});hx=Math.max(0,Math.min(694,hx));coins.forEach(function(q){if(!q[2]&&Math.abs(hx+13-q[0])<24&&Math.abs(hy+15-q[1])<28){q[2]=1;score+=C.coin;}});if(inv>0)inv--;foes.forEach(function(f){f[0]+=f[2]*C.enemy;if(f[0]<180||f[0]>660)f[2]*=-1;if(!inv&&Math.abs(hx-f[0])<26&&Math.abs(hy-f[1])<30){lives-=C.damage;inv=90;vy=-7;}});if(hx>665&&hy>200){win=1;over=1;score+=100;}t--;if(t<=0||lives<=0)over=1;"+
+  "x.clearRect(0,0,720,300);x.fillStyle='#14532d';plats.forEach(function(q){x.fillRect(q[0],q[1],q[2],q[3]);});x.font='24px serif';coins.forEach(function(q){if(!q[2])x.fillText('🪙',q[0]-12,q[1]+8);});foes.forEach(function(f){x.fillText('👾',f[0],f[1]+24);});x.fillText('🚪',672,256);x.fillText('🦸',hx,hy+26);document.getElementById('hud').textContent='Score '+score+' · Lives '+Math.max(0,lives)+' · Time '+Math.max(0,Math.ceil(t/60))+(over?(win?' · You Win!':' · Game Over'):'');if(!over)requestAnimationFrame(loop);}"+
+  "addEventListener('keydown',function(e){if(e.key==='ArrowLeft')keys.l=1;if(e.key==='ArrowRight')keys.r=1;if(e.key==='ArrowUp'||e.key===' ')keys.j=1;});addEventListener('keyup',function(e){if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0;if(e.key==='ArrowUp'||e.key===' ')keys.j=0;});"+
+  "[['L','l'],['R','r'],['J','j']].forEach(function(p){var b=document.getElementById(p[0]);b.onpointerdown=function(){keys[p[1]]=1;};b.onpointerup=b.onpointerleave=function(){keys[p[1]]=0;};});loop();<\/script></body></html>";
+  dl("my-gadms-game.html",html,"text/html");el("phMsg").textContent="Playable game file downloaded. Open it in any browser.";});
+ start();
+}
+
+/* ---------- APP: screens / data / forms builder ---------- */
+function appStudio(){
+ var app=load("gadms_app_studio",{name:"My App",screens:[{name:"Home",items:["Welcome","Shop now","Featured products"]},{name:"Orders",items:["Order list","Track order"]},{name:"Profile",items:["Name","Phone","Save"]}],fields:["name","phone","address"]});
+ var cur=0;
+ var p=panel("App Studio — Screens, Data & Forms","Add screens and items, set your data fields, preview on the phone, then export a working app file and a developer blueprint.",
+ '<div class="row">'+field("App name",'<input id="asName" value="'+esc(app.name)+'">')+field("New screen name",'<input id="asScreen" placeholder="e.g. Checkout">')+
+ '<button type="button" class="btn" id="asAddScreen">Add screen</button></div>'+
+ '<div class="row" id="asTabs"></div>'+
+ '<div class="row">'+field("New item on this screen",'<input id="asItem" placeholder="e.g. Pay now">')+
+ '<button type="button" class="btn ghost" id="asAddItem">Add item</button>'+
+ '<button type="button" class="btn ghost" id="asDelScreen">Delete screen</button></div>'+
+ field("Data fields (comma separated)",'<input id="asFields" value="'+esc(app.fields.join(", "))+'">')+
+ '<div class="phone"><div class="scr" id="asPreview"></div><div class="bar" id="asBar"></div></div>'+
+ '<div class="pad"><button type="button" class="btn" id="asSave">Save app</button>'+
+ '<button type="button" class="btn" id="asExport">Export working app (HTML)</button>'+
+ '<button type="button" class="btn ghost" id="asBlueprint">Export developer blueprint (JSON)</button></div>'+
+ '<p class="msg" id="asMsg"></p><p><span class="badge soon">Coming Soon</span> <span>Android/iOS store builds and push notifications open in the company phase.</span></p>');
+ if(!p)return;
+ function sync(){app.name=val("asName")||"My App";app.fields=val("asFields").split(",").map(function(s){return s.trim();}).filter(Boolean);}
+ function draw(){sync();if(cur>=app.screens.length)cur=0;var s=app.screens[cur]||{name:"Home",items:[]};
+  el("asTabs").innerHTML=app.screens.map(function(q,i){return '<button type="button" class="btn '+(i===cur?"":"ghost")+'" data-as-tab="'+i+'">'+esc(q.name)+"</button>";}).join("");
+  el("asTabs").querySelectorAll("[data-as-tab]").forEach(function(b){b.addEventListener("click",function(){cur=+b.getAttribute("data-as-tab");draw();});});
+  el("asPreview").innerHTML="<h3>"+esc(app.name)+"</h3><h4>"+esc(s.name)+"</h4>"+s.items.map(function(it,i){return '<div class="card" style="margin:8px 0"><b>'+esc(it)+'</b> <button type="button" class="btn ghost" data-as-del="'+i+'">Delete</button></div>';}).join("")+
+   app.fields.map(function(f){return '<label>'+esc(f)+'</label><input placeholder="'+esc(f)+'">';}).join("")+'<button type="button" class="btn">Submit</button>';
+  el("asPreview").querySelectorAll("[data-as-del]").forEach(function(b){b.addEventListener("click",function(){s.items.splice(+b.getAttribute("data-as-del"),1);draw();});});
+  el("asBar").innerHTML=app.screens.map(function(q,i){return '<button type="button" class="'+(i===cur?"on":"")+'" data-as-bar="'+i+'">'+esc(q.name)+"</button>";}).join("");
+  el("asBar").querySelectorAll("[data-as-bar]").forEach(function(b){b.addEventListener("click",function(){cur=+b.getAttribute("data-as-bar");draw();});});}
+ el("asAddScreen").addEventListener("click",function(){var n=val("asScreen").trim();if(!n)return;app.screens.push({name:n,items:[]});cur=app.screens.length-1;el("asScreen").value="";draw();});
+ el("asAddItem").addEventListener("click",function(){var n=val("asItem").trim();if(!n||!app.screens[cur])return;app.screens[cur].items.push(n);el("asItem").value="";draw();});
+ el("asDelScreen").addEventListener("click",function(){if(app.screens.length<=1)return;app.screens.splice(cur,1);cur=0;draw();});
+ el("asName").addEventListener("input",draw);el("asFields").addEventListener("input",draw);
+ el("asSave").addEventListener("click",function(){sync();store("gadms_app_studio",app);el("asMsg").textContent="App saved on this device.";});
+ el("asBlueprint").addEventListener("click",function(){sync();store("gadms_app_studio",app);
+  dl("app-blueprint.json",JSON.stringify({app:app.name,version:1,screens:app.screens,dataFields:app.fields,navigation:app.screens.map(function(s){return s.name;}),storeBuilds:"Coming Soon"},null,2),"application/json");
+  el("asMsg").textContent="Developer blueprint downloaded.";});
+ el("asExport").addEventListener("click",function(){sync();store("gadms_app_studio",app);
+  var html="<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>"+esc(app.name)+"</title><style>body{font-family:system-ui;margin:0;background:#f2f7f4}header{background:#0a7d4f;color:#fff;padding:16px}.card{background:#fff;margin:12px;padding:14px;border-radius:12px}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd}nav button{border:0;background:none;font-weight:700}input{width:92%;padding:10px;margin:6px 0}button.go{background:#0a7d4f;color:#fff;border:0;padding:12px 18px;border-radius:10px}</style></head><body><header><h2>"+esc(app.name)+"</h2></header><main id=m style='padding-bottom:80px'></main><nav id=n></nav><script>var APP="+JSON.stringify(app)+",cur=0;"+
+  "function draw(){var s=APP.screens[cur];document.getElementById('m').innerHTML='<div class=card><h3>'+s.name+'</h3>'+s.items.map(function(i){return '<p><b>'+i+'</b></p>';}).join('')+APP.fields.map(function(f){return '<label>'+f+'</label><input id=f_'+f+' placeholder='+f+'>';}).join('')+'<button class=go onclick=submitForm()>Submit</button><p id=msg></p></div>';document.getElementById('n').innerHTML=APP.screens.map(function(q,i){return '<button onclick=\"cur='+i+';draw()\">'+q.name+'</button>';}).join('');}"+
+  "function submitForm(){var d={};for(var i=0;i<APP.fields.length;i++){var f=APP.fields[i],v=document.getElementById('f_'+f).value.trim();if(!v){document.getElementById('msg').textContent='Please fill: '+f;return;}d[f]=v;}var all=JSON.parse(localStorage.getItem('submissions')||'[]');all.push(d);localStorage.setItem('submissions',JSON.stringify(all));document.getElementById('msg').textContent='Saved. Total submissions: '+all.length;}draw();<\/script></body></html>";
+  dl("my-gadms-app.html",html,"text/html");el("asMsg").textContent="Working app file downloaded. Open it in any browser.";});
+ draw();
+}
+
+/* ---------- CHARACTER stat lab ---------- */
+function charLab(){
+ var p=panel("Character Stat Lab & Balance","Set stats and ability, check balance score, save to roster and download a player card.",
+ '<div class="row">'+field("Character name",'<input id="clName" value="Hero One">')+
+ field("Role",'<select id="clRole"><option>Hero</option><option>Striker</option><option>Defender</option><option>Goalkeeper</option><option>Fighter</option><option>Support</option></select>')+
+ field("Special ability",'<input id="clAbility" value="Power shot">')+"</div>"+
+ '<div class="row">'+range("clAtk","Attack",1,99,1,72)+range("clDef","Defence",1,99,1,64)+range("clSpd","Speed",1,99,1,78)+range("clSta","Stamina",1,99,1,70)+"</div>"+
+ '<div id="clOut"></div><div class="pad"><button type="button" class="btn" id="clCalc">Check balance</button>'+
+ '<button type="button" class="btn ghost" id="clSave">Save to roster</button>'+
+ '<button type="button" class="btn ghost" id="clCard">Download player card (PNG)</button></div><p class="msg" id="clMsg"></p>');
+ if(!p)return;["clAtk","clDef","clSpd","clSta"].forEach(bindRange);
+ function stats(){var a=num("clAtk"),d=num("clDef"),s=num("clSpd"),t=num("clSta");var ov=Math.round((a+d+s+t)/4);
+  var spread=Math.max(a,d,s,t)-Math.min(a,d,s,t);var bal=Math.max(0,100-spread);
+  return{a:a,d:d,s:s,t:t,ov:ov,bal:bal,rarity:ov>=85?"Legend":ov>=75?"Epic":ov>=65?"Rare":"Common"};}
+ function calc(){var q=stats();el("clOut").innerHTML=kpis([["Overall",q.ov],["Balance score",q.bal],["Rarity",q.rarity],["Weakest stat",Math.min(q.a,q.d,q.s,q.t)]]);return q;}
+ el("clCalc").addEventListener("click",calc);
+ el("clSave").addEventListener("click",function(){var q=calc();var r=load("gadms_roster",[]);
+  r.push({n:val("clName")||"Hero",r:val("clRole"),ov:q.ov,atk:q.a,def:q.d,spd:q.s,sta:q.t,ability:val("clAbility")});
+  store("gadms_roster",r);el("clMsg").textContent="Saved to roster on this device.";});
+ el("clCard").addEventListener("click",function(){var q=calc();var cv=document.createElement("canvas");cv.width=600;cv.height=840;var x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,840);g.addColorStop(0,"#0a7d4f");g.addColorStop(1,"#0b2a4a");x.fillStyle=g;x.fillRect(0,0,600,840);
+  x.fillStyle="#fff";x.textAlign="center";x.font="bold 54px system-ui";x.fillText(val("clName")||"Hero",300,110);
+  x.font="30px system-ui";x.fillText(val("clRole")+" · "+q.rarity,300,165);x.font="150px serif";x.fillText("🦸",300,360);
+  x.font="bold 90px system-ui";x.fillText(String(q.ov),300,500);x.font="28px system-ui";
+  x.fillText("Attack "+q.a+"   Defence "+q.d,300,580);x.fillText("Speed "+q.s+"   Stamina "+q.t,300,630);
+  x.fillText(val("clAbility"),300,700);x.font="22px system-ui";x.fillText("GADMS by Branleash",300,780);
+  cv.toBlob(function(b){dl("player-card.png",b);});});
+ calc();
+}
+
+/* ---------- GRAPHICS scene maker ---------- */
+function sceneMaker(){
+ var p=panel("Scene & Banner Maker","Pick a scene, colours and headline. Download in store and social sizes.",
+ '<div class="row">'+field("Headline",'<input id="scHead" value="Play My New Game">')+
+ field("Scene",'<select id="scScene"><option value="city">City</option><option value="forest">Forest</option><option value="space">Space</option><option value="stadium">Stadium</option></select>')+
+ field("Main colour",'<input id="scColor" type="color" value="#0a7d4f">')+"</div>"+
+ '<canvas id="scCanvas" width="1080" height="608" style="width:100%;max-width:720px;border-radius:14px;display:block"></canvas>'+
+ '<div class="pad"><button type="button" class="btn" id="scDraw">Preview scene</button>'+
+ '<button type="button" class="btn ghost" id="scDl">Download PNG set</button></div><p class="msg" id="scMsg"></p>');
+ if(!p)return;
+ function drawOn(cv,w,h){cv.width=w;cv.height=h;var x=cv.getContext("2d");var col=val("scColor")||"#0a7d4f";var sc=val("scScene");
+  var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#0b2a4a");g.addColorStop(1,col);x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.font=Math.round(h*0.28)+"px serif";x.textAlign="center";
+  var icons={city:"🏙️ 🚗 🌆",forest:"🌲 🦊 🌳",space:"🚀 🪐 ⭐",stadium:"🏟️ ⚽ 🏆"};
+  x.fillText(icons[sc]||icons.city,w/2,h*0.52);
+  x.fillStyle="#fff";x.font="bold "+Math.round(h*0.09)+"px system-ui";
+  x.fillText(val("scHead")||"Play My New Game",w/2,h*0.78);
+  x.font=Math.round(h*0.045)+"px system-ui";x.fillText("GADMS by Branleash",w/2,h*0.9);}
+ el("scDraw").addEventListener("click",function(){drawOn(el("scCanvas"),1080,608);});
+ el("scDl").addEventListener("click",function(){[[1080,1080,"square"],[1080,1920,"story"],[1200,628,"banner"],[1024,500,"store"]].forEach(function(s,i){
+   var cv=document.createElement("canvas");drawOn(cv,s[0],s[1]);
+   setTimeout(function(){cv.toBlob(function(b){dl("scene-"+s[2]+"-"+s[0]+"x"+s[1]+".png",b);});},i*350);});
+  el("scMsg").textContent="PNG set downloading: square, story, banner and store sizes.";});
+ drawOn(el("scCanvas"),1080,608);
+}
+
+/* ---------- ECONOMY + cohort ---------- */
+function economySim(){
+ var p=panel("Economy & Cohort Simulator","Daily users, conversion, ads and retention together — 30 and 90 day projection before you spend.",
+ '<div class="row">'+field("Daily active users",'<input id="ecDau" type="number" value="1000">')+
+ field("Paying conversion %",'<input id="ecConv" type="number" value="3" step="0.1">')+
+ field("Average purchase ($)",'<input id="ecPrice" type="number" value="4.99" step="0.01">')+
+ field("Ad revenue per user per day ($)",'<input id="ecAds" type="number" value="0.02" step="0.001">')+"</div>"+
+ '<div class="row">'+field("Day 1 retention %",'<input id="ecR1" type="number" value="35">')+
+ field("Day 7 retention %",'<input id="ecR7" type="number" value="15">')+
+ field("Day 30 retention %",'<input id="ecR30" type="number" value="7">')+
+ field("Cost per install ($)",'<input id="ecCpi" type="number" value="0.50" step="0.01">')+"</div>"+
+ '<button type="button" class="btn" id="ecCalc">Calculate projection</button><div id="ecOut"></div>'+
+ '<p><span class="badge soon">Coming Soon</span> <span>Live ads and in-app purchases open in the company phase. This is a planning estimate, not a promise.</span></p>');
+ if(!p)return;
+ function calc(){var dau=num("ecDau"),conv=num("ecConv")/100,price=num("ecPrice"),ads=num("ecAds");
+  var daily=dau*conv*price+dau*ads;var arpdau=dau?daily/dau:0;
+  var lifeDays=1+num("ecR1")/100*6+num("ecR7")/100*23+num("ecR30")/100*60;
+  var ltv=arpdau*lifeDays;var cpi=num("ecCpi");
+  el("ecOut").innerHTML=kpis([["Revenue per day","$"+daily.toFixed(2)],["30 day projection","$"+(daily*30).toFixed(2)],
+   ["90 day projection","$"+(daily*90).toFixed(2)],["Lifetime value per user","$"+ltv.toFixed(2)],
+   ["Install cost payback",cpi>0&&ltv>=cpi?"Yes":"Not yet"],["LTV to install cost",cpi>0?(ltv/cpi).toFixed(2)+"x":"—"]])+
+   "<table><tr><th>Cohort day</th><th>Users left</th></tr>"+
+   [[1,num("ecR1")],[7,num("ecR7")],[30,num("ecR30")]].map(function(r){return "<tr><td>Day "+r[0]+"</td><td>"+Math.round(dau*r[1]/100)+"</td></tr>";}).join("")+"</table>";}
+ el("ecCalc").addEventListener("click",calc);calc();
+}
+
+/* ---------- RELEASE GATE ---------- */
+function releaseGate(){
+ var p=panel("Release Gate — QA Before Launch","Checks your saved level, physics, app screens and listing together. Fix blockers before you submit anywhere.",
+ '<button type="button" class="btn" id="rgRun">Run release checks</button> '+
+ '<button type="button" class="btn ghost" id="rgDl">Download QA report</button><div id="rgOut"></div>');
+ if(!p)return;var last=[];
+ function run(){var cells=load("gadms_level",[]);var levels=load("gadms_levels",[]);
+  var app=load("gadms_app_studio",null);var phys=load("gadms_physics",null);var roster=load("gadms_roster",[]);
+  var checks=[
+   ["Level has a hero",cells.indexOf("🦸")>=0],
+   ["Level has a door (goal)",cells.indexOf("🚪")>=0],
+   ["Level has coins to collect",cells.filter(function(c){return c==="🪙";}).length>=3],
+   ["Saved level library is not empty",levels.length>0],
+   ["Physics settings saved",!!phys],
+   ["App has at least 3 screens",!!app&&app.screens&&app.screens.length>=3],
+   ["App data fields set",!!app&&app.fields&&app.fields.length>0],
+   ["Character roster is not empty",roster.length>0]];
+  last=checks;var passed=checks.filter(function(c){return c[1];}).length;
+  var score=Math.round(passed/checks.length*100);
+  el("rgOut").innerHTML=kpis([["Release score",score+"%"],["Checks passed",passed+" / "+checks.length],
+   ["Blockers left",checks.length-passed],["Ready to submit",score===100?"Yes":"Not yet"]])+
+   "<table>"+checks.map(function(c){return "<tr><td>"+esc(c[0])+"</td><td>"+(c[1]?"✅":"❌")+"</td></tr>";}).join("")+"</table>"+
+   '<p><span class="badge soon">Coming Soon</span> <span>Store publishing and cloud builds open in the company phase.</span></p>';
+  return score;}
+ el("rgRun").addEventListener("click",run);
+ el("rgDl").addEventListener("click",function(){var s=run();
+  dl("gadms-qa-report.txt","GADMS Release Gate\nScore: "+s+"%\n\n"+last.map(function(c){return (c[1]?"[x] ":"[ ] ")+c[0];}).join("\n")+"\n\nStore publishing: Coming Soon (company phase)\n");});
+ run();
+}
+
+var PAGES={"builder.html":gameStudio,"play.html":gameStudio,"apps.html":appStudio,
+ "characters.html":charLab,"graphics.html":sceneMaker,"monetisation.html":economySim,
+ "reports.html":economySim,"builds.html":releaseGate,"publishing.html":releaseGate};
+function init(){if(PAGES[page]&&(document.querySelector(".main")||document.querySelector(".wrap"))&&!document.querySelector(".v36-panel"))PAGES[page]();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();

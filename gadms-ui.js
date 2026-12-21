@@ -158,14 +158,14 @@
     var html = '<div class="pro-brand"><div class="mark">G</div><div><b>GADMS</b>' +
       "<span>Game App Development and Management System</span></div></div>";
     NAV.forEach(function (g) {
-      if (g[0]) html += '<div class="pro-group">' + esc(g[0]) + "</div>";
+      if (g[0]) html += '<button type="button" class="pro-group" aria-expanded="true">' + esc(g[0]) + ' <span aria-hidden="true">▾</span></button>';
       g[1].forEach(function (it) {
         var on = it[0] === page || ALIAS[page] === it[0];
         html += '<a class="pro-link' + (on ? " active" : "") + '" href="/' + it[0] + '"' +
           (on ? ' aria-current="page"' : "") + ">" + icon(it[2]) + "<span>" + esc(it[1]) + "</span></a>";
       });
     });
-    html += '<div class="pro-group">More</div><div class="pro-tiles">';
+    html += '<button type="button" class="pro-group" aria-expanded="true">More <span aria-hidden="true">▾</span></button><div class="pro-tiles">';
     TILES.forEach(function (it) {
       var on = it[0] === page || ALIAS[page] === it[0];
       html += '<a class="pro-tile' + (on ? " active" : "") + '" href="/' + it[0] + '"' +
@@ -174,6 +174,7 @@
     html += '</div><div class="pro-foot"><button type="button" class="logout" id="proLogout">Logout</button></div>';
     side.innerHTML = html;
     if (old) old.replaceWith(side); else layout.insertBefore(side, main);
+    side.querySelectorAll(".pro-group").forEach(function(gb){gb.addEventListener("click",function(){var open=gb.getAttribute("aria-expanded")==="true";gb.setAttribute("aria-expanded",String(!open));var n=gb.nextElementSibling;while(n&&!n.classList.contains("pro-group")&&!n.classList.contains("pro-foot")){n.style.display=open?"none":"";n=n.nextElementSibling;}});});
     // Mobile drawer: menu button + scrim (sidebar never becomes a top rail).
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "pro-menu-btn"; btn.id = "proMenuBtn";

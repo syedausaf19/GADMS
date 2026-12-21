@@ -22,8 +22,8 @@
   /* ---------- Urdu: har section ke asal strings ---------- */
   var UR = {
     "GADMS pricing, plain:": "GADMS قیمتیں، سادہ الفاظ میں:",
-    "Base $72/month, Advance $149/month, Pro $199/month. Yearly billing saves 20%: Base $691/year, Advance $1,430/year, Pro $1,910/year — that yearly total is the full subscription total. Build, export and the store kit are included in your plan. Store publishing, cloud build, ads and in-app purchases are Coming Soon. Store developer fees are separate and paid to the store, not to Branleash: Google Play $25 one-time, Apple Developer $99/year. Prices are owner-adjustable and may change anytime; the current price is always shown before you pay.":
-      "بیس $72/مہینہ، ایڈوانس $149/مہینہ، پرو $199/مہینہ۔ سالانہ بلنگ پر 20% بچت: بیس $691/سال، ایڈوانس $1,430/سال، پرو $1,910/سال — یہ سالانہ مجموعہ مکمل سبسکرپشن کا مجموعہ ہے۔ بلڈ، برآمد اور اسٹور کٹ آپ کے پلان میں شامل ہیں۔ اسٹور اشاعت، کلاؤڈ بلڈ، اشتہارات اور ایپ کے اندر خریداری جلد آ رہے ہیں۔ اسٹور ڈویلپر فیس الگ ہے اور اسٹور کو ادا کی جاتی ہے، بران لیش کو نہیں: گوگل پلے $25 ایک بار، ایپل ڈویلپر $99/سال۔ قیمتیں مالک کی مرضی سے کسی بھی وقت تبدیل ہو سکتی ہیں؛ موجودہ قیمت ادائیگی سے پہلے ہمیشہ دکھائی جاتی ہے۔",
+    "Base $72/month, Advance $149/month, Pro $199/month. Yearly billing saves 20%: Base $691.20/year, Advance $1,430.40/year, Pro $1,910.40/year — that yearly total is the full subscription total. Build, export and the store kit are included in your plan. Store publishing, cloud build, ads and in-app purchases are Coming Soon. Store developer fees are separate and paid to the store, not to Branleash: Google Play $25 one-time, Apple Developer $99/year. Prices are owner-adjustable and may change anytime; the current price is always shown before you pay.":
+      "بیس $72/مہینہ، ایڈوانس $149/مہینہ، پرو $199/مہینہ۔ سالانہ بلنگ پر 20% بچت: بیس $691.20/سال، ایڈوانس $1,430.40/سال، پرو $1,910.40/سال — یہ سالانہ مجموعہ مکمل سبسکرپشن کا مجموعہ ہے۔ بلڈ، برآمد اور اسٹور کٹ آپ کے پلان میں شامل ہیں۔ اسٹور اشاعت، کلاؤڈ بلڈ، اشتہارات اور ایپ کے اندر خریداری جلد آ رہے ہیں۔ اسٹور ڈویلپر فیس الگ ہے اور اسٹور کو ادا کی جاتی ہے، بران لیش کو نہیں: گوگل پلے $25 ایک بار، ایپل ڈویلپر $99/سال۔ قیمتیں مالک کی مرضی سے کسی بھی وقت تبدیل ہو سکتی ہیں؛ موجودہ قیمت ادائیگی سے پہلے ہمیشہ دکھائی جاتی ہے۔",
     "Android build & export, store kit, economy designer, live events, marketing kit, more games. Store publishing, ads & in-app purchases: Coming Soon.":
       "اینڈرائیڈ بلڈ اور برآمد، اسٹور کٹ، معیشت ڈیزائنر، لائیو ایونٹس، مارکیٹنگ کٹ، مزید گیمز۔ اسٹور اشاعت، اشتہارات اور ایپ کے اندر خریداری: جلد آ رہے ہیں۔",
     "Create": "بنائیں", "Build": "تعمیر", "Ship": "شائع کریں", "Grow": "بڑھائیں", "More": "مزید",
@@ -596,13 +596,13 @@
     });
   }
   var PRICE_NOTE_EN = "GADMS pricing, plain: Base $72/month, Advance $149/month, Pro $199/month " +
-    "(yearly billing saves 20%: $691 / $1,430 / $1,910 per year). This is the GADMS subscription only — " +
+    "(yearly billing saves 20%: $691.20 / $1,430.40 / $1,910.40 per year). This is the GADMS subscription only — " +
     "build, export and the store kit are included in your plan; store publishing, cloud build, ads and " +
     "in-app purchases are Coming Soon. Store developer fees are separate and paid to the store, not to " +
     "Branleash: Google Play $25 one-time, Apple Developer $99/year. Prices are owner-adjustable and may " +
     "change anytime; the current price is always shown before you pay.";
   var PRICE_NOTE_UR = "GADMS قیمتیں، سادہ الفاظ میں: بیس $72/مہینہ، ایڈوانس $149/مہینہ، پرو $199/مہینہ " +
-    "(سالانہ بلنگ پر 20% بچت: $691 / $1,430 / $1,910 فی سال)۔ یہ صرف GADMS سبسکرپشن ہے — بلڈ، برآمد اور " +
+    "(سالانہ بلنگ پر 20% بچت: $691.20 / $1,430.40 / $1,910.40 فی سال)۔ یہ صرف GADMS سبسکرپشن ہے — بلڈ، برآمد اور " +
     "اسٹور کٹ آپ کے پلان میں شامل ہیں؛ اسٹور اشاعت، کلاؤڈ بلڈ، اشتہارات اور ایپ کے اندر خریداری جلد آ رہے ہیں۔ " +
     "اسٹور ڈویلپر فیس الگ ہے اور اسٹور کو ادا کی جاتی ہے، بران لیش کو نہیں: گوگل پلے $25 ایک بار، ایپل ڈویلپر " +
     "$99/سال۔ قیمتیں مالک کی مرضی سے کسی بھی وقت تبدیل ہو سکتی ہیں؛ موجودہ قیمت ادائیگی سے پہلے ہمیشہ دکھائی جاتی ہے۔";

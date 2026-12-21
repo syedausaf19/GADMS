@@ -10,7 +10,7 @@ var SB_URL="https://knobvpnvbvdgogkmldby.supabase.co";
 var SB_KEY="sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
 var THIS_APP="GADMS";
 function curApp(){return THIS_APP;}
-function appUrl(k){try{var s=localStorage.getItem("branleash_url_"+k);if(s&&(s.indexOf("bms-locmedic")>-1||s.indexOf("cms-locmedic")>-1)){localStorage.removeItem("branleash_url_"+k);s=null;}return s||APPS[k].url;}catch(e){return APPS[k].url;}}
+function appUrl(k){var base=APPS[k].url;try{var s=localStorage.getItem("branleash_url_"+k);if(s&&s!==base){localStorage.removeItem("branleash_url_"+k);}}catch(e){}var l="en";try{l=localStorage.getItem("lang")||"en";}catch(e){}return base+"/?lang="+encodeURIComponent(l);}
 window.BranleashHub={apps:APPS,current:curApp,url:appUrl,
  setUrl:function(k,u){localStorage.setItem("branleash_url_"+k,u);},
  flows:[
@@ -177,12 +177,13 @@ function mount(){
  var html='<div style="font-weight:800;font-size:16px">Branleash — One Window</div><div style="color:#5a6b62;margin:4px 0 10px">One account, same business, all software linked. You are in <b>'+cur+'</b>.</div>';
  Object.keys(APPS).forEach(function(k){
    var here=k===cur;
-   html+='<a data-bh-app="'+k+'" href="'+appUrl(k)+'/" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'#0a7d4f':'#e2eae5')+';border-radius:12px;text-decoration:none;color:#14201a;background:'+(here?'#eaf6f0':'#fff')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
+   html+='<a data-bh-app="'+k+'" href="'+appUrl(k)+'" '+(here?'':'target="_blank" rel="noopener"')+' style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid '+(here?'#0a7d4f':'#e2eae5')+';border-radius:12px;text-decoration:none;color:#14201a;background:'+(here?'#eaf6f0':'#fff')+'"><span><b>'+k+'</b><br><small style="color:#5a6b62">'+APPS[k].name.split("—")[1]+'</small></span><span data-bh-state>'+(here?'● Here':'Open ↗')+'</span></a>';
  });
- html+='<a href="https://branleash-ai.vercel.app/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid #e2eae5;border-radius:12px;text-decoration:none;color:#14201a;background:#fff"><span><b>Branleash AI</b><br><small style="color:#5a6b62">Included with every software</small></span><span>Open ↗</span></a>';
- html+='<a href="https://gadms.vercel.app/" style="display:block;text-align:center;margin-top:10px;background:#0a7d4f;color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash Hub — GADMS home</a>';
+ html+='<a href="https://branleash-ai.vercel.app/?lang='+encodeURIComponent((function(){try{return localStorage.getItem("lang")||"en"}catch(e){return "en"}})())+'" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border:1px solid #e2eae5;border-radius:12px;text-decoration:none;color:#14201a;background:#fff"><span><b>Branleash AI</b><br><small style="color:#5a6b62">Included with every software</small></span><span>Open ↗</span></a>';
+ html+='<a href="https://gadms.vercel.app/?lang='+encodeURIComponent((function(){try{return localStorage.getItem("lang")||"en"}catch(e){return "en"}})())+'" style="display:block;text-align:center;margin-top:10px;background:#0a7d4f;color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash Hub — GADMS home</a>';
  p.innerHTML=html;
  b.onclick=function(){p.style.display=p.style.display==="none"?"block":"none";};
+ if(!document.getElementById("gadmsVersion")){var f=document.createElement("footer");f.id="gadmsVersion";f.style.cssText="text-align:center;padding:18px 14px 150px;color:#43564c;font:600 13px system-ui";f.textContent="GADMS by Branleash \u2014 v37";document.body.appendChild(f);}
  document.body.appendChild(p); document.body.appendChild(b);
  gate();
 }

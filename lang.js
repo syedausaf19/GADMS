@@ -2,6 +2,7 @@
 // Loads the saved language from localStorage ("lang") and applies it on DOMContentLoaded.
 // Pages include this file with: <script src="/lang.js"></script>
 // data-i18n -> element text; data-i18n-ph -> input placeholder.
+try{var __q=new URLSearchParams(location.search).get("lang");if(__q&&["en","ur","ar","fa","hi","bn","es","fr","pt","tr","id","zh","ru","de","ja"].indexOf(__q)>-1)localStorage.setItem("lang",__q);}catch(e){}
 const LM_LANG = {
   "en": {
     "ow_title": "🌐 One Account — Integrate Once, Works Everywhere",
@@ -6260,7 +6261,7 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms32";
+  sc.src = "dict-" + lang + ".js?v=gadms37";
   sc.onload = function(){ var n = 0; var iv = setInterval(function(){ try { apply(); } catch (e) {} if (++n > 24) clearInterval(iv); }, 500); function watch(){ if (!document.body) { setTimeout(watch, 200); return; } try { apply(); } catch (e) {} var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(function(){ try { apply(); } catch (e) {} }, 400); }); obs.observe(document.body, { childList: true, subtree: true }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch(); };
   document.head.appendChild(sc);
 })();

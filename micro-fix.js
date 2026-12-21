@@ -99,8 +99,9 @@ function css(){
  ].join("\n");
  (document.head||document.documentElement).appendChild(s);
 }
+var LANG_LABEL={en:"Language",ur:"زبان",ar:"اللغة",fa:"زبان",hi:"भाषा",bn:"ভাষা",es:"Idioma",fr:"Langue",pt:"Idioma",tr:"Dil",id:"Bahasa",zh:"语言",ru:"Язык",de:"Sprache",ja:"言語"};function langLabel(){try{return LANG_LABEL[localStorage.getItem("lang")||"en"]||"Language";}catch(e){return "Language";}}
 function makeSelect(){
- var sel=document.createElement("select");sel.id="langSelect";sel.setAttribute("aria-label","Language");
+ var sel=document.createElement("select");sel.id="langSelect";sel.setAttribute("aria-label",langLabel());sel.title=langLabel();
  sel.style.cssText="padding:10px;border:1px solid #c9dcd1;border-radius:8px;font-size:15px;background:#fff;color:#14201a;max-width:180px";
  sel.innerHTML=LANGS.map(function(x){return '<option value="'+x[0]+'">'+x[1]+"</option>";}).join("");
  try{sel.value=localStorage.getItem("lang")||"en";}catch(e){}
@@ -111,7 +112,7 @@ function run(){
  css();
  var logged=signedIn();
  var page=(location.pathname.split("/").pop()||"").replace(/\.html$/i,"").toLowerCase();
- var PUBLIC={"":1,"index":1,"login":1,"subscription":1,"checkout":1,"hub":1,"guide":1,"faq":1,"terms":1,"reset-password":1,"partner":1,"bio":1,"status":1};
+ var PUBLIC={"":1,"index":1,"login":1,"subscription":1,"checkout":1,"hub":1,"guide":1,"faq":1,"terms":1,"reset-password":1,"partner":1,"bio":1,"status":1,"licence":1,"services":1};
  if(!logged&&!PUBLIC[page]){document.documentElement.style.visibility="hidden";location.replace("/login.html?next="+encodeURIComponent(page+".html"));return;}
  var sidebar=document.querySelector(".sidebar");
  if(sidebar&&logged){sidebar.style.display="";}
@@ -126,7 +127,7 @@ function run(){
  }
  /* language selector: sync existing, inject where missing */
  var existing=document.getElementById("langSelect")||document.getElementById("homeLang")||document.getElementById("lang");
- if(existing){try{existing.value=localStorage.getItem("lang")||"en";}catch(e){}}
+ if(existing){try{existing.value=localStorage.getItem("lang")||"en";existing.setAttribute("aria-label",langLabel());existing.title=langLabel();}catch(e){}}
  else{
    var host=document.querySelector(".bl-public-bar")||document.querySelector(".layout .topbar")||document.querySelector("body>.topbar")||document.querySelector(".main")||document.body;
    if(host)host.appendChild(makeSelect());
