@@ -171,7 +171,7 @@
       html += '<a class="pro-tile' + (on ? " active" : "") + '" href="/' + it[0] + '"' +
         (on ? ' aria-current="page"' : "") + ">" + icon(it[2]) + "<span>" + esc(it[1]) + "</span></a>";
     });
-    html += '</div><div class="pro-foot"><button type="button" class="logout" id="proLogout">Logout</button></div>';
+    html += '</div>' + (signedIn() ? '<div class="pro-foot"><button type="button" class="logout" id="proLogout">Logout</button></div>' : '');
     side.innerHTML = html;
     if (old) old.replaceWith(side); else layout.insertBefore(side, main);
     side.querySelectorAll(".pro-group").forEach(function(gb){gb.addEventListener("click",function(){var open=gb.getAttribute("aria-expanded")==="true";gb.setAttribute("aria-expanded",String(!open));var n=gb.nextElementSibling;while(n&&!n.classList.contains("pro-group")&&!n.classList.contains("pro-foot")){n.style.display=open?"none":"";n=n.nextElementSibling;}});});

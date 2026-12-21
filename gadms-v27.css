@@ -40,7 +40,7 @@ html body .hero .btn,html body .cta .btn,html body .pro-hero .btn{
   background:#ffffff!important;color:var(--v28-deep)!important;border:2px solid #ffffff!important;font-weight:800}
 html body .hero .btn.outline,html body .cta .btn.outline{
   background:transparent!important;color:#ffffff!important;border:2px solid #ffffff!important}
-html body>.topbar a[href="/login.html"]:last-child{background:#ffffff!important;color:var(--v28-deep)!important}
+html body>.topbar a[href="/login.html"]:last-of-type{background:#ffffff!important;color:var(--v28-deep)!important}
 
 /* ---- 2. Buttons incl. login + disabled: always visible ---- */
 html body .btn:not(.white):not(.ghost):not(.outline),html body .mainbtn,

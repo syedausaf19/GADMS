@@ -233,7 +233,7 @@ html body .actions a :is(span,b),html body .btn:not(.ghost):not(.white) :is(span
 /* White/light islands inside dark surfaces: dark text */
 html body .sidebar a.active,html body .sidebar a.on,
 html body .sidebar a.pro-link.active,html body .sidebar a.pro-tile.active,
-html body>.topbar a[href="/login.html"]:last-child{
+html body>.topbar a[href="/login.html"]:last-of-type{
   background:#ffffff !important;color:#065f3c !important}
 html body .sidebar a.active :is(span,b,small),html body .sidebar a.on :is(span,b,small){
   color:#065f3c !important}
@@ -398,7 +398,7 @@ html body .sidebar.pro-shell a.pro-tile:hover,html body>.topbar a:hover{
   color:var(--brand-on-sidebar,#ffffff) !important}
 html body .sidebar a.active,html body .sidebar a.on,
 html body .sidebar.pro-shell a.pro-link.active,html body .sidebar.pro-shell a.pro-tile.active,
-html body>.topbar a[href="/login.html"]:last-child{
+html body>.topbar a[href="/login.html"]:last-of-type{
   background:#ffffff !important;color:var(--brand-sidebar-ink,#065f3c) !important}
 html body .sidebar a.active :is(span,b,small),html body .sidebar a.on :is(span,b,small){
   color:var(--brand-sidebar-ink,#065f3c) !important}
@@ -452,9 +452,13 @@ html.pro-dark body .sidebar a.active,html.pro-dark body .sidebar a.active :is(sp
 html.pro-dark body a{color:#7ee2b8}
 html.pro-dark body .sidebar a,html.pro-dark body .footer a{color:var(--brand-on-sidebar,#ffffff) !important}
 
-/* v34: language pill physical right in every language incl RTL, never bottom/left */
-html body select#langSelect,html body select#homeLang{position:fixed!important;top:14px!important;right:14px!important;left:auto!important;z-index:9998!important;max-width:190px!important;width:auto!important;background:#fff!important;color:#14201a!important;border:1px solid #c9dcd1!important;border-radius:999px!important;padding:8px 12px!important;font-size:14px!important;box-shadow:0 4px 16px rgba(0,0,0,.14)}
-@media(max-width:640px){html body select#langSelect,html body select#homeLang{top:10px!important;right:10px!important;max-width:150px!important;font-size:13px!important;padding:7px 9px!important}}
+/* v38: language selector sits IN the header flow (root fix: v34 fixed pill
+   overlapped Sign In / Start Free Trial on desktop). Static flex item, so it
+   can wrap with the nav but can never cover header links in any language. */
+html body select#langSelect,html body select#homeLang{position:static!important;flex:0 0 auto!important;max-width:190px!important;width:auto!important;background:#fff!important;color:#14201a!important;border:1px solid #c9dcd1!important;border-radius:999px!important;padding:8px 12px!important;font-size:14px!important;box-shadow:none!important}
+html body>.topbar>div:last-child select#langSelect,html body .bl-public-bar select#langSelect{margin-inline-start:6px!important}
+html body .main>.topbar select#langSelect{margin-inline-start:auto!important}
+@media(max-width:640px){html body select#langSelect,html body select#homeLang{max-width:150px!important;font-size:13px!important;padding:7px 9px!important}}
 
 /* v37: RTL desktop sidebar physical left so pill/Hub/Support right never cover it; content stays RTL */
 @media(min-width:821px){html[dir="rtl"] body .layout{direction:ltr}html[dir="rtl"] body .sidebar,html[dir="rtl"] body .main{direction:rtl}}
@@ -463,3 +467,12 @@ html body .sidebar a.active,html body .sidebar a.active span{background:#ffffff!
 @media(max-width:760px){html body #lmGuideBar{font-size:13px!important;padding:10px 12px!important}}
 html body .sidebar .brand{line-height:1.5!important;padding-top:10px!important;overflow:visible!important}
 html body .sidebar .brandsub{line-height:2.1!important;padding-block:6px!important;overflow:visible!important}
+
+/* v38 header fit: nav + selector share the row, wrap cleanly, Urdu mobile
+   Nastaliq line-box must not touch the selector row below it */
+html body>.topbar a{padding:8px 9px!important}
+html body>.topbar>div:last-child{row-gap:8px!important;align-items:center!important}
+@media(max-width:640px){
+ html[lang="ur"] body>.topbar a,html[lang="ur"] body .bl-public-bar a{line-height:1.7!important;padding-top:5px!important;padding-bottom:5px!important}
+ html body>.topbar select#langSelect{margin-top:4px!important}
+}

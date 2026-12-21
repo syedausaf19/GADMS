@@ -12,7 +12,7 @@
    5) Menu dedupe har fixed "Menu" button par, id jo bhi ho. */
 (function(){"use strict";
 var APP="gadms", COLOR="#065f46";
-var PUBLIC_HIDE=[];
+var PUBLIC_HIDE=["index.html","login.html","hub.html","reset-password.html","guide.html","faq.html","terms.html","status.html","licence.html","services.html","subscription.html","checkout.html","partner.html","bio.html"];
 var BUILD_PAGES=[];
 var NAV=[];
 var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
@@ -146,6 +146,7 @@ function ensureMenu(){
 }
 function visibility(){
   var sb=document.querySelector(".sidebar");
+  if(!signedIn()){document.querySelectorAll(".sidebar .logout,#proLogout").forEach(function(b){b.style.display="none";b.setAttribute("aria-hidden","true");});}
   var hide=sb&&PUBLIC_HIDE.indexOf(page)>=0&&!signedIn();
   document.documentElement.classList.toggle("bl-public-hide",!!hide);
   if(sb&&!hide){

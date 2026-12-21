@@ -27,7 +27,7 @@ body>.topbar>div:last-child{display:flex;align-items:center;gap:2px;overflow-x:v
 body>.topbar>div:last-child::-webkit-scrollbar{display:none}
 body>.topbar a{padding:8px 11px !important;border-radius:999px;font-size:14px;flex:0 0 auto}
 body>.topbar a:hover{background:rgba(255,255,255,.16)}
-body>.topbar a[href="/login.html"]:last-child{background:#fff;color:var(--g-green-d) !important;
+body>.topbar a[href="/login.html"]:last-of-type{background:#fff;color:var(--g-green-d) !important;
   box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 
 /* ---------- Hero ---------- */

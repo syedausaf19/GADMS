@@ -116,6 +116,7 @@ function run(){
  if(!logged&&!PUBLIC[page]){document.documentElement.style.visibility="hidden";location.replace("/login.html?next="+encodeURIComponent(page+".html"));return;}
  var sidebar=document.querySelector(".sidebar");
  if(sidebar&&logged){sidebar.style.display="";}
+ if(!logged){document.querySelectorAll(".sidebar .logout,#proLogout").forEach(function(b){b.style.display="none";b.setAttribute("aria-hidden","true");});}
  var main=document.querySelector(".main");
  if(sidebar&&!logged){
    sidebar.style.display="none";
@@ -129,7 +130,7 @@ function run(){
  var existing=document.getElementById("langSelect")||document.getElementById("homeLang")||document.getElementById("lang");
  if(existing){try{existing.value=localStorage.getItem("lang")||"en";existing.setAttribute("aria-label",langLabel());existing.title=langLabel();}catch(e){}}
  else{
-   var host=document.querySelector(".bl-public-bar")||document.querySelector(".layout .topbar")||document.querySelector("body>.topbar")||document.querySelector(".main")||document.body;
+   var host=document.querySelector(".bl-public-bar span")||document.querySelector("body>.topbar>div:last-child")||document.querySelector(".layout .topbar")||document.querySelector("body>.topbar")||document.querySelector(".main")||document.body;
    if(host)host.appendChild(makeSelect());
  }
  /* empty reviews/video placeholders never show as fake content */
