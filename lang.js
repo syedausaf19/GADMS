@@ -6261,12 +6261,12 @@ window.LM_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
     if (document.title && dict[document.title]) document.title = dict[document.title];
   }
   var sc = document.createElement("script");
-  sc.src = "dict-" + lang + ".js?v=gadms43";
+  sc.src = "dict-" + lang + ".js?v=gadms44";
   sc.onload = function(){ var n = 0; var iv = setInterval(function(){ try { apply(); } catch (e) {} if (++n > 24) clearInterval(iv); }, 500); function watch(){ if (!document.body) { setTimeout(watch, 200); return; } try { apply(); } catch (e) {} var obs = new MutationObserver(function(){ clearTimeout(window.__lmDictT); window.__lmDictT = setTimeout(function(){ try { apply(); } catch (e) {} }, 400); }); obs.observe(document.body, { childList: true, subtree: true }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch(); };
   document.head.appendChild(sc);
 })();
 
-/* GADMS v7 micro-fix layer (every page loads lang.js):
+/* GADMS v7 core layer (every page loads lang.js):
    - resetTheme() really exists (theme CSS referenced it; no handler before)
    - double-submit guard for money/write buttons (2.5s lock + aria-busy)
    - label association for inputs that only had a neighbouring <label>

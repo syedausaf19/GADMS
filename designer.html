@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Designer Studio — design your own game &amp; app — GADMS by Branleash</title>
 <meta name="description" content="Design your own character, game interface, rules and scene, or your own app screens — then play-test and export a working file. No coding.">
-<link rel="manifest" href="/manifest.json?v=gadms43"><link rel="icon" href="/icon-gadms-32.png?v=gadms43">
+<link rel="manifest" href="/manifest.json?v=gadms44"><link rel="icon" href="/icon-gadms-32.png?v=gadms44">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -50,6 +50,15 @@ iframe#playFrame{width:100%;height:620px;border:2px solid #b9d2c2;border-radius:
 footer{text-align:center;padding:20px 14px 130px;color:#43564c;font-weight:700}
 [dir=rtl] .hudEl,[dir=rtl] .appEl{direction:ltr}
 @media(max-width:900px){.cols,.cols2{grid-template-columns:1fr}.row>*{min-width:0}iframe#playFrame{height:560px}.phone{height:520px}}
+</style><style>/* Hub/Support physical right in EN + Urdu RTL; compact on mobile so CTAs stay clear */
+#bhBtn{right:14px!important;left:auto!important}#bhPanel{right:14px!important;left:auto!important;max-width:calc(100vw - 28px)}
+.sb-btn{right:18px!important;left:auto!important;background:#065f3c!important;color:#fff!important;border:0!important;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);width:auto!important;height:auto!important;border-radius:999px!important;padding:11px 16px!important;font:700 14px system-ui!important;display:flex!important;gap:7px;align-items:center}.sb-panel{right:18px!important;left:auto!important;max-width:calc(100vw - 36px)}
+html[dir=rtl] #bhBtn,html[dir=rtl] #bhPanel{right:14px!important;left:auto!important}
+html[dir=rtl] .sb-btn,html[dir=rtl] .sb-panel{right:18px!important;left:auto!important}
+@media(max-width:760px){body{padding-bottom:150px}.chips button{max-width:calc(100% - 152px)}
+#bhBtn{bottom:72px!important;right:12px!important;padding:9px 12px!important;font-size:13px!important;max-width:46vw}
+.sb-btn{bottom:14px!important;right:14px!important}
+#bhPanel,.sb-panel{bottom:132px!important;right:12px!important;max-height:calc(100dvh - 152px)!important}}
 </style></head><body>
 <header><div class="hrow"><div>
 <h1 data-t="title">🎨 Designer Studio — design it yourself</h1>
@@ -59,29 +68,29 @@ footer{text-align:center;padding:20px 14px 130px;color:#43564c;font-weight:700}
 <div class="wrap">
 
 <section class="card">
- <h2 data-t="askH">🤖 Ask AI / Apnay AI ko command do — ya khud design karo, dono barabar</h2>
- <p class="sub" data-t="askSub">Plain Roman Urdu ya English mein command dein, AI designer ke andar bana dega — phir aap haath se edit bhi kar sakte hain. Sach: abhi on-device command parser kaam karta hai; aapka bahar wala AI (ChatGPT/Claude) connect karna company phase mein hai, fake nahi dikhaya jayega.</p>
- <div class="ask"><input id="cmd" type="text" placeholder="e.g. apna character banao / game design / app design / lives 5 timer 30 / outfit red">
+ <h2 data-t="askH">🤖 Ask AI — command your own AI, or design it yourself; both are equal</h2>
+ <p class="sub" data-t="askSub">Give a command in plain English or Urdu — commands written in Roman Urdu are understood too. The AI builds inside the designer, and you can still edit everything by hand. Honest note: today an on-device command parser does this work; a direct live connection for your outside AI (ChatGPT/Claude) is a company-phase step and will not be faked.</p>
+ <div class="ask"><input id="cmd" type="text" placeholder="e.g. red cap character, 5 lives, 60 second timer, coin 10 points">
  <button class="primary" id="cmdBtn" data-t="doIt">Do it</button></div>
  <div class="chips" id="chips"></div>
  <div id="aiChanges" class="note" style="display:none;margin-top:12px"></div>
  <div class="btns"><button id="undoBtn" style="display:none">↩ Undo AI change</button></div>
  <details id="aiBridge" style="margin-top:14px;border:2px solid #0b2a4a;border-radius:14px;padding:13px;background:#f2f8ff">
-  <summary style="font-weight:900;cursor:pointer;font-size:16px">🔗 Apnay AI (ChatGPT / Claude) se banwao — command wahan do, design yahan aa jayega</summary>
-  <p class="sub" style="margin-top:10px"><b>3 steps:</b> 1) <b>Copy Prompt for my AI</b> dabao aur apnay ChatGPT/Claude mein paste karke apni command likho
-  (masalan “lal topi wala hero, 5 lives, mushkil game”). 2) AI jo <b>JSON</b> de, copy karo. 3) Neeche paste karke <b>Import AI Design</b> dabao —
-  designer khud bana dega, phir haath se edit bhi kar sakte ho. Galti ho to error list milegi, kuch kharab nahi hoga. Undo bhi hai.</p>
-  <p class="sub">Sach: ye bridge aaj kaam karta hai (copy-paste). Seedha live connection — aapka AI khud GADMS mein command bheje — Branleash MCP mein designer tools lagne ke baad hoga (company step), abhi live nahi kaha jayega.</p>
+  <summary id="bridgeSum" style="font-weight:900;cursor:pointer;font-size:16px">🔗 Build with your own AI (ChatGPT / Claude) — command there, design arrives here</summary>
+  <p class="sub" id="bridgeSteps" style="margin-top:10px"><b>3 steps:</b> 1) Press <b>Copy Prompt for my AI</b>, paste it into your ChatGPT/Claude and write your command
+  (for example “red cap hero, 5 lives, hard game”). 2) Copy the <b>JSON</b> your AI gives you. 3) Paste it below and press <b>Import AI Design</b> —
+  the designer builds it, and you can still edit by hand. If there is a mistake you get an error list and nothing is damaged. Undo is included.</p>
+  <p class="sub" id="bridgeHonest">Honest note: this copy-paste bridge works today. A direct live connection — your AI sending commands into GADMS itself — comes after the designer tools are added to the Branleash MCP (company step); it is not claimed live yet.</p>
   <div class="btns" style="margin-top:6px">
    <button id="copyPrompt" class="primary">📋 Copy Prompt for my AI</button>
-   <button id="exportForAI">⬇ Export my design JSON (AI ko edit karne do)</button>
+   <button id="exportForAI">⬇ Export my design JSON (let your AI edit it)</button>
   </div>
-  <label>AI ka diya hua JSON yahan paste karo</label>
+  <label id="bridgeLabel">Paste the JSON from your AI here</label>
   <textarea id="aiJson" style="min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:13px"
    placeholder='{"character":{"name":"Ali","hair":"cap","hairColor":"#c62828","outfit":"#1565c0"},"rules":{"lives":5,"timer":60,"winScore":100}}'></textarea>
-  <div class="btns"><button id="importAI" class="gold">⬆ Import AI Design — bana do</button></div>
+  <div class="btns"><button id="importAI" class="gold">⬆ Import AI Design — build it</button></div>
   <div id="aiErrors" class="note" style="display:none;margin-top:10px;background:#fdecec;border-color:#e5a3a3"></div>
-  <details style="margin-top:10px"><summary style="font-weight:800;cursor:pointer">JSON schema (AI ko yehi bheja jata hai)</summary>
+  <details style="margin-top:10px"><summary id="schemaSum" style="font-weight:800;cursor:pointer">JSON schema (this is what is sent to your AI)</summary>
   <pre style="white-space:pre-wrap;font-size:12.5px;background:#fff;border:1px solid #d7e6dc;border-radius:10px;padding:11px">{
  "gameTitle": "My Adventure", "theme": "forest|space|desert|ocean|sunset|candy", "ground": "#14532d", "sound": true,
  "character": {"name":"Hero","shape":"round|square|tall|robot","skin":"#f2c79b","eyes":"happy|dot|star|sleepy",
@@ -96,7 +105,7 @@ footer{text-align:center;padding:20px 14px 130px;color:#43564c;font-weight:700}
    {"type":"heading|text|button|input|image|card|list|price|search","text":"Welcome","x":6,"y":4,"size":25,
     "color":"#0b2a4a","action":"go|submit|call|whatsapp|cart|none","target":0,"value":"03001234567"}]}]}
 }
-x/y = percent (0-92). Sirf jo badalna hai wohi bhejo — baaki design waisa hi rahega.</pre></details>
+x/y = percent (0-92).</pre><p class="sub" id="schemaNote">Send only what should change — the rest of the design stays as it is.</p></details>
  </details>
 
  <div id="status" role="status"></div>
@@ -292,7 +301,7 @@ x/y = percent (0-92). Sirf jo badalna hai wohi bhejo — baaki design waisa hi r
  <p class="note" data-t="honest">Honest note: today you design and export a working browser game/app file. Play Store / App Store builds, online multiplayer and a pro 3D engine come in the company phase — Coming Soon, never faked. Designer labels: English + Urdu today; the other 13 languages for this new page are pending.</p>
 </section>
 </div>
-<footer>GADMS by Branleash — v43 · Designer Studio</footer>
+<footer id="gadmsVersion">GADMS by Branleash — v44 · Designer Studio</footer>
 <script>
 "use strict";
 /* ============ shared character painter (also baked into exported game) ============ */
@@ -397,6 +406,7 @@ var selHud=S.hud[0].id, selEl=null, tool="coin", undoStack=[];
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function status(m){$("status").textContent=m;}
+function TX(en,ur){return (typeof langUr!=="undefined"&&langUr)?ur:en;}
 function snapshot(){undoStack.push(JSON.stringify(S));if(undoStack.length>25)undoStack.shift();}
 /* ============ character designer ============ */
 function paintChar(){
@@ -423,14 +433,14 @@ $("randChar").onclick=function(){
  S.char.outfit=pick(cols);S.char.pants=pick(cols);S.char.hairColor=pick(["#222222","#5d4037","#c62828","#1565c0","#f5b301"]);
  syncCharInputs();paintChar();paintScene();status("🎲 New character: "+S.char.shape+" body, "+S.char.hair+", "+S.char.accessory+". Change anything you like.");
 };
-function savedChars(){try{return JSON.parse(localStorage.getItem("gadms43-chars")||"[]");}catch(e){return[];}}
+function savedChars(){try{return JSON.parse(localStorage.getItem("gadms44-chars")||localStorage.getItem("gadms43-chars")||"[]");}catch(e){return[];}}
 function refreshCharList(){
  var l=savedChars();$("charList").innerHTML=l.length?l.map(function(c,i){return '<option value="'+i+'">'+esc(c.name)+'</option>';}).join("")
   :'<option value="">(none saved yet)</option>';
 }
 $("saveChar").onclick=function(){
  var l=savedChars();l=l.filter(function(c){return c.name!==S.char.name;});l.push(JSON.parse(JSON.stringify(S.char)));
- localStorage.setItem("gadms43-chars",JSON.stringify(l));refreshCharList();status("💾 Character “"+S.char.name+"” saved. Load it any time.");
+ localStorage.setItem("gadms44-chars",JSON.stringify(l));refreshCharList();status("💾 Character “"+S.char.name+"” saved. Load it any time.");
 };
 $("loadChar").onclick=function(){
  var l=savedChars(),i=+$("charList").value;if(!l[i]){status("No saved character selected.");return;}
@@ -438,7 +448,7 @@ $("loadChar").onclick=function(){
 };
 $("delChar").onclick=function(){
  var l=savedChars(),i=+$("charList").value;if(!l[i])return;l.splice(i,1);
- localStorage.setItem("gadms43-chars",JSON.stringify(l));refreshCharList();status("Character deleted.");
+ localStorage.setItem("gadms44-chars",JSON.stringify(l));refreshCharList();status("Character deleted.");
 };
 /* ============ scene + HUD designer ============ */
 function paintScene(){
@@ -720,7 +730,7 @@ function gameEngine(){
 }
 function gameConfig(){
  return{char:S.char,gameTitle:S.gameTitle,theme:S.theme,themeCols:THEMES[S.theme]||THEMES.forest,
-  ground:S.ground,items:S.items,hud:S.hud,rules:S.rules,sound:S.sound,designedWith:"GADMS Designer Studio v43"};
+  ground:S.ground,items:S.items,hud:S.hud,rules:S.rules,sound:S.sound,designedWith:"GADMS Designer Studio v44"};
 }
 function buildGameHTML(){
  var c=gameConfig();
@@ -888,7 +898,7 @@ function appEngine(){
  render();
 }
 function buildAppHTML(){
- var a=JSON.parse(JSON.stringify(S.app));a.designedWith="GADMS Designer Studio v43";
+ var a=JSON.parse(JSON.stringify(S.app));a.designedWith="GADMS Designer Studio v44";
  return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"+
  "<title>"+esc(a.name)+"</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#dfe9e2;padding:12px}"+
  "#app{position:relative;width:360px;max-width:96vw;height:620px;margin:auto;background:#f4faf6;border:9px solid #17251d;border-radius:34px;overflow:hidden}"+
@@ -903,8 +913,8 @@ function setMode(m){
  $("gamePane").style.display=m==="game"?"":"none";$("appPane").style.display=m==="app"?"":"none";
  if(m==="app")renderApp();else{paintChar();paintScene();}
 }
-$("tabGame").onclick=function(){setMode("game");status("🎮 Game Designer — character, scene/interface, rules. Sab aap khud design karein, ya AI ko command dein.");};
-$("tabApp").onclick=function(){setMode("app");status("📱 App Designer — screens, pieces, button actions. Sab aap khud design karein, ya AI ko command dein.");};
+$("tabGame").onclick=function(){setMode("game");status(TX("🎮 Game Designer — character, scene/interface, rules. Design everything yourself, or command the AI.","🎮 گیم ڈیزائنر — کردار، منظر/انٹرفیس، اصول۔ سب خود ڈیزائن کریں، یا AI کو کمانڈ دیں۔"));};
+$("tabApp").onclick=function(){setMode("app");status(TX("📱 App Designer — screens, pieces, button actions. Design everything yourself, or command the AI.","📱 ایپ ڈیزائنر — اسکرینیں، حصے، بٹن کے کام۔ سب خود ڈیزائن کریں، یا AI کو کمانڈ دیں۔"));};
 function download(name,text,type){
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/html"}));
  a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
@@ -912,25 +922,25 @@ function download(name,text,type){
 function slug(s){return String(s||"my-design").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-design";}
 $("playGame").onclick=function(){
  $("playFrame").srcdoc=buildGameHTML();
- status("▶ Play-test ready below — tap ▶ Start inside the game. ← → move, Space jump. Yehi file export hogi.");
+ status(TX("▶ Play-test ready below — tap ▶ Start inside the game. ← → move, Space jump. This exact file will be exported.","▶ کھیل کر دیکھنا نیچے تیار ہے — گیم کے اندر ▶ Start دبائیں۔ ← → حرکت، Space چھلانگ۔ یہی فائل ایکسپورٹ ہوگی۔"));
  $("playCard").scrollIntoView({behavior:"smooth"});
 };
 $("exportGame").onclick=function(){
  download(slug(S.gameTitle)+"-game.html",buildGameHTML());
- status("⬇ Game exported: "+S.char.name+", your interface, your rules (lives "+S.rules.lives+", win "+S.rules.winScore+"). File khol kar khelein, share karein.");
+ status("⬇ Game exported: "+S.char.name+", your interface, your rules (lives "+S.rules.lives+", win "+S.rules.winScore+TX("). Open the file, play and share."," )۔ فائل کھول کر کھیلیں اور شیئر کریں۔"));
 };
 $("playApp").onclick=function(){
  $("playFrame").srcdoc=buildAppHTML();
- status("▶ App preview ready below — buttons tap karke screens badlein, form bhar kar submit karein.");
+ status(TX("▶ App preview ready below — tap buttons to change screens, fill the form and submit.","▶ ایپ پیش نظارہ نیچے تیار ہے — بٹن دبا کر اسکرینیں بدلیں، فارم بھر کر جمع کریں۔"));
  $("playCard").scrollIntoView({behavior:"smooth"});
 };
 $("exportApp").onclick=function(){
  download(slug(S.app.name)+"-app.html",buildAppHTML());
- status("⬇ App exported: "+S.app.screens.length+" screens ("+S.app.screens.map(function(s){return s.name;}).join(", ")+"). File khol kar chalayein.");
+ status("⬇ App exported: "+S.app.screens.length+" screens ("+S.app.screens.map(function(s){return s.name;}).join(", ")+TX("). Open the file and run it."," )۔ فائل کھول کر چلائیں۔"));
 };
 function saveProject(){
- localStorage.setItem("gadms43-project",JSON.stringify(S));
- status("💾 Project saved in this browser — character, interface, rules, scene, app screens sab. Load se wapas aayega.");
+ localStorage.setItem("gadms44-project",JSON.stringify(S));
+ status(TX("💾 Project saved in this browser — character, interface, rules, scene and app screens. Load brings it back.","💾 پروجیکٹ اس براؤزر میں محفوظ ہو گیا — کردار، انٹرفیس، اصول، منظر اور ایپ اسکرینیں۔ Load سے واپس آئے گا۔"));
 }
 function applyProject(p){
  if(!p||!p.char||!p.rules||!p.app)throw new Error("bad project");
@@ -941,27 +951,28 @@ function applyProject(p){
  renderRules();setMode(S.mode||"game");syncHudEdit();
 }
 function loadProject(){
- try{var raw=localStorage.getItem("gadms43-project");
-  if(!raw){status("No saved project in this browser yet — pehle Save dabayein.");return;}
-  applyProject(JSON.parse(raw));status("📂 Project loaded — sab design wapas aa gaya. Edit karein ya play-test karein.");
+ try{var raw=localStorage.getItem("gadms44-project")||localStorage.getItem("gadms43-project");
+  if(!raw){status(TX("No saved project in this browser yet — press Save first.","اس براؤزر میں ابھی کوئی محفوظ پروجیکٹ نہیں — پہلے Save دبائیں۔"));return;}
+  applyProject(JSON.parse(raw));status(TX("📂 Project loaded — your full design is back. Edit it or play-test it.","📂 پروجیکٹ کھل گیا — پورا ڈیزائن واپس آ گیا۔ بدلیں یا کھیل کر دیکھیں۔"));
  }catch(e){status("Saved project could not be read.");}
 }
 $("saveProj").onclick=saveProject;$("saveProj2").onclick=saveProject;
 $("loadProj").onclick=loadProject;$("loadProj2").onclick=loadProject;
 $("exportJson").onclick=function(){download(slug(S.gameTitle)+"-project.json",JSON.stringify(S,null,2),"application/json");
- status("⬇ Project JSON downloaded — Import JSON se kisi bhi browser mein wapas khulega.");};
+ status(TX("⬇ Project JSON downloaded — Import JSON opens it again in any browser.","⬇ پروجیکٹ JSON ڈاؤن لوڈ ہو گیا — Import JSON سے کسی بھی براؤزر میں واپس کھلے گا۔"));};
 $("importFile").addEventListener("change",function(){
  var f=this.files[0];if(!f)return;
- f.text().then(function(t){try{applyProject(JSON.parse(t));status("⬆ Project imported — design load ho gaya.");}
-  catch(e){status("Ye file sahi GADMS project JSON nahi hai.");}});
+ f.text().then(function(t){try{applyProject(JSON.parse(t));status(TX("⬆ Project imported — design loaded.","⬆ پروجیکٹ درآمد ہو گیا — ڈیزائن کھل گیا۔"));}
+  catch(e){status(TX("This file is not a valid GADMS project JSON.","یہ فائل درست GADMS پروجیکٹ JSON نہیں ہے۔"));}});
  this.value="";
 });
-/* ============ Ask AI / apnay AI ko command — on-device parser, honest label ============ */
+/* ============ Ask AI command — on-device parser (English + Urdu + Roman Urdu commands understood), honest label ============ */
 var COLORS={lal:"#c62828",red:"#c62828",hara:"#0a7d4f",green:"#0a7d4f",neela:"#1565c0",blue:"#1565c0",
  peela:"#f5b301",yellow:"#f5b301",kala:"#222222",black:"#222222",gulabi:"#e91e63",pink:"#e91e63",
  narangi:"#ef6c00",orange:"#ef6c00",jamni:"#6a1b9a",purple:"#6a1b9a",safed:"#ffffff",white:"#ffffff",
  sunehra:"#b8860b",gold:"#b8860b",bhoora:"#5d4037",brown:"#5d4037"};
-function findColor(t){for(var k in COLORS){if(new RegExp("\\b"+k+"\\b").test(t))return{name:k,hex:COLORS[k]};}return null;}
+var COLOR_LABEL={lal:["red","لال"],red:["red","لال"],hara:["green","ہرا"],green:["green","ہرا"],neela:["blue","نیلا"],blue:["blue","نیلا"],peela:["yellow","پیلا"],yellow:["yellow","پیلا"],kala:["black","کالا"],black:["black","کالا"],gulabi:["pink","گلابی"],pink:["pink","گلابی"],narangi:["orange","نارنجی"],orange:["orange","نارنجی"],jamni:["purple","جامنی"],purple:["purple","جامنی"],safed:["white","سفید"],white:["white","سفید"],sunehra:["gold","سنہرا"],gold:["gold","سنہرا"],bhoora:["brown","بھورا"],brown:["brown","بھورا"]};
+function findColor(t){for(var k in COLORS){if(new RegExp("\\b"+k+"\\b").test(t)){var L=COLOR_LABEL[k]||[k,k];return{name:TX(L[0],L[1]),hex:COLORS[k]};}}return null;}
 function numNear(t,words){
  for(var i=0;i<words.length;i++){
   var m=t.match(new RegExp("(\\d+)\\s*(?:"+words[i]+")"))||t.match(new RegExp("(?:"+words[i]+")\\D{0,14}(\\d+)"));
@@ -976,12 +987,12 @@ function ensureHud(type,text,x,y){
 }
 function askAI(raw){
  var t=" "+String(raw||"").toLowerCase().trim()+" ";
- if(!t.trim()){status("Command likhein — masalan: lal topi wala character banao, 5 lives, 60 second timer");return[];}
+ if(!t.trim()){status(TX("Type a command — for example: red cap character, 5 lives, 60 second timer","کمانڈ لکھیں — مثلاً: لال ٹوپی والا کردار، 5 lives، 60 second timer"));return[];}
  snapshot();
  var done=[],col=findColor(t);
  /* mode intent */
- if(/app design|app banao|dukan|shop app|restaurant app|clinic app/.test(t)&&!/game/.test(t)){setMode("app");done.push("📱 App Designer khola");}
- else if(/game design|character|game banao|ludo|khel/.test(t)){setMode("game");done.push("🎮 Game Designer khola");}
+ if(/app design|app banao|dukan|shop app|restaurant app|clinic app/.test(t)&&!/game/.test(t)){setMode("app");done.push(TX("📱 App Designer opened","📱 ایپ ڈیزائنر کھولا"));}
+ else if(/game design|character|game banao|ludo|khel/.test(t)){setMode("game");done.push(TX("🎮 Game Designer opened","🎮 گیم ڈیزائنر کھولا"));}
  /* app: screens */
  var scrM=t.match(/(\d+)\s*screens?\s+([a-z][a-z ]*?)(?:,|green|hara|lal|neela|button|whatsapp|$)/);
  if(/shop|dukan/.test(t)||scrM){
@@ -998,54 +1009,54 @@ function askAI(raw){
   });
   S.app.cur=0;setMode("app");
   done.push("📱 "+names.length+" screens: "+names.join(", "));
-  if(/shop|dukan/.test(t)&&S.app.name==="My Shop")done.push("🛍️ Shop app tayyar (Home → Products → Cart)");
+  if(/shop|dukan/.test(t)&&S.app.name==="My Shop")done.push(TX("🛍️ Shop app ready (Home → Products → Cart)","🛍️ دکان ایپ تیار (Home → Products → Cart)"));
  }
  if(/whatsapp/.test(t)){
   setMode("app");
   var scr=S.app.screens[0],btn=scr.els.find(function(e){return e.type==="button"&&e.action==="whatsapp";});
   if(!btn){btn={id:nid(),type:"button",text:"WhatsApp order",x:6,y:58,size:17,color:"#128c4a",action:"whatsapp",target:0,value:"03001234567"};
-   scr.els.push(btn);done.push("💬 WhatsApp order button "+scr.name+" screen par lagaya");}
-  else done.push("💬 WhatsApp button pehle se "+scr.name+" par hai");
-  if(col){btn.color=col.hex;done.push("🎨 WhatsApp button "+col.name+" kiya");}
+   scr.els.push(btn);done.push(TX("💬 WhatsApp order button added on the ","💬 واٹس ایپ آرڈر بٹن ")+scr.name+TX(" screen"," اسکرین پر لگایا"));}
+  else done.push(TX("💬 WhatsApp button already on the ","💬 واٹس ایپ بٹن پہلے سے ")+scr.name+TX(" screen"," اسکرین پر ہے"));
+  if(col){btn.color=col.hex;done.push(TX("🎨 WhatsApp button colour: ","🎨 واٹس ایپ بٹن کا رنگ: ")+col.name);}
  }
  if(col&&/button/.test(t)&&S.mode==="app"&&!/whatsapp/.test(t)){
   S.app.screens.forEach(function(s){s.els.forEach(function(e){if(e.type==="button")e.color=col.hex;});});
-  done.push("🎨 Sab app buttons "+col.name+" kiye");
+  done.push(TX("🎨 All app buttons colour: ","🎨 تمام ایپ بٹنوں کا رنگ: ")+col.name);
  }
  /* character traits */
- if(/robot/.test(t)){S.char.shape="robot";done.push("🤖 Character robot banaya");}
- if(/\bgol\b|round/.test(t)){S.char.shape="round";done.push("⭕ Body gol (round) ki");}
- if(/chokor|square/.test(t)){S.char.shape="square";done.push("⬛ Body square ki");}
- if(/lamba|tall/.test(t)){S.char.shape="tall";done.push("📏 Body tall ki");}
+ if(/robot/.test(t)){S.char.shape="robot";done.push(TX("🤖 Character shape: robot","🤖 کردار کی شکل: روبوٹ"));}
+ if(/\bgol\b|round/.test(t)){S.char.shape="round";done.push(TX("⭕ Body shape: round","⭕ جسم کی شکل: گول"));}
+ if(/chokor|square/.test(t)){S.char.shape="square";done.push(TX("⬛ Body shape: square","⬛ جسم کی شکل: چوکور"));}
+ if(/lamba|tall/.test(t)){S.char.shape="tall";done.push(TX("📏 Body shape: tall","📏 جسم کی شکل: لمبا"));}
  if(/topi|cap|hat/.test(t)){S.char.hair=/party/.test(t)?"hat":"cap";
-  done.push("🧢 Topi pehnai"+(col?" ("+col.name+")":""));if(col)S.char.hairColor=col.hex;}
- if(/spiky|khade baal/.test(t)){S.char.hair="spiky";done.push("💇 Spiky baal kiye");if(col)S.char.hairColor=col.hex;}
- if(/\bbun\b|joora/.test(t)){S.char.hair="bun";done.push("💇 Bun hairstyle kiya");}
- if(/chashma|glasses/.test(t)){S.char.accessory="glasses";done.push("👓 Chashma lagaya");}
- if(/\bcape\b/.test(t)){S.char.accessory="cape";done.push("🦸 Cape lagaya");}
- if(/\bbow\b/.test(t)){S.char.accessory="bow";done.push("🎀 Bow lagaya");}
- if(/sitara.*aankh|star eyes/.test(t)){S.char.eyes="star";done.push("⭐ Aankhein star keen");}
- if(/khush|happy|muskur/.test(t)){S.char.eyes="happy";S.char.mouth="smile";done.push("😊 Khush chehra kiya");}
- if(/neend|sleepy/.test(t)){S.char.eyes="sleepy";done.push("😴 Sleepy aankhein keen");}
+  done.push(TX("🧢 Cap added","🧢 ٹوپی لگائی")+(col?" ("+col.name+")":""));if(col)S.char.hairColor=col.hex;}
+ if(/spiky|khade baal/.test(t)){S.char.hair="spiky";done.push(TX("💇 Spiky hair added","💇 کھڑے بال لگائے"));if(col)S.char.hairColor=col.hex;}
+ if(/\bbun\b|joora/.test(t)){S.char.hair="bun";done.push(TX("💇 Bun hairstyle added","💇 جوڑا بال لگائے"));}
+ if(/chashma|glasses/.test(t)){S.char.accessory="glasses";done.push(TX("👓 Glasses added","👓 چشمہ لگایا"));}
+ if(/\bcape\b/.test(t)){S.char.accessory="cape";done.push(TX("🦸 Cape added","🦸 کیپ لگائی"));}
+ if(/\bbow\b/.test(t)){S.char.accessory="bow";done.push(TX("🎀 Bow added","🎀 بو لگائی"));}
+ if(/sitara.*aankh|star eyes/.test(t)){S.char.eyes="star";done.push(TX("⭐ Star eyes added","⭐ ستارہ آنکھیں لگائیں"));}
+ if(/khush|happy|muskur/.test(t)){S.char.eyes="happy";S.char.mouth="smile";done.push(TX("😊 Happy face added","😊 خوش چہرہ لگایا"));}
+ if(/neend|sleepy/.test(t)){S.char.eyes="sleepy";done.push(TX("😴 Sleepy eyes added","😴 نیند بھری آنکھیں لگائیں"));}
  if(col&&(/outfit|kapr|shirt|character/.test(t))&&!/topi|cap|hat|background|button/.test(t)){
-  S.char.outfit=col.hex;done.push("👕 Outfit "+col.name+" kiya");}
- if(col&&/pant|trouser/.test(t)){S.char.pants=col.hex;done.push("👖 Pants "+col.name+" keen");}
+  S.char.outfit=col.hex;done.push(TX("👕 Outfit colour: ","👕 لباس کا رنگ: ")+col.name);}
+ if(col&&/pant|trouser/.test(t)){S.char.pants=col.hex;done.push(TX("👖 Pants colour: ","👖 پتلون کا رنگ: ")+col.name);}
  var nameM=t.match(/(?:naam|name)\s+([a-z]{2,20})/);
  if(nameM&&!/screen/.test(t)){S.char.name=nameM[1].charAt(0).toUpperCase()+nameM[1].slice(1);
-  done.push("🏷️ Character ka naam "+S.char.name+" rakha");}
+  done.push(TX("🏷️ Character name: ","🏷️ کردار کا نام: ")+S.char.name);}
  /* background / theme */
  if(/background|pas-e-manzar|manzar/.test(t)||/neela|hara|kala/.test(t)&&/background/.test(t)){
   var th={neela:"ocean",blue:"ocean",hara:"forest",green:"forest",kala:"space",black:"space",
    lal:"sunset",red:"sunset",gulabi:"candy",pink:"candy",peela:"desert",yellow:"desert"};
   var key=col?col.name:null;
   if(key&&th[key]){S.theme=th[key];S.ground=THEMES[S.theme][2];$("theme").value=S.theme;$("ground").value=S.ground;
-   done.push("🖼️ Background "+key+" ("+S.theme+" theme) kiya");}
+   done.push(TX("🖼️ Background: ","🖼️ پس منظر: ")+key+" ("+S.theme+TX(" theme)"," تھیم)"));}
  }
  var themeM=t.match(/forest|space|desert|ocean|sunset|candy|jangal|samandar|sehra/);
  if(themeM&&/theme|background|scene/.test(t)){
   var map={jangal:"forest",samandar:"ocean",sehra:"desert"};
   S.theme=map[themeM[0]]||themeM[0];S.ground=THEMES[S.theme][2];
-  $("theme").value=S.theme;$("ground").value=S.ground;done.push("🖼️ Scene theme "+S.theme+" kiya");
+  $("theme").value=S.theme;$("ground").value=S.ground;done.push(TX("🖼️ Scene theme: ","🖼️ منظر تھیم: ")+S.theme);
  }
  /* HUD elements + position */
  [["health","Health",3,84,/health bar|health/],["score","Score",3,13,/score/],
@@ -1057,7 +1068,7 @@ function askAI(raw){
    if(/upar right|top right|right upar/.test(t)){r.el.x=78;r.el.y=3;}
    if(/upar left|top left|left upar/.test(t)){r.el.x=3;r.el.y=3;}
    if(/neechay|neeche|bottom/.test(t)){r.el.y=84;}
-   done.push((r.added?"➕ ":"📍 ")+p[1]+" interface mein "+(r.added?"lagaya":"rakha")+
+   done.push((r.added?"➕ ":"📍 ")+p[1]+TX(" in the interface "," انٹرفیس میں ")+(r.added?TX("added","شامل کیا"):TX("placed","رکھا"))+
     " ("+Math.round(r.el.x)+"%, "+Math.round(r.el.y)+"%) — drag karke badal sakte hain");
   }});
  /* scene items */
@@ -1065,81 +1076,94 @@ function askAI(raw){
  if(coinN&&/lagao|add|rakho|daalo/.test(t)){
   for(var i=0;i<Math.min(30,coinN);i++)
    S.items.push({type:"coin",x:12+Math.round(Math.random()*76),y:26+Math.round(Math.random()*52)});
-  done.push("🪙 "+Math.min(30,coinN)+" coins scene mein lagaye");
+  done.push("🪙 "+Math.min(30,coinN)+TX(" coins placed in the scene"," سکے منظر میں لگائے"));
  }
  if(/dushman hatao|enemy hatao|enemies hatao/.test(t)){
   var before=S.items.length;S.items=S.items.filter(function(i){return i.type!=="enemy";});
-  done.push("👾 Dushman hataye ("+(before-S.items.length)+")");
+  done.push(TX("👾 Enemies removed (","👾 دشمن ہٹائے (")+(before-S.items.length)+")");
  }else if(/dushman lagao|enemy lagao|enemies lagao/.test(t)){
   var en=numNear(t,["dushman","enemies","enemy"])||2;
   for(var j=0;j<Math.min(10,en);j++)S.items.push({type:"enemy",x:30+j*14,y:84});
-  done.push("👾 "+Math.min(10,en)+" dushman lagaye");
+  done.push("👾 "+Math.min(10,en)+TX(" enemies placed"," دشمن لگائے"));
  }
  /* rules numbers */
  var lives=numNear(t,["lives","jaan","zindagi"]);
- if(lives){S.rules.lives=Math.min(9,Math.max(1,lives));done.push("❤️ Lives "+S.rules.lives+" keen");}
+ if(lives){S.rules.lives=Math.min(9,Math.max(1,lives));done.push(TX("❤️ Lives set to ","❤️ زندگیاں ")+S.rules.lives);}
  var timer=numNear(t,["seconds?","timer","time","waqt"]);
  if(timer!==null&&/timer|second|time|waqt/.test(t)){S.rules.timer=Math.min(600,timer);
-  done.push("⏱ Timer "+S.rules.timer+" second kiya");}
+  done.push(TX("⏱ Timer set to ","⏱ ٹائمر ")+S.rules.timer+TX(" seconds"," سیکنڈ"));}
  var coinPts=t.match(/coin\D{0,12}(\d+)\s*(?:points?|number)/)||t.match(/(\d+)\s*points?\s*(?:per|har)?\s*coin/);
- if(coinPts){S.rules.coinPoints=+coinPts[1];done.push("🪙 Har coin = "+S.rules.coinPoints+" points");}
+ if(coinPts){S.rules.coinPoints=+coinPts[1];done.push(TX("🪙 Each coin = ","🪙 ہر سکہ = ")+S.rules.coinPoints+TX(" points"," پوائنٹس"));}
  var win=t.match(/(?:jeet|win|jeetna)\D{0,18}(\d+)\s*(?:points?|par|score)?/)||t.match(/(\d+)\s*points?\s*(?:par|per)\s*(?:jeet|win)/);
- if(win){S.rules.winScore=+win[1];done.push("🏆 Jeet "+S.rules.winScore+" points par rakhi");}
+ if(win){S.rules.winScore=+win[1];done.push(TX("🏆 Win at ","🏆 جیت ")+S.rules.winScore+TX(" points"," پوائنٹس پر"));}
  var lv=numNear(t,["levels?"]);
- if(lv){S.rules.levels=Math.min(10,Math.max(1,lv));done.push("🗺️ Levels "+S.rules.levels+" kiye");}
+ if(lv){S.rules.levels=Math.min(10,Math.max(1,lv));done.push(TX("🗺️ Levels set to ","🗺️ لیول ")+S.rules.levels);}
  if(/dushman slow|enemy slow|dushman dheere|dushman ahista/.test(t)){
   S.rules.enemySpeed=Math.max(0,Math.round(S.rules.enemySpeed*0.5*10)/10);
-  done.push("🐌 Dushman slow kiya — speed ab "+S.rules.enemySpeed);}
+  done.push(TX("🐌 Enemies slowed — speed now ","🐌 دشمن سست کیے — رفتار اب ")+S.rules.enemySpeed);}
  if(/dushman tez|enemy fast|dushman fast/.test(t)){
   S.rules.enemySpeed=Math.min(5,Math.round((S.rules.enemySpeed*1.6+0.4)*10)/10);
-  done.push("💨 Dushman tez kiya — speed ab "+S.rules.enemySpeed);}
+  done.push(TX("💨 Enemies faster — speed now ","💨 دشمن تیز کیے — رفتار اب ")+S.rules.enemySpeed);}
  if(/player tez|hero tez|character tez/.test(t)){S.rules.playerSpeed=Math.min(8,S.rules.playerSpeed+1.5);
-  done.push("🏃 Player tez kiya — speed "+S.rules.playerSpeed);}
+  done.push(TX("🏃 Player faster — speed ","🏃 کھلاڑی تیز کیا — رفتار ")+S.rules.playerSpeed);}
  if(/player slow|hero slow/.test(t)){S.rules.playerSpeed=Math.max(2,S.rules.playerSpeed-1.5);
-  done.push("🚶 Player slow kiya — speed "+S.rules.playerSpeed);}
- if(/sound band|awaz band|mute/.test(t)){S.sound=false;if($("soundTgl"))$("soundTgl").checked=false;done.push("🔇 Sound band kiya");}
- if(/sound on|awaz on|sound lagao/.test(t)){S.sound=true;if($("soundTgl"))$("soundTgl").checked=true;done.push("🔊 Sound on kiya");}
+  done.push(TX("🚶 Player slower — speed ","🚶 کھلاڑی سست کیا — رفتار ")+S.rules.playerSpeed);}
+ if(/sound band|awaz band|mute/.test(t)){S.sound=false;if($("soundTgl"))$("soundTgl").checked=false;done.push(TX("🔇 Sound off","🔇 آواز بند"));}
+ if(/sound on|awaz on|sound lagao/.test(t)){S.sound=true;if($("soundTgl"))$("soundTgl").checked=true;done.push(TX("🔊 Sound on","🔊 آواز آن"));}
  if(!done.length){
   undoStack.pop();
-  status("🤖 Ye command samajh nahi aayi — aise likh kar dekhein: “lal topi wala character, 5 lives, 60 second timer” ya “shop app banao 3 screens home products cart, green WhatsApp button”. Ya neeche khud design karein — dono tareeqay barabar hain.");
+  status(TX("🤖 I did not understand that command — try: “red cap character, 5 lives, 60 second timer” or “shop app 3 screens home products cart, green WhatsApp button”. Or design it yourself below — both ways are equal.","🤖 یہ کمانڈ سمجھ نہیں آئی — ایسے لکھ کر دیکھیں: “لال ٹوپی والا کردار، 5 lives، 60 second timer” یا “دکان ایپ 3 screens home products cart، سبز WhatsApp بٹن”۔ یا نیچے خود ڈیزائن کریں — دونوں طریقے برابر ہیں۔"));
   showChanges([]);
   return done;
  }
  syncCharInputs();syncRuleInputs();paintChar();paintScene();renderRules();renderApp();
  showChanges(done);
- status("🤖 AI ne "+done.length+" cheezain badleen — neeche list hai. Pasand na aaye to ↩ Undo AI dabayein, ya khud haath se edit karein.");
+ status(TX("🤖 The AI changed ","🤖 AI نے ")+done.length+TX(" things — the list is below. If you do not like it, press ↩ Undo AI, or edit by hand."," چیزیں بدلیں — فہرست نیچے ہے۔ پسند نہ آئے تو ↩ Undo AI دبائیں، یا خود ہاتھ سے بدلیں۔"));
  return done;
 }
 function showChanges(list){
  var box=$("aiChanges");if(!box)return;
- box.innerHTML=list.length?("<b>🤖 AI ne ye badla:</b><ul style='margin:6px 0 0;padding-left:20px'>"+
+ box.innerHTML=list.length?("<b>"+TX("🤖 What the AI changed:","🤖 AI نے یہ بدلا:")+"</b><ul style='margin:6px 0 0;padding-left:20px'>"+
   list.map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul>"):"";
  box.style.display=list.length?"":"none";
  if($("undoBtn"))$("undoBtn").style.display=list.length?"":"none";
 }
 $("cmdBtn").onclick=function(){askAI($("cmd").value);};
 $("cmd").addEventListener("keydown",function(e){if(e.key==="Enter")askAI(this.value);});
-var CHIPS=["lal topi wala character banao, 5 lives, 60 second timer, coin 10 points",
- "neela background, score upar right, health bar lagao",
- "shop app banao 3 screens home products cart, green button WhatsApp order",
- "rules badlo jeet 100 points par","dushman slow karo","apna character banao","app design"];
-$("chips").innerHTML=CHIPS.map(function(c){return "<button>"+esc(c)+"</button>";}).join("");
-$("chips").querySelectorAll("button").forEach(function(b){
- b.onclick=function(){$("cmd").value=b.textContent;askAI(b.textContent);};});
+var CHIPS=[
+ {cmd:"lal topi wala character banao, 5 lives, 60 second timer, coin 10 points",
+  en:"Red cap character, 5 lives, 60 second timer, coin 10 points",
+  ur:"لال ٹوپی والا کردار، 5 lives، 60 second timer، سکہ 10 پوائنٹس"},
+ {cmd:"neela background, score upar right, health bar lagao",
+  en:"Blue background, score top right, add health bar",
+  ur:"نیلا پس منظر، اسکور اوپر دائیں، ہیلتھ بار لگائیں"},
+ {cmd:"shop app banao 3 screens home products cart, green button WhatsApp order",
+  en:"Shop app, 3 screens home products cart, green WhatsApp button",
+  ur:"دکان ایپ، 3 اسکرینیں home products cart، سبز WhatsApp بٹن"},
+ {cmd:"rules badlo jeet 100 points par",en:"Change rules: win at 100 points",ur:"اصول بدلیں: جیت 100 پوائنٹس پر"},
+ {cmd:"dushman slow karo",en:"Slow the enemies",ur:"دشمن سست کریں"},
+ {cmd:"apna character banao",en:"Design my character",ur:"میرا کردار بنائیں"},
+ {cmd:"app design",en:"App design",ur:"ایپ ڈیزائن"}];
+function renderChips(){
+ $("chips").innerHTML=CHIPS.map(function(c,i){return '<button data-i="'+i+'">'+esc(TX(c.en,c.ur))+"</button>";}).join("");
+ $("chips").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){var c=CHIPS[+b.dataset.i];$("cmd").value=TX(c.en,c.ur);askAI(c.cmd);};});
+}
+renderChips();
 $("undoBtn").onclick=function(){
- var prev=undoStack.pop();if(!prev){status("Undo ke liye kuch nahi hai.");return;}
+ var prev=undoStack.pop();if(!prev){status(TX("Nothing to undo.","واپس لینے کے لیے کچھ نہیں ہے۔"));return;}
  try{applyProject(JSON.parse(prev));showChanges([]);
-  status("↩ AI change undo ho gaya — design pehle jaisa hai. Ab khud edit karein ya nayi command dein.");}
- catch(e){status("Undo nahi ho saka.");}
+  status(TX("↩ AI change undone — the design is back as it was. Edit by hand or give a new command.","↩ AI تبدیلی واپس ہو گئی — ڈیزائن پہلے جیسا ہے۔ خود بدلیں یا نئی کمانڈ دیں۔"));}
+ catch(e){status(TX("Undo could not be completed.","واپس نہیں ہو سکا۔"));}
 };
 $("soundTgl").addEventListener("change",function(){S.sound=this.checked;
- status(this.checked?"🔊 Sound ON — coin/enemy par awaz aayegi (rule ho to).":"🔇 Sound OFF.");});
+ status(this.checked?TX("🔊 Sound ON — coins/enemies will make a sound (if a rule says so).","🔊 آواز آن — سکے/دشمن پر آواز آئے گی (اگر اصول ہو)۔"):TX("🔇 Sound OFF.","🔇 آواز بند۔"));});
 /* ============ EN / Urdu labels (other 13 languages pending for this page — stated honestly) ============ */
 var UR={title:"🎨 ڈیزائنر اسٹوڈیو — خود ڈیزائن کریں",
  sub:"صرف ٹیمپلیٹ نہیں: اپنا کردار، انٹرفیس، اصول اور منظر خود بنائیں — یا اپنی ایپ کی اسکرینیں۔ یہیں کھیل کر دیکھیں، پھر اپنی چلتی ہوئی فائل ڈاؤن لوڈ کریں۔",
  makerLink:"🎮 گیم اور ایپ میکر (تیار ٹیمپلیٹ)",
  askH:"🤖 AI سے کہیں / اپنے AI کو کمانڈ دیں — یا خود ڈیزائن کریں، دونوں برابر",
- askSub:"سادہ اردو یا انگریزی میں کمانڈ دیں، AI ڈیزائنر کے اندر بنا دے گا — پھر آپ ہاتھ سے بھی بدل سکتے ہیں۔ سچ: ابھی آن ڈیوائس کمانڈ پارسر کام کرتا ہے؛ باہر والا AI جوڑنا کمپنی مرحلے میں ہے۔",
+ askSub:"سادہ اردو یا انگریزی میں کمانڈ دیں — رومن اردو میں لکھی کمانڈ بھی سمجھی جاتی ہے۔ AI ڈیزائنر کے اندر بنا دے گا، پھر آپ ہاتھ سے بھی بدل سکتے ہیں۔ سچ: ابھی آن ڈیوائس کمانڈ پارسر کام کرتا ہے؛ باہر والا AI براہ راست جوڑنا کمپنی مرحلے میں ہے اور جھوٹا لائیو نہیں دکھایا جائے گا۔",
  doIt:"بناؤ",tabGame:"🎮 گیم ڈیزائنر",tabApp:"📱 ایپ ڈیزائنر",
  charH:"🧑‍🎨 1 · آپ کا کردار",charSub:"شکل، چہرہ، بال، لباس، لوازمات — آپ کا ہیرو، آپ کا ڈیزائن۔ یہ نیچے آپ کی گیم میں کھیلے گا۔",
  charName:"کردار کا نام",body:"جسم کی شکل",eyes:"آنکھیں",mouth:"منہ",hair:"بال / ٹوپی",acc:"لوازمات",
@@ -1175,7 +1199,24 @@ function setLang(ur){
  document.querySelectorAll("[data-t]").forEach(function(el){
   var k=el.dataset.t;el.textContent=ur&&(UR[k])?UR[k]:(EN_CACHE[k]||el.textContent);});
  $("langBtn").textContent=ur?"English":"اردو";
- try{localStorage.setItem("lang",ur?"ur":"en");}catch(e){}
+ $("cmd").placeholder=TX("e.g. red cap character, 5 lives, 60 second timer, coin 10 points","مثلاً: لال ٹوپی والا کردار، 5 lives، 60 second timer، سکہ 10 پوائنٹس");
+ $("undoBtn").textContent=TX("↩ Undo AI change","↩ AI تبدیلی واپس لیں");
+ $("bridgeSum").textContent=TX("🔗 Build with your own AI (ChatGPT / Claude) — command there, design arrives here","🔗 اپنے AI (ChatGPT / Claude) سے بنوائیں — کمانڈ وہاں دیں، ڈیزائن یہاں آئے گا");
+ $("bridgeSteps").innerHTML=TX("<b>3 steps:</b> 1) Press <b>Copy Prompt for my AI</b>, paste it into your ChatGPT/Claude and write your command (for example “red cap hero, 5 lives, hard game”). 2) Copy the <b>JSON</b> your AI gives you. 3) Paste it below and press <b>Import AI Design</b> — the designer builds it, and you can still edit by hand. If there is a mistake you get an error list and nothing is damaged. Undo is included.",
+  "<b>3 مراحل:</b> 1) <b>Copy Prompt for my AI</b> دبائیں، اپنے ChatGPT/Claude میں چسپاں کر کے اپنی کمانڈ لکھیں (مثلاً “لال ٹوپی والا ہیرو، 5 lives، مشکل گیم”)۔ 2) AI جو <b>JSON</b> دے، کاپی کریں۔ 3) نیچے چسپاں کر کے <b>Import AI Design</b> دبائیں — ڈیزائنر خود بنا دے گا، پھر ہاتھ سے بھی بدل سکتے ہیں۔ غلطی ہو تو غلطیوں کی فہرست ملے گی، کچھ خراب نہیں ہوگا۔ Undo بھی ہے۔");
+ $("bridgeHonest").textContent=TX("Honest note: this copy-paste bridge works today. A direct live connection — your AI sending commands into GADMS itself — comes after the designer tools are added to the Branleash MCP (company step); it is not claimed live yet.",
+  "سچی بات: یہ کاپی پیسٹ پل آج کام کرتا ہے۔ سیدھا لائیو کنکشن — آپ کا AI خود GADMS میں کمانڈ بھیجے — Branleash MCP میں ڈیزائنر ٹولز لگنے کے بعد ہوگا (کمپنی مرحلہ)؛ ابھی لائیو نہیں کہا جائے گا۔");
+ $("copyPrompt").textContent=TX("📋 Copy Prompt for my AI","📋 میرے AI کے لیے پرامپٹ کاپی کریں");
+ $("exportForAI").textContent=TX("⬇ Export my design JSON (let your AI edit it)","⬇ میرا ڈیزائن JSON ڈاؤن لوڈ (AI کو بدلنے دیں)");
+ $("bridgeLabel").textContent=TX("Paste the JSON from your AI here","اپنے AI کا دیا ہوا JSON یہاں چسپاں کریں");
+ $("importAI").textContent=TX("⬆ Import AI Design — build it","⬆ AI ڈیزائن درآمد کریں — بنائیں");
+ $("schemaSum").textContent=TX("JSON schema (this is what is sent to your AI)","JSON اسکیما (یہی آپ کے AI کو بھیجا جاتا ہے)");
+ $("schemaNote").textContent=TX("Send only what should change — the rest of the design stays as it is.","صرف جو بدلنا ہے وہی بھیجیں — باقی ڈیزائن ویسا ہی رہے گا۔");
+ renderChips();
+ if(window.__localizeFloat)window.__localizeFloat();
+ $("gadmsVersion").textContent=TX("GADMS by Branleash — v44 · Designer Studio","Branleash کا GADMS — v44 · ڈیزائنر اسٹوڈیو");
+ try{localStorage.setItem("lang",ur?"ur":"en");
+  var u=new URL(location.href);u.searchParams.set("lang",ur?"ur":"en");history.replaceState(null,"",u);}catch(e){}
 }
 $("langBtn").onclick=function(){setLang(!langUr);};
 
@@ -1197,38 +1238,38 @@ function aiPrompt(){
  "Use this schema. Include ONLY the parts I ask to change; omitted parts stay as they are. x/y are percent 0-92. Colours are hex like #c62828.\n"+
  JSON.stringify(AI_SCHEMA,null,1)+
  "\nMy current design is:\n"+JSON.stringify(exportDesignJSON())+
- "\nMy command: [YAHAN APNI COMMAND LIKHO — masalan: lal topi wala hero banao, 5 lives, jeet 100 points par, neela background]";
+ TX("\nMy command: [WRITE YOUR COMMAND HERE — for example: red cap hero, 5 lives, win at 100 points, blue background]","\nمیری کمانڈ: [یہاں اپنی کمانڈ لکھیں — مثلاً: لال ٹوپی والا ہیرو، 5 lives، جیت 100 پوائنٹس پر، نیلا پس منظر]");
 }
 function exportDesignJSON(){
- return{gameTitle:S.gameTitle,theme:S.theme,ground:S.ground,sound:S.sound,character:S.char,
+ return{designedWith:"GADMS Designer Studio v44",gameTitle:S.gameTitle,theme:S.theme,ground:S.ground,sound:S.sound,character:S.char,
   interface:S.hud.map(function(h){return{type:h.type,text:h.text,x:Math.round(h.x),y:Math.round(h.y),size:h.size,color:h.color};}),
   scene:{items:S.items},rules:S.rules,app:S.app};
 }
 $("copyPrompt").onclick=function(){
  var p=aiPrompt();
- function done(){status("📋 Prompt copy ho gaya — apnay ChatGPT/Claude mein paste karo, aakhir mein apni command likho. AI ka JSON wapas yahan paste karna hai.");}
+ function done(){status(TX("📋 Prompt copied — paste it into your ChatGPT/Claude and write your command at the end. Paste the AI JSON back here.","📋 پرامپٹ کاپی ہو گیا — اپنے ChatGPT/Claude میں چسپاں کریں اور آخر میں اپنی کمانڈ لکھیں۔ AI کا JSON واپس یہاں چسپاں کریں۔"));}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p).then(done,function(){fallback();});
  else fallback();
  function fallback(){$("aiJson").value=p;$("aiJson").select();
-  status("📋 Prompt neeche box mein rakh diya hai — select karke copy karo, apnay AI mein paste karo.");}
+  status(TX("📋 The prompt is in the box below — select it, copy it, and paste it into your AI.","📋 پرامپٹ نیچے والے خانے میں رکھ دیا ہے — منتخب کر کے کاپی کریں اور اپنے AI میں چسپاں کریں۔"));}
 };
 $("exportForAI").onclick=function(){
  download(slug(S.gameTitle)+"-design-for-ai.json",JSON.stringify(exportDesignJSON(),null,2),"application/json");
- status("⬇ Design JSON download ho gaya — apnay AI ko do, woh edit karke wapas de, phir Import AI Design se yahan lagao.");
+ status(TX("⬇ Design JSON downloaded — give it to your AI to edit and return, then apply it here with Import AI Design.","⬇ ڈیزائن JSON ڈاؤن لوڈ ہو گیا — اپنے AI کو دیں، وہ بدل کر واپس دے، پھر Import AI Design سے یہاں لگائیں۔"));
 };
 function isHex(v){return typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v);}
 function importAIDesign(text){
  var errors=[],done=[],obj;
  var raw=String(text||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
  var a=raw.indexOf("{"),b=raw.lastIndexOf("}");
- if(a<0||b<a){return{ok:false,errors:["JSON nahi mila — AI ka pura jawab { se } tak paste karo."],done:[]};}
+ if(a<0||b<a){return{ok:false,errors:[TX("No JSON found — paste the full AI reply from { to }.","JSON نہیں ملا — AI کا پورا جواب { سے } تک چسپاں کریں۔")],done:[]};}
  try{obj=JSON.parse(raw.slice(a,b+1));}
- catch(e){return{ok:false,errors:["JSON parha nahi gaya: "+e.message+" — AI se kaho sirf JSON de, comma/bracket check kare."],done:[]};}
+ catch(e){return{ok:false,errors:[TX("JSON could not be read: ","JSON پڑھا نہیں گیا: ")+e.message+TX(" — ask your AI for JSON only and to check commas/brackets."," — اپنے AI سے کہیں صرف JSON دے اور کاما/بریکٹ چیک کرے۔")],done:[]};}
  if(!obj||typeof obj!=="object"||Array.isArray(obj))return{ok:false,errors:["JSON ek object { } hona chahiye."],done:[]};
  /* full-project shape also accepted */
  if(obj.char&&obj.rules&&obj.app&&obj.hud){
-  snapshot();try{applyProject(obj);}catch(e){undoStack.pop();return{ok:false,errors:["Pura project load nahi hua: "+e.message],done:[]};}
-  showChanges(["📦 Pura GADMS project AI JSON se load kiya"]);
+  snapshot();try{applyProject(obj);}catch(e){undoStack.pop();return{ok:false,errors:[TX("The full project could not be loaded: ","پورا پروجیکٹ نہیں کھلا: ")+e.message],done:[]};}
+  showChanges([TX("📦 Full GADMS project loaded from AI JSON","📦 پورا GADMS پروجیکٹ AI JSON سے کھلا")]);
   return{ok:true,errors:[],done:["pura project load"]};
  }
  var ENUM={shape:["round","square","tall","robot"],eyes:["happy","dot","star","sleepy"],
@@ -1238,31 +1279,31 @@ function importAIDesign(text){
  var next=JSON.parse(JSON.stringify(S));
  if(obj.gameTitle){next.gameTitle=String(obj.gameTitle).slice(0,60);done.push("🏷️ Game title: "+next.gameTitle);}
  if(obj.theme){if(ENUM.theme.indexOf(obj.theme)>=0){next.theme=obj.theme;next.ground=THEMES[obj.theme][2];done.push("🖼️ Theme: "+obj.theme);}
-  else errors.push("theme “"+obj.theme+"” ghalat hai — in mein se ho: "+ENUM.theme.join(", "));}
+  else errors.push("theme “"+obj.theme+"” "+TX("is not valid — use one of: ","درست نہیں — ان میں سے ہو: ")+ENUM.theme.join(", "));}
  if(obj.ground){if(isHex(obj.ground)){next.ground=obj.ground;done.push("🎨 Ground colour "+obj.ground);}
-  else errors.push("ground colour hex hona chahiye masalan #14532d, mila: "+obj.ground);}
+  else errors.push(TX("ground colour must be hex, for example #14532d, got: ","زمین کا رنگ hex ہونا چاہیے مثلاً #14532d، ملا: ")+obj.ground);}
  if(typeof obj.sound==="boolean"){next.sound=obj.sound;done.push(obj.sound?"🔊 Sound ON":"🔇 Sound OFF");}
  var ch=obj.character||obj.char;
  if(ch){
-  if(typeof ch!=="object")errors.push("character ek object hona chahiye.");
+  if(typeof ch!=="object")errors.push(TX("character must be an object.","character ایک آبجیکٹ ہونا چاہیے۔"));
   else{
    ["shape","eyes","mouth","hair","accessory"].forEach(function(k){
     if(ch[k]!==undefined){if(ENUM[k].indexOf(ch[k])>=0)next.char[k]=ch[k];
-     else errors.push("character."+k+" “"+ch[k]+"” ghalat — allowed: "+ENUM[k].join(", "));}});
+     else errors.push("character."+k+" “"+ch[k]+"” "+TX("is not valid — allowed: ","درست نہیں — اجازت ہے: ")+ENUM[k].join(", "));}});
    ["skin","hairColor","outfit","pants"].forEach(function(k){
     if(ch[k]!==undefined){if(isHex(ch[k]))next.char[k]=ch[k];
-     else errors.push("character."+k+" hex colour ho masalan #c62828, mila: "+ch[k]);}});
+     else errors.push("character."+k+TX(" must be a hex colour, for example #c62828, got: "," hex رنگ ہو مثلاً #c62828، ملا: ")+ch[k]);}});
    if(ch.name)next.char.name=String(ch.name).slice(0,30);
    done.push("🧑 Character: "+next.char.name+", "+next.char.shape+", "+next.char.hair+", outfit "+next.char.outfit);
   }
  }
  var iface=obj.interface||obj.hud;
  if(iface){
-  if(!Array.isArray(iface))errors.push("interface ek list [ ] honi chahiye.");
+  if(!Array.isArray(iface))errors.push(TX("interface must be a list [ ].","interface ایک فہرست [ ] ہونی چاہیے۔"));
   else{
    var HT=["title","score","lives","timer","coins","health","button","level"],hud=[];
    iface.forEach(function(h,i){
-    if(!h||HT.indexOf(h.type)<0){errors.push("interface["+i+"].type ghalat — allowed: "+HT.join(", "));return;}
+    if(!h||HT.indexOf(h.type)<0){errors.push("interface["+i+"].type "+TX("is not valid — allowed: ","درست نہیں — اجازت ہے: ")+HT.join(", "));return;}
     hud.push({id:nid(),type:h.type,text:String(h.text||h.type).slice(0,40),
      x:Math.max(0,Math.min(92,+h.x||0)),y:Math.max(0,Math.min(92,+h.y||0)),
      size:Math.max(12,Math.min(44,+h.size||19)),color:isHex(h.color)?h.color:"#ffffff"});
@@ -1272,11 +1313,11 @@ function importAIDesign(text){
  }
  var items=(obj.scene&&obj.scene.items)||obj.items;
  if(items){
-  if(!Array.isArray(items))errors.push("scene.items ek list honi chahiye.");
+  if(!Array.isArray(items))errors.push(TX("scene.items must be a list.","scene.items ایک فہرست ہونی چاہیے۔"));
   else{
    var IT=["coin","enemy","block"],list=[];
    items.forEach(function(it,i){
-    if(!it||IT.indexOf(it.type)<0){errors.push("scene.items["+i+"].type ghalat — coin, enemy ya block ho.");return;}
+    if(!it||IT.indexOf(it.type)<0){errors.push("scene.items["+i+"].type "+TX("is not valid — use coin, enemy or block.","درست نہیں — coin، enemy یا block ہو۔"));return;}
     list.push({type:it.type,x:Math.max(2,Math.min(97,+it.x||50)),y:Math.max(5,Math.min(90,+it.y||70))});
    });
    next.items=list;
@@ -1287,41 +1328,41 @@ function importAIDesign(text){
  }
  if(obj.rules){
   var r=obj.rules;
-  if(typeof r!=="object")errors.push("rules ek object hona chahiye.");
+  if(typeof r!=="object")errors.push(TX("rules must be an object.","rules ایک آبجیکٹ ہونا چاہیے۔"));
   else{
    [["lives",1,9],["timer",0,600],["coinPoints",1,500],["winScore",10,5000],["levels",1,10],
     ["enemySpeed",0,5],["playerSpeed",2,8],["gravity",0.2,1.4],["jump",6,17]].forEach(function(p){
     if(r[p[0]]!==undefined){var v=+r[p[0]];
-     if(isNaN(v))errors.push("rules."+p[0]+" number hona chahiye, mila: "+r[p[0]]);
+     if(isNaN(v))errors.push("rules."+p[0]+TX(" must be a number, got: "," نمبر ہونا چاہیے، ملا: ")+r[p[0]]);
      else next.rules[p[0]]=Math.max(p[1],Math.min(p[2],v));}});
    if(r.lose!==undefined){if(ENUM.lose.indexOf(r.lose)>=0)next.rules.lose=r.lose;
-    else errors.push("rules.lose ghalat — lives, time ya either ho.");}
+    else errors.push(TX("rules.lose is not valid — use lives, time or either.","rules.lose درست نہیں — lives، time یا either ہو۔"));}
    if(r.ifthen){
-    if(!Array.isArray(r.ifthen))errors.push("rules.ifthen ek list honi chahiye.");
+    if(!Array.isArray(r.ifthen))errors.push(TX("rules.ifthen must be a list.","rules.ifthen ایک فہرست ہونی چاہیے۔"));
     else{
      var IF=["coin","enemy","score","time","fall"],TH=["points","sound","life","heal","win","lose","bonus"],rules=[];
      r.ifthen.forEach(function(o,i){
       if(!o||IF.indexOf(o.if)<0||TH.indexOf(o.then)<0){
-       errors.push("rules.ifthen["+i+"] ghalat — if: "+IF.join("/")+" · then: "+TH.join("/"));return;}
+       errors.push("rules.ifthen["+i+"] "+TX("is not valid — if: ","درست نہیں — if: ")+IF.join("/")+" · then: "+TH.join("/"));return;}
       rules.push({id:nid(),if:o.if,then:o.then});});
      next.rules.ifthen=rules;
     }
    }
    done.push("📜 Rules: lives "+next.rules.lives+", timer "+next.rules.timer+"s, coin "+next.rules.coinPoints+
-    " pts, jeet "+next.rules.winScore+" par, "+next.rules.ifthen.length+" IF→THEN rules");
+    TX(" pts, win at "," پوائنٹس، جیت ")+next.rules.winScore+TX(" points, "," پوائنٹس پر، ")+next.rules.ifthen.length+" IF→THEN rules");
   }
  }
  if(obj.app){
   var ap=obj.app;
   if(typeof ap!=="object"||!Array.isArray(ap.screens)||!ap.screens.length)
-   errors.push("app.screens ek list honi chahiye jisme kam az kam 1 screen ho.");
+   errors.push(TX("app.screens must be a list with at least 1 screen.","app.screens ایک فہرست ہونی چاہیے جس میں کم از کم 1 اسکرین ہو۔"));
   else{
    var ET=["heading","text","button","input","image","card","list","price","search"],
        AC=["go","submit","call","whatsapp","cart","none"],screens=[];
    ap.screens.slice(0,12).forEach(function(scr,si){
     var els=[];
     (Array.isArray(scr.els)?scr.els:[]).forEach(function(e,ei){
-     if(!e||ET.indexOf(e.type)<0){errors.push("app.screens["+si+"].els["+ei+"].type ghalat — allowed: "+ET.join(", "));return;}
+     if(!e||ET.indexOf(e.type)<0){errors.push("app.screens["+si+"].els["+ei+"].type "+TX("is not valid — allowed: ","درست نہیں — اجازت ہے: ")+ET.join(", "));return;}
      els.push({id:nid(),type:e.type,text:String(e.text||e.type).slice(0,80),
       x:Math.max(0,Math.min(88,+e.x||6)),y:Math.max(0,Math.min(88,+e.y||6)),
       size:Math.max(12,Math.min(40,+e.size||16)),color:isHex(e.color)?e.color:"#12261b",
@@ -1337,35 +1378,49 @@ function importAIDesign(text){
   }
  }
  var known=["gameTitle","theme","ground","sound","character","char","interface","hud","scene","items","rules","app","mode"];
- Object.keys(obj).forEach(function(k){if(known.indexOf(k)<0)errors.push("“"+k+"” pehchana nahi gaya — schema wale naam use karo (character, interface, rules, app…).");});
+ Object.keys(obj).forEach(function(k){if(known.indexOf(k)<0)errors.push("“"+k+"” "+TX("was not recognised — use the schema names (character, interface, rules, app…).","پہچانا نہیں گیا — اسکیما والے نام استعمال کریں (character, interface, rules, app…)۔"));});
  if(errors.length)return{ok:false,errors:errors,done:[]};
- if(!done.length)return{ok:false,errors:["JSON mein koi design change nahi mila — character, rules, interface, scene ya app mein kuch bhejo."],done:[]};
+ if(!done.length)return{ok:false,errors:[TX("No design change found in the JSON — send something in character, rules, interface, scene or app.","JSON میں کوئی ڈیزائن تبدیلی نہیں ملی — کردار، اصول، انٹرفیس، منظر یا ایپ میں کچھ بھیجیں۔")],done:[]};
  snapshot();S=next;selHud=S.hud.length?S.hud[0].id:null;selEl=null;
  syncCharInputs();syncRuleInputs();$("theme").value=S.theme;$("ground").value=S.ground;$("gTitle").value=S.gameTitle;
  if($("soundTgl"))$("soundTgl").checked=!!S.sound;
  renderRules();setMode(S.mode||"game");syncHudEdit();paintChar();paintScene();
- showChanges(done.map(function(d){return "🔗 Apnay AI se: "+d;}));
+ showChanges(done.map(function(d){return TX("🔗 From your AI: ","🔗 آپ کے AI سے: ")+d;}));
  return{ok:true,errors:[],done:done};
 }
 $("importAI").onclick=function(){
  var res=importAIDesign($("aiJson").value),box=$("aiErrors");
  if(!res.ok){
-  box.style.display="";box.innerHTML="<b>⚠️ AI JSON mein ye galtiyan hain — design bilkul nahi badla:</b><ul style='margin:6px 0 0;padding-left:20px'>"+
+  box.style.display="";box.innerHTML="<b>"+TX("⚠️ These mistakes are in the AI JSON — your design was not changed at all:","⚠️ AI JSON میں یہ غلطیاں ہیں — آپ کا ڈیزائن بالکل نہیں بدلا:")+"</b><ul style='margin:6px 0 0;padding-left:20px'>"+
    res.errors.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+
-   "</ul><p style='margin:8px 0 0'>Ye list apnay AI ko wapas bhejo aur kaho: “in galtiyon ko theek karke sirf JSON do”.</p>";
-  status("⚠️ Import ruk gaya — "+res.errors.length+" galtiyan neeche hain. Aapka maujooda design safe hai.");
+   "</ul><p style='margin:8px 0 0'>"+TX("Send this list back to your AI and say: “Fix these mistakes and give JSON only”.","یہ فہرست اپنے AI کو واپس بھیجیں اور کہیں: “ان غلطیوں کو ٹھیک کر کے صرف JSON دو”۔")+"</p>";
+  status(TX("⚠️ Import stopped — ","⚠️ درآمد رک گئی — ")+res.errors.length+TX(" mistakes are listed below. Your current design is safe."," غلطیاں نیچے ہیں۔ آپ کا موجودہ ڈیزائن محفوظ ہے۔"));
   return;
  }
  box.style.display="none";
- status("✅ Apnay AI ka design ban gaya — "+res.done.length+" hisay lag gaye. Ab khud edit karo, play-test karo, ya ↩ Undo karo.");
+ status(TX("✅ Your AI design is built — ","✅ آپ کے AI کا ڈیزائن بن گیا — ")+res.done.length+TX(" parts applied. Now edit by hand, play-test, or press ↩ Undo."," حصے لگ گئے۔ اب خود بدلیں، کھیل کر دیکھیں، یا ↩ Undo دبائیں۔"));
 };
 
 /* ============ init ============ */
 syncCharInputs();syncRuleInputs();refreshCharList();renderRules();
 paintChar();paintScene();syncHudEdit();renderApp();
-try{if(localStorage.getItem("lang")==="ur")setLang(true);}catch(e){}
+try{var __q=new URLSearchParams(location.search).get("lang");
+ if(__q==="ur")setLang(true);else if(__q==="en")setLang(false);
+ else if(localStorage.getItem("lang")==="ur")setLang(true);
+ else if(localStorage.getItem("lang")==="en")setLang(false);
+ /* other 13 languages: labels EN+Urdu only on this page (stated on page); saved language is NOT overwritten */
+}catch(e){}
 $("playFrame").srcdoc=buildGameHTML();
 window.GADMS_DESIGNER={get state(){return S;},ask:askAI,buildGameHTML:buildGameHTML,buildAppHTML:buildAppHTML,
- setMode:setMode,applyProject:applyProject,importAIDesign:importAIDesign,exportDesignJSON:exportDesignJSON,aiPrompt:aiPrompt,version:"v43"};
+ setMode:setMode,applyProject:applyProject,importAIDesign:importAIDesign,exportDesignJSON:exportDesignJSON,aiPrompt:aiPrompt,version:"v44"};
+</script>
+<script src="/support.js?v=gadms44"></script>
+<script src="/branleash-hub.js?v=gadms44" defer></script>
+<script>/* Hub/Support labels follow EN/Urdu on this standalone page */
+window.__localizeFloat=function(){try{var ur=localStorage.getItem("lang")==="ur";
+ var bh=document.getElementById("bhBtn");if(bh)bh.textContent=ur?"⬢ بران لیش مرکز":"⬢ Branleash Hub";
+ var sb=document.querySelector(".sb-btn span:last-child");if(sb)sb.textContent=ur?"معاونت":"Support";
+}catch(e){}};
+(function(){var n=0;var t=setInterval(function(){window.__localizeFloat();if(++n>8)clearInterval(t);},400);})();
 </script>
 </body></html>
