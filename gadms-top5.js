@@ -541,7 +541,12 @@
       ["Price / pay", /price|expensive|pay|money|coins/i, "Price ladder test; first offer after first win."]];
     function run() {
       var lines = val("t5Fb").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-      if (!lines.length) { el("t5FbOut").innerHTML = "<p>Paste at least one comment, then analyze.</p>"; return; }
+      var sample = false;
+      if (!lines.length) {
+        sample = true;
+        lines = ["Too hard on level 3", "Love the graphics!", "Ads too often", "Crashes on my phone"];
+        el("t5Fb").value = lines.join("\n");
+      }
       var pos = lines.filter(function (l) { return /love|fun|great|awesome|best|good|maz/i.test(l); }).length;
       var neg = lines.filter(function (l) { return /hard|crash|bug|hate|bad|worst|ads|stuck/i.test(l); }).length;
       var found = THEMES.map(function (th) {
@@ -551,7 +556,7 @@
         "<table><tr><th>Theme</th><th>Mentions</th><th>Fix</th></tr>" +
         (found.length ? found.map(function (f) { return "<tr><td>" + esc(f.name) + "</td><td>" + f.count + "</td><td>" + esc(f.fix) + "</td></tr>"; }).join("")
           : "<tr><td colspan='3'>No known theme matched — read them once yourself, then re-run.</td></tr>") + "</table>";
-      last = "# Feedback Fix List\n\nComments: " + lines.length + " · Positive: " + pos + " · Negative: " + neg + "\n\n" +
+      last = "# Feedback Fix List" + (sample ? " (sample comments — paste your real feedback and re-run)" : "") + "\n\nComments: " + lines.length + " · Positive: " + pos + " · Negative: " + neg + "\n\n" +
         found.map(function (f, i) { return (i + 1) + ". **" + f.name + "** (" + f.count + ") — " + f.fix; }).join("\n") + "\n";
     }
     el("t5FbBtn").addEventListener("click", run);

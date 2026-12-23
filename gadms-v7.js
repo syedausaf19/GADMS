@@ -210,7 +210,7 @@
     function shareText() { return "🎮 Play " + val("shipName") + " — my new " + val("shipGenre") + " game made with GADMS by Branleash! Beat my best score 🏆"; }
     el("shipShare").onclick = function () {
       var t = shareText();
-      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
       el("shipWa").href = "https://wa.me/?text=" + encodeURIComponent(t);
       say("shipGameMsg", "📋 Share text ready: " + esc(t));
     };

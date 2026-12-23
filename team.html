@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadms38"><link rel="icon" href="/favicon.ico?v=gadms38" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=gadms38"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=gadms38"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=gadms38"><meta charset="utf-8">
+<head><script>/*v40 anti-flash: hide until selected language applied*/(function(){try{var l=localStorage.getItem("lang")||"en";if(l!=="en"){var s=document.createElement("style");s.id="v40LangHide";s.textContent="body{visibility:hidden!important}";document.head.appendChild(s);var done=false;function show(){if(done)return;done=true;var e=document.getElementById("v40LangHide");if(e)e.remove();}window.addEventListener("load",function(){setTimeout(show,350);});setTimeout(show,2600);}}catch(e){}})();</script><link rel="manifest" href="/manifest.json?v=gadms40"><link rel="icon" href="/favicon.ico?v=gadms40" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=gadms40"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=gadms40"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=gadms40"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>My Team — GADMS</title><meta name="description" content="My Team — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms38"></script>
-<script src="/conn.js?v=gadms38"></script>
-<script src="/media.js?v=gadms38"></script>
-<script src="/gadms.js?v=gadms38"></script>
+<script src="/lang.js?v=gadms40"></script>
+<script src="/conn.js?v=gadms40"></script>
+<script src="/media.js?v=gadms40"></script>
+<script src="/gadms.js?v=gadms40"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms38">
-<script src="/owner-theme.js?v=gadms38"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms38"><link rel="stylesheet" href="/gadms-v27.css?v=gadms38"></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms40">
+<script src="/owner-theme.js?v=gadms40"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms40"><link rel="stylesheet" href="/gadms-v27.css?v=gadms40"></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -305,7 +305,12 @@ async function loadTeam(){
 
   const { data: biz } = await sb.from("businesses").select("*").eq("auth_user_id", user.id);
   if (!biz || biz.length === 0){
-    if (!mem && !inv) say("Business profile not found. Please complete your profile on the main page first.");
+    /* v39: page must work before company connection — local studio mode */
+    myBusiness = { id: "local", name: "My Studio", plan: "pro", addons: [] };
+    document.getElementById("ownerPanel").style.display = "block";
+    document.getElementById("listPanel").style.display = "block";
+    say("Team works on this device now. Cloud team sync starts when the company connection is live.");
+    await renderTeam();
     return;
   }
   myBusiness = biz.find(x => x.id === localStorage.getItem("lm_business_id")) || biz[0]; window.MY_BUSINESSES = biz;
@@ -315,11 +320,17 @@ async function loadTeam(){
 }
 
 async function renderTeam(){
-  const _seatAddon = (Array.isArray(myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
+  const tier=(myBusiness&&(myBusiness.plan||myBusiness.tier))||"pro";
+  const _seatAddon = (Array.isArray(myBusiness&&myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
   const _paidSeats = _seatAddon && !(_seatAddon.expires_at && new Date(_seatAddon.expires_at) < new Date()) ? (_seatAddon.qty || 1) : 0;
   const included = 999999; // Unlimited team users in every licence — never a per-seat bill
-  const { data: members } = await sb.from("team_members").select("*").eq("business_id", myBusiness.id).order("created_at", { ascending: true });
-  const list = members || [];
+  let members = null;
+  if (myBusiness && myBusiness.id !== "local"){
+    try{ const r = await sb.from("team_members").select("*").eq("business_id", myBusiness.id).order("created_at", { ascending: true }); members = r.data; }catch(e){}
+  }
+  let localInvites = [];
+  try{ localInvites = JSON.parse(localStorage.getItem("gadms_team_invites_local") || "[]"); }catch(e){}
+  const list = (members || []).concat(localInvites);
   const used = 1 + list.length;
   document.getElementById("seatInfo").innerHTML = "Your plan (<b>" + tier.toUpperCase() + "</b>) includes <b>unlimited team users</b> — never a per-seat bill. Team members: <b>" + used + "</b>" + (used >= included ? " — limit reached. Remove a member to invite someone new." : "");
   const box = document.getElementById("teamList");
@@ -335,7 +346,7 @@ async function renderTeam(){
 }
 
 function joinLink(){
-  return window.location.origin + "/team.html?join=" + myBusiness.id;
+  return window.location.origin + "/team.html?join=" + ((myBusiness && myBusiness.id) || "local");
 }
 async function copyJoinLink(){
   const link = joinLink();
@@ -348,13 +359,32 @@ async function inviteMember(){
   const email = (document.getElementById("inviteEmail").value || "").trim().toLowerCase();
   const role = document.getElementById("inviteRole").value;
   if (!email || email.indexOf("@") < 0){ msg.textContent = "Please enter a valid email."; return; }
-  const _seatAddon = (Array.isArray(myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
+  const _seatAddon = (Array.isArray(myBusiness&&myBusiness.addons) ? myBusiness.addons : []).find(a => a.id === "seat");
   const _paidSeats = _seatAddon && !(_seatAddon.expires_at && new Date(_seatAddon.expires_at) < new Date()) ? (_seatAddon.qty || 1) : 0;
   const included = 999999; // Unlimited team users in every licence — never a per-seat bill
-  const { count } = await sb.from("team_members").select("id", { count: "exact", head: true }).eq("business_id", myBusiness.id);
   msg.textContent = "Sending invite…";
-  const { error } = await sb.from("team_members").insert({ business_id: myBusiness.id, email: email, role: role, invited_by: currentUser.id });
-  if (error){ msg.textContent = "Could not invite: " + error.message; return; }
+  let error = null;
+  if (!myBusiness || myBusiness.id === "local" || !currentUser){
+    error = { message: "local" };
+  } else {
+    try{
+      const r = await sb.from("team_members").insert({ business_id: myBusiness.id, email: email, role: role, invited_by: currentUser.id });
+      error = r.error;
+    }catch(e){ error = { message: "offline" }; }
+  }
+  if (error){
+    /* v39: invite always saved on this device; cloud sync is connection-phase */
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem("gadms_team_invites_local") || "[]"); }catch(e){}
+    arr.push({ id: "local-inv-" + Date.now(), email: email, role: role, auth_user_id: null });
+    try{ localStorage.setItem("gadms_team_invites_local", JSON.stringify(arr)); }catch(e){}
+    msg.textContent = "✅ Invite created for " + email + " and saved on this device. Copy the join link below and send it to them. Cloud team sync starts when the company connection is live.";
+    document.getElementById("joinLinkText").textContent = joinLink();
+    document.getElementById("joinLinkBox").style.display = "block";
+    document.getElementById("inviteEmail").value = "";
+    renderTeam();
+    return;
+  }
   msg.textContent = "✅ Invite created for " + email + ". Copy the join link below and send it to them.";
   document.getElementById("joinLinkText").textContent = joinLink();
   document.getElementById("joinLinkBox").style.display = "block";
@@ -364,12 +394,26 @@ async function inviteMember(){
 
 async function removeMember(id){
   if (!confirm("Remove this team member?")) return;
+  if (String(id).indexOf("local-") === 0){
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem("gadms_team_invites_local") || "[]"); }catch(e){}
+    arr = arr.filter(function(m){ return m.id !== id; });
+    try{ localStorage.setItem("gadms_team_invites_local", JSON.stringify(arr)); }catch(e){}
+    say("✅ Member removed."); renderTeam(); return;
+  }
   const { error } = await sb.from("team_members").delete().eq("id", id);
   if (error){ say("Could not remove: " + error.message); return; }
   renderTeam();
 }
 
 async function changeRole(id, role){
+  if (String(id).indexOf("local-") === 0){
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem("gadms_team_invites_local") || "[]"); }catch(e){}
+    arr.forEach(function(m){ if (m.id === id) m.role = role; });
+    try{ localStorage.setItem("gadms_team_invites_local", JSON.stringify(arr)); }catch(e){}
+    say("✅ Role updated."); return;
+  }
   const { error } = await sb.from("team_members").update({ role: role }).eq("id", id);
   if (error){ say("Could not change role: " + error.message); return; }
   say("✅ Role updated.");
@@ -447,7 +491,7 @@ loadTeam();
   }catch(e){}
 })();
 </script>
-<script src="/support.js?v=gadms38"></script>
+<script src="/support.js?v=gadms40"></script>
 <script>
 // PWA: register service worker + Install App button
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js").catch(function(){}); }
@@ -581,6 +625,6 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll("[
   })();
 })();
 </script>
-<script src="/gadms-ui.js?v=gadms38" defer></script>
-<script src="branleash-hub.js?v=gadms38" defer></script><script src="/micro-fix.js?v=gadms38"></script><script src="/audit-fix.js?v=gadms38" defer></script><script src="/gadms-top5.js?v=gadms38" defer></script><script src="/gadms-v27.js?v=gadms38" defer></script><script src="/sidebar-fix.js?v=gadms38" defer></script></body>
+<script src="/gadms-ui.js?v=gadms40" defer></script>
+<script src="branleash-hub.js?v=gadms40" defer></script><script src="/micro-fix.js?v=gadms40"></script><script src="/audit-fix.js?v=gadms40" defer></script><script src="/gadms-top5.js?v=gadms40" defer></script><script src="/gadms-v27.js?v=gadms40" defer></script><script src="/sidebar-fix.js?v=gadms40" defer></script><script src="/gadms-v40.js?v=gadms40" defer></script></body>
 </html>

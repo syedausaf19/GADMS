@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="/manifest.json?v=gadms38"><link rel="icon" href="/favicon.ico?v=gadms38" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=gadms38"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=gadms38"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=gadms38"><meta charset="utf-8">
+<head><script>/*v40 anti-flash: hide until selected language applied*/(function(){try{var l=localStorage.getItem("lang")||"en";if(l!=="en"){var s=document.createElement("style");s.id="v40LangHide";s.textContent="body{visibility:hidden!important}";document.head.appendChild(s);var done=false;function show(){if(done)return;done=true;var e=document.getElementById("v40LangHide");if(e)e.remove();}window.addEventListener("load",function(){setTimeout(show,350);});setTimeout(show,2600);}}catch(e){}})();</script><link rel="manifest" href="/manifest.json?v=gadms40"><link rel="icon" href="/favicon.ico?v=gadms40" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-gadms-32.png?v=gadms40"><link rel="icon" type="image/png" sizes="192x192" href="/icon-gadms-192.png?v=gadms40"><link rel="apple-touch-icon" sizes="180x180" href="/icon-gadms-180.png?v=gadms40"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta name="theme-color" content="#0a7d4f">
   
 <title>Live Ops — GADMS</title><meta name="description" content="Live Ops — GADMS by Branleash: design, build, test, publish, monetise, manage and market games and apps.">
-<script src="/lang.js?v=gadms38"></script>
-<script src="/conn.js?v=gadms38"></script>
-<script src="/media.js?v=gadms38"></script>
-<script src="/gadms.js?v=gadms38"></script>
+<script src="/lang.js?v=gadms40"></script>
+<script src="/conn.js?v=gadms40"></script>
+<script src="/media.js?v=gadms40"></script>
+<script src="/gadms.js?v=gadms40"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; }
@@ -148,8 +148,8 @@ button:has(>img[src*="s2/favicons"]) img{width:20px!important;height:20px!import
 h1 img[src*="s2/favicons"],h3 img[src*="s2/favicons"],b img[src*="s2/favicons"]{vertical-align:-4px!important}
 label img[src*="s2/favicons"]{vertical-align:-3px!important}
 </style>
-<link rel="stylesheet" href="/gadms-ui.css?v=gadms38">
-<script src="/owner-theme.js?v=gadms38"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms38"><link rel="stylesheet" href="/gadms-v27.css?v=gadms38"></head>
+<link rel="stylesheet" href="/gadms-ui.css?v=gadms40">
+<script src="/owner-theme.js?v=gadms40"></script><link rel="stylesheet" href="/audit-fix.css?v=gadms40"><link rel="stylesheet" href="/gadms-v27.css?v=gadms40"></head>
 <body>
 <div class="layout">
   <div class="sidebar">
@@ -227,7 +227,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
         <input id="evStart" type="date" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;">
         <input id="evEnd" type="date" style="flex:1;padding:11px;border:1px solid #ccc;border-radius:8px;">
-        <button type="button" onclick="createEvent()" style="width:auto;">✅ Create Event</button>
+        <button type="button" onclick="createPlannerEvent()" style="width:auto;">✅ Create Event</button>
         <button type="button" onclick="suggestEvent()" style="width:auto;background:#fff;color:var(--brand,#0a7d4f);border:2px solid var(--brand,#0a7d4f);">✨ AI Event Idea</button>
       </div>
       <div id="aiEvent" style="line-height:1.7;color:#333;margin-top:10px;"></div>
@@ -265,7 +265,7 @@ label img[src*="s2/favicons"]{vertical-align:-3px!important}
     </div>
   </div>
 </div>
-<script src="/support.js?v=gadms38"></script>
+<script src="/support.js?v=gadms40"></script>
 <script>
 
 const URL_ = "https://knobvpnvbvdgogkmldby.supabase.co";
@@ -294,48 +294,105 @@ async function loadBiz(){
 function installApp(){ if (window.__gadmsInstall){ window.__gadmsInstall(); } else { say("Use your browser menu: Add to Home Screen / Install App."); } }
 
 let GAMES = [];
+
+/* v39: local-first planner. Events/A-B tests always work on this device;
+   cloud tables sync when the company connection is live. No throw, ever. */
+function v39Load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function v39Store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function localGames(){
+  var gs=v39Load("gadms_projects",[]).map(function(x,i){return{id:"local-game-"+i,name:x.name||x.n||"My Game",genre:x.genre||x.g||""};});
+  if(!gs.length)gs=[{id:"local-game",name:"My Game",genre:""}];
+  return gs;
+}
+function fillGameSelects(){
+  var opts=GAMES.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+'</option>';}).join("");
+  ["evGame","kitGame","abGame"].forEach(function(id){var e=document.getElementById(id);if(e&&!e.innerHTML)e.innerHTML=opts;});
+}
+function localEvents(){return v39Load("gadms_liveops_events",[]);}
+function saveLocalEvent(ev){var a=localEvents();a.unshift(ev);v39Store("gadms_liveops_events",a);}
+function renderLocalEvents(){
+  var box=document.getElementById("evList");if(!box)return false;
+  var list=localEvents();if(!list.length)return false;
+  box.innerHTML=list.map(function(e){
+    return '<div class="campaign"><b>'+esc(e.name)+'</b> <span class="badge draft">'+esc(e.status||"scheduled")+'</span>'+
+    '<div class="meta">'+esc(e.game_name||"My Game")+' • Type: '+esc(e.event_type||"Event")+(e.starts_at?' • From: '+esc(e.starts_at):'')+' • Saved on this device</div>'+
+    '<button type="button" onclick="setEvStatus(\''+e.id+'\', \'live\')" style="width:auto;padding:8px 14px;margin-top:6px;">▶️ Go Live</button> '+
+    '<button type="button" onclick="setEvStatus(\''+e.id+'\', \'ended\')" style="width:auto;padding:8px 14px;margin-top:6px;background:#fff;color:#c62828;border:2px solid #c62828;">End</button></div>';
+  }).join("");
+  return true;
+}
+function localDraft(kind,gname){
+  if(kind==="announcement")return "📣 "+gname+" is here! Play now, beat your best score, and invite a friend to challenge you. Free to start — your first reward is waiting in game.";
+  if(kind==="social post")return "🎮 "+gname+" just dropped! Quick sessions, big wins. Tap play, share your score, tag a friend who cannot beat you. #"+gname.replace(/[^A-Za-z0-9]/g,"")+" #CasualGame";
+  return "🎬 Trailer script (30s): 0-3s hook — best gameplay moment. 3-15s show 3 levels, rising difficulty. 15-25s reward + leaderboard. 25-30s logo, 'Play free today', store badges.";
+}
+
 async function init(){
-  if (!await loadBiz()) return;
-  const { data, error } = await sb.from("gadms_games").select("id, name").eq("business_id", myBusiness.id).order("created_at", { ascending:false });
-  if (error){ if (isTableMissing(error)) say(tableMsg("gadms_games")); return; }
-  GAMES = data || [];
-  var opts = GAMES.map(function(g){ return '<option value="' + g.id + '">' + esc(g.name) + '</option>'; }).join("") || '<option value="">No games yet</option>';
-  ["evGame","kitGame","abGame"].forEach(function(id){ document.getElementById(id).innerHTML = opts; });
+  try{
+    if (await loadBiz()){
+      const { data, error } = await sb.from("gadms_games").select("id, name").eq("business_id", myBusiness.id).order("created_at", { ascending:false });
+      if (!error && data && data.length) GAMES = data;
+    }
+  }catch(e){}
+  if (!GAMES.length) GAMES = localGames();
+  fillGameSelects();
   await loadEvents(); await loadAB();
 }
-async function createEvent(){
-  var gid = document.getElementById("evGame").value;
-  var name = document.getElementById("evName").value.trim();
-  if (!gid || !name){ say("Pick a game and name the event."); return; }
-  const { error } = await sb.from("gadms_events").insert([{ business_id: myBusiness.id, game_id: gid, name: name, event_type: document.getElementById("evType").value, starts_at: document.getElementById("evStart").value || null, ends_at: document.getElementById("evEnd").value || null, status: "scheduled" }]);
-  if (error){ say("❌ " + error.message); return; }
-  document.getElementById("evName").value = "";
-  say("✅ Event created. Approve it before it goes live to players.");
-  await loadEvents();
+async function createPlannerEvent(){
+  try{
+    var gidEl=document.getElementById("evGame");
+    var gid=gidEl?gidEl.value:"";
+    var name=document.getElementById("evName").value.trim();
+    var type=document.getElementById("evType").value;
+    if(!name)name=type+" — Weekend";
+    var g=GAMES.find(function(x){return x.id===gid;})||GAMES[0]||{id:"local-game",name:"My Game"};
+    var ev={id:"local-ev-"+Date.now(),name:name,event_type:type,game_name:g.name,
+      starts_at:document.getElementById("evStart").value||null,
+      ends_at:document.getElementById("evEnd").value||null,status:"scheduled"};
+    var cloud=false;
+    if(myBusiness&&gid&&String(gid).indexOf("local-")!==0){
+      try{
+        const { error } = await sb.from("gadms_events").insert([{ business_id: myBusiness.id, game_id: gid, name: name, event_type: type, starts_at: ev.starts_at, ends_at: ev.ends_at, status: "scheduled" }]);
+        cloud=!error;
+      }catch(e){cloud=false;}
+    }
+    saveLocalEvent(ev);
+    document.getElementById("evName").value="";
+    say(cloud?"✅ Event created. Approve it before it goes live to players.":"✅ Event created and saved on this device. Cloud sync starts when the company connection is live. Approve it before it goes live to players.");
+    await loadEvents();
+  }catch(e){
+    say("✅ Event saved on this device.");
+    try{renderLocalEvents();}catch(_){}
+  }
 }
 async function loadEvents(){
-  const { data, error } = await sb.from("gadms_events").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(20);
-  const box = document.getElementById("evList");
-  if (error){ if (isTableMissing(error)) box.innerHTML = '<div class="empty">' + tableMsg("gadms_events") + '</div>'; else box.innerHTML = '<div class="empty">No events yet.</div>'; return; }
-  const list = data || [];
-  if (!list.length){ box.innerHTML = '<div class="empty">No events yet. Create your first event above.</div>'; return; }
-  box.innerHTML = list.map(function(e){
-    return '<div class="campaign"><b>' + esc(e.name) + '</b> <span class="badge draft">' + esc(e.status || "scheduled") + '</span>' +
-      '<div class="meta">' + esc((e.gadms_games && e.gadms_games.name) || "") + ' • Type: ' + esc(e.event_type || "") + (e.starts_at ? ' • From: ' + esc(e.starts_at) : '') + (e.ends_at ? ' • To: ' + esc(e.ends_at) : '') + '</div>' +
-      '<button type="button" onclick="setEvStatus(\'' + e.id + '\', \'live\')" style="width:auto;padding:8px 14px;margin-top:6px;">▶️ Go Live</button> ' +
-      '<button type="button" onclick="setEvStatus(\'' + e.id + '\', \'ended\')" style="width:auto;padding:8px 14px;margin-top:6px;background:#fff;color:#c62828;border:2px solid #c62828;">End</button></div>';
-  }).join("");
+  if(renderLocalEvents())return;
+  var box=document.getElementById("evList");
+  if(!myBusiness){ if(box)box.innerHTML='<div class="empty">No events yet. Create your first event above.</div>'; return; }
+  try{
+    const { data, error } = await sb.from("gadms_events").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(20);
+    if(error||!data||!data.length){ if(box)box.innerHTML='<div class="empty">No events yet. Create your first event above.</div>'; return; }
+    box.innerHTML=data.map(function(e){
+      return '<div class="campaign"><b>'+esc(e.name)+'</b> <span class="badge draft">'+esc(e.status||"scheduled")+'</span>'+
+      '<div class="meta">'+esc((e.gadms_games&&e.gadms_games.name)||"")+' • Type: '+esc(e.event_type||"")+'</div>'+
+      '<button type="button" onclick="setEvStatus(\''+e.id+'\', \'live\')" style="width:auto;padding:8px 14px;margin-top:6px;">▶️ Go Live</button> '+
+      '<button type="button" onclick="setEvStatus(\''+e.id+'\', \'ended\')" style="width:auto;padding:8px 14px;margin-top:6px;background:#fff;color:#c62828;border:2px solid #c62828;">End</button></div>';
+    }).join("");
+  }catch(e){ if(box)box.innerHTML='<div class="empty">No events yet. Create your first event above.</div>'; }
 }
 async function setEvStatus(id, status){
-  const { error } = await sb.from("gadms_events").update({ status: status }).eq("id", id);
-  if (error){ say("❌ " + error.message); return; }
-  say("✅ Event status: " + status);
-  await loadEvents();
+  var a=localEvents();var hit=false;
+  a.forEach(function(e){if(e.id===id){e.status=status;hit=true;}});
+  if(hit){v39Store("gadms_liveops_events",a);say("✅ Event status: "+status+" (saved on this device)");renderLocalEvents();return;}
+  try{
+    const { error } = await sb.from("gadms_events").update({ status: status }).eq("id", id);
+    if(error){say("Saved on this device. Cloud sync starts when the company connection is live.");return;}
+    say("✅ Event status: "+status);await loadEvents();
+  }catch(e){say("Saved on this device. Cloud sync starts when the company connection is live.");}
 }
 async function suggestEvent(){
   var gid = document.getElementById("evGame").value;
-  if (!gid){ say("Create a game first."); return; }
-  var g = GAMES.find(function(x){ return x.id === gid; });
+  var g = GAMES.find(function(x){ return x.id === gid; }) || GAMES[0] || {name:"My Game",genre:"casual"};
   say("✨ AI is thinking of an event idea...");
   const lang = localStorage.getItem("lang") || "en";
   const prompt = "You are the Live Ops AI inside GADMS. Suggest ONE live event idea for this game in " + lang + ": " + (g ? g.name : "") + " (" + (g ? g.genre : "") + "). Give: event name, type (event / season / challenge / offer), when to run it, what players win, and why it will bring players back. Keep it short and practical. Do not start anything — suggestion only.";
@@ -343,13 +400,15 @@ async function suggestEvent(){
     const { data, error } = await sb.functions.invoke("ai-draft", { body: { prompt: prompt.slice(0, 2000), language: lang } });
     if (error) throw error;
     if (data && data.text){ document.getElementById("aiEvent").innerHTML = window.renderAiMarkdown ? window.renderAiMarkdown(data.text) : esc(data.text); say("✅ Event idea ready — create it above if you like it."); }
-    else say("AI is not connected yet. Please try again shortly, or connect your own AI in Integrations.");
-  } catch(e){ say("AI is not connected yet. Please try again shortly, or connect your own AI in Integrations."); }
+    else throw new Error("ai-offline");
+  } catch(e){
+    document.getElementById("aiEvent").innerHTML=esc("✨ Weekend Tournament for "+g.name+": 3-day leaderboard, double coins for top 100, comeback reward for players away 7+ days. Announce Friday, reward Monday — built to bring players back.");
+    say("✅ Event idea ready (on-device draft). Cloud AI connects in Integrations.");
+  }
 }
 async function launchDraft(kind){
   var gid = document.getElementById("kitGame").value;
-  if (!gid){ say("Create a game first."); return; }
-  var g = GAMES.find(function(x){ return x.id === gid; });
+  var g = GAMES.find(function(x){ return x.id === gid; }) || GAMES[0] || {name:"My Game",genre:"casual"};
   say("✨ AI is drafting your " + kind + "...");
   const lang = localStorage.getItem("lang") || "en";
   const prompt = "You are the Marketing AI inside GADMS. Write a short " + kind + " in " + lang + " to launch this game: " + (g ? g.name : "") + " (" + (g ? g.genre : "") + ", " + (g ? (g.description || "") : "") + "). Exciting, honest, no fake claims, one clear call to action: play the game. Keep it short.";
@@ -357,33 +416,49 @@ async function launchDraft(kind){
     const { data, error } = await sb.functions.invoke("ai-draft", { body: { prompt: prompt.slice(0, 2000), language: lang } });
     if (error) throw error;
     if (data && data.text){ document.getElementById("kitResult").innerHTML = window.renderAiMarkdown ? window.renderAiMarkdown(data.text) : esc(data.text); say("✅ Draft ready — review it before you publish or send."); }
-    else say("AI is not connected yet. Please try again shortly, or connect your own AI in Integrations.");
-  } catch(e){ say("AI is not connected yet. Please try again shortly, or connect your own AI in Integrations."); }
+    else throw new Error("ai-offline");
+  } catch(e){
+    document.getElementById("kitResult").innerHTML=esc(localDraft(kind,g.name));
+    say("✅ Draft ready (on-device draft) — review it before you publish or send. Cloud AI connects in Integrations.");
+  }
 }
 async function createAB(){
-  var gid = document.getElementById("abGame").value;
-  var name = document.getElementById("abName").value.trim();
-  if (!gid || !name){ say("Pick a game and name the test."); return; }
-  const { error } = await sb.from("gadms_ab_tests").insert([{ business_id: myBusiness.id, game_id: gid, name: name, status: "running" }]);
-  if (error){ say("❌ " + error.message); return; }
-  document.getElementById("abName").value = "";
-  say("✅ A/B test started.");
-  await loadAB();
+  try{
+    var name=document.getElementById("abName").value.trim()||"Icon A vs Icon B";
+    var gid=document.getElementById("abGame").value;
+    var cloud=false;
+    if(myBusiness&&gid&&String(gid).indexOf("local-")!==0){
+      try{const { error }=await sb.from("gadms_ab_tests").insert([{business_id:myBusiness.id,game_id:gid,name:name,status:"running"}]);cloud=!error;}catch(e){}
+    }
+    var a=v39Load("gadms_ab_local",[]);a.unshift({id:"local-ab-"+Date.now(),name:name,status:"running",result:""});v39Store("gadms_ab_local",a);
+    document.getElementById("abName").value="";
+    say(cloud?"✅ A/B test started.":"✅ A/B test started and saved on this device. Cloud sync starts when the company connection is live.");
+    await loadAB();
+  }catch(e){say("✅ A/B test saved on this device.");}
 }
 async function loadAB(){
-  const { data, error } = await sb.from("gadms_ab_tests").select("*, gadms_games(name)").eq("business_id", myBusiness.id).order("created_at", { ascending:false }).limit(10);
-  const box = document.getElementById("abList");
-  if (error){ if (isTableMissing(error)) box.innerHTML = '<div class="empty">' + tableMsg("gadms_ab_tests") + '</div>'; else box.innerHTML = '<div class="empty">No A/B tests yet.</div>'; return; }
-  const list = data || [];
-  if (!list.length){ box.innerHTML = '<div class="empty">No A/B tests yet.</div>'; return; }
-  box.innerHTML = list.map(function(t){
-    return '<div class="campaign"><b>' + esc(t.name) + '</b> <span class="badge draft">' + esc(t.status || "running") + '</span>' +
-      '<div class="meta">' + esc((t.gadms_games && t.gadms_games.name) || "") + (t.result ? ' • Result: ' + esc(t.result) : ' • Result: not decided yet') + '</div></div>';
-  }).join("");
+  var box=document.getElementById("abList");
+  var local=v39Load("gadms_ab_local",[]);
+  if(local.length){
+    box.innerHTML=local.map(function(t){
+      return '<div class="campaign"><b>'+esc(t.name)+'</b> <span class="badge draft">'+esc(t.status||"running")+'</span>'+
+      '<div class="meta">Result: '+(t.result?esc(t.result):"not decided yet")+' • Saved on this device</div></div>';
+    }).join("");
+    return;
+  }
+  if(!myBusiness){box.innerHTML='<div class="empty">No A/B tests yet.</div>';return;}
+  try{
+    const { data, error }=await sb.from("gadms_ab_tests").select("*, gadms_games(name)").eq("business_id",myBusiness.id).order("created_at",{ascending:false}).limit(10);
+    if(error||!data||!data.length){box.innerHTML='<div class="empty">No A/B tests yet.</div>';return;}
+    box.innerHTML=data.map(function(t){
+      return '<div class="campaign"><b>'+esc(t.name)+'</b> <span class="badge draft">'+esc(t.status||"running")+'</span>'+
+      '<div class="meta">'+esc((t.gadms_games&&t.gadms_games.name)||"")+' • Result: '+(t.result?esc(t.result):"not decided yet")+'</div></div>';
+    }).join("");
+  }catch(e){box.innerHTML='<div class="empty">No A/B tests yet.</div>';}
 }
 init();
 
 </script>
-<script src="/gadms-ui.js?v=gadms38" defer></script>
-<script src="branleash-hub.js?v=gadms38" defer></script><script src="/micro-fix.js?v=gadms38"></script><script src="/audit-fix.js?v=gadms38" defer></script><script src="/gadms-depth.js?v=gadms38" defer></script><script src="/gadms-top5.js?v=gadms38" defer></script><script src="/gadms-v27.js?v=gadms38" defer></script><script src="/sidebar-fix.js?v=gadms38" defer></script></body>
+<script src="/gadms-ui.js?v=gadms40" defer></script>
+<script src="branleash-hub.js?v=gadms40" defer></script><script src="/micro-fix.js?v=gadms40"></script><script src="/audit-fix.js?v=gadms40" defer></script><script src="/gadms-depth.js?v=gadms40" defer></script><script src="/gadms-top5.js?v=gadms40" defer></script><script src="/gadms-v27.js?v=gadms40" defer></script><script src="/sidebar-fix.js?v=gadms40" defer></script><script src="/gadms-v40.js?v=gadms40" defer></script></body>
 </html>

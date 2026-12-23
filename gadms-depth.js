@@ -98,7 +98,7 @@
     }
     el("lbShare").addEventListener("click", function () {
       var t = shareText();
-      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
       el("lbMsg").textContent = "Share text ready: " + t;
     });
     el("lbWa").addEventListener("click", function () { this.href = "https://wa.me/?text=" + encodeURIComponent(shareText()); });
