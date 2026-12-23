@@ -1,4 +1,4 @@
-/* GADMS v31 screen-audit fix — loaded on every page (sidebar-fix after it).
+/* GADMS v41 screen-audit fix — loaded on every page (sidebar-fix after it).
    Urdu supplement (real strings, Nastaliq/RTL, bidi-safe), stray-envelope
    removal, one distinct SVG icon set, Branleash Hub root links, hamburger,
    duplicate-heading removal, >=4.5:1 contrast guard, honest pricing note. */

@@ -1162,7 +1162,7 @@
   else init();
 })();
 
-/* GADMS v36 Depth Studio — real usable builders (browser only).
+/* GADMS v41 Depth Studio — real usable builders (browser only).
    Physics platformer + multi-level export, app screens/data builder,
    character stat lab, graphics scene maker, economy/cohort simulator,
    release gate. Store/cloud/ads/IAP stay Coming Soon. */
