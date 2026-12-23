@@ -1,4 +1,4 @@
-/* GADMS v41 — functional + Ask AI execution layer (loads LAST on every page).
+/* GADMS v42 — functional + Ask AI execution layer (loads LAST on every page).
    v40 root fixes: Ask AI create game/app/character writes the exact shapes
    Projects/Characters/Planner read (v39 wrote {name} only, so created
    projects rendered as "undefined" cards and "create character" made a
@@ -321,7 +321,7 @@
     var name=projectName();
     var listing=load("gadms_listing",{});
     var txt=
-    "STORE SUBMISSION PACK — "+name+"\nGenerated on-device by GADMS v41. Review before submitting.\n\n"+
+    "STORE SUBMISSION PACK — "+name+"\nGenerated on-device by GADMS v42. Review before submitting.\n\n"+
     "== Google Play ==\nTitle (30 chars): "+name.slice(0,30)+"\nShort description (80 chars): "+(listing.short||("Play "+name+" — fun, fast, free to start.")).slice(0,80)+"\n"+
     "Full description:\n"+(listing.full||(name+" is a casual game made with GADMS. Easy to learn, hard to master. Play anywhere, save your progress, challenge friends."))+"\n"+
     "Category: Games · Tags: casual, offline, family\nGraphics needed: icon 512×512 PNG, feature graphic 1024×500, phone screenshots 1080×1920 (min 2)\n\n"+
@@ -344,7 +344,7 @@
     return "gadms-localisation-15.json";
   }
   function projectBundle(){
-    var bundle={exported_by:"GADMS v41",exported_at:new Date().toISOString(),note:"Your project, your ownership. No lock-in: this bundle + the playable HTML export are yours to keep and continue anywhere."};
+    var bundle={exported_by:"GADMS v42",exported_at:new Date().toISOString(),note:"Your project, your ownership. No lock-in: this bundle + the playable HTML export are yours to keep and continue anywhere."};
     try{
       for(var i=0;i<localStorage.length;i++){
         var k=localStorage.key(i);
@@ -706,5 +706,5 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
   else boot();
-  window.GADMS_V39={ask:handle,calc:calcFormula,version:"v40"};
+  window.GADMS_V39={ask:handle,calc:calcFormula,version:"v42"};
 })();
