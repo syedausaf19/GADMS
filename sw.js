@@ -1,9 +1,9 @@
-// GADMS service worker v48: versioned static assets (js/css with ?v=, images,
+// GADMS service worker v49: versioned static assets (js/css with ?v=, images,
 // fonts) cache-first so repeat browsing does not wait on the network; HTML and
 // everything else network-first with cache fallback. Old caches are deleted on
 // activate and open pages reload once so the new version is what the customer sees.
-const CACHE = "gadms-v48";
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/maker.html","/designer.html","/ai-build.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms48","/gadms-ui.js?v=gadms48","/gadms-v8.js?v=gadms48","/gadms.js?v=gadms48","/gadms-depth.js?v=gadms48","/gadms-top5.js?v=gadms48","/owner-theme.js?v=gadms48","/gadms-v7.js?v=gadms48","/lang.js?v=gadms48","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
+const CACHE = "gadms-v49";
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/","/index.html","/dashboard.html","/projects.html","/play.html","/maker.html","/designer.html","/ai-build.html","/apps.html","/builder.html","/publishing.html","/monetisation.html","/licence.html","/characters.html","/graphics.html","/collab.html","/gadms-ui.css?v=gadms49","/gadms-ui.js?v=gadms49","/gadms-v8.js?v=gadms49","/gadms.js?v=gadms49","/gadms-depth.js?v=gadms49","/gadms-top5.js?v=gadms49","/owner-theme.js?v=gadms49","/gadms-v7.js?v=gadms49","/lang.js?v=gadms49","/manifest.json","/icon-gadms-192.png","/icon-gadms-512.png","/favicon.ico"]).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => {
     const hadOld = keys.some((k) => k !== CACHE);

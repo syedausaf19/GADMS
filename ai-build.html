@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Build — Tell AI, Approve, Play — GADMS by Branleash</title>
 <meta name="description" content="Tell AI what game you imagine, see design samples, approve or ask for changes, then play. Or make everything yourself in Manual Studio — same project, both paths.">
-<link rel="manifest" href="/manifest.json?v=gadms48"><link rel="icon" href="/icon-gadms-32.png?v=gadms48">
+<link rel="manifest" href="/manifest.json?v=gadms49"><link rel="icon" href="/icon-gadms-32.png?v=gadms49">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -86,6 +86,11 @@ input[type=color]{width:56px;height:42px;border:0;background:none;cursor:pointer
 .winner h3{font-size:28px;margin:0 0 6px}
 .testline{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #e2efe6;line-height:1.45}
 .testline:last-child{border-bottom:0}
+.sandboxFrame{width:100%;height:520px;border:3px solid #17251d;border-radius:16px;background:#fff;display:block}
+.sandboxFrame.big{height:78vh}
+@media(max-width:700px){.sandboxFrame{height:460px}.sandboxFrame.big{height:72vh}}
+.buildBadge{display:inline-block;background:#0b2a4a;color:#fff;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;margin-bottom:8px}
+.draft.build{border-color:#0a7d4f;background:#eefaf2}
 footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 #photoPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
 /* Hub + Support: stacked with a clear gap, physical right in EN and RTL */
@@ -122,6 +127,9 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 <h2 style="margin-top:22px" data-en="My AI Drafts" data-ur="میرے AI ڈرافٹ">My AI Drafts</h2>
 <p class="sub" data-en="Drafts your own AI (Claude / ChatGPT) saved through Branleash open here in one click — no JSON paste." data-ur="آپ کے اپنے AI (Claude / ChatGPT) کے Branleash سے محفوظ ڈرافٹ یہاں ایک کلک میں کھلتے ہیں — کوئی JSON پیسٹ نہیں۔">Drafts your own AI (Claude / ChatGPT) saved through Branleash open here in one click — no JSON paste.</p>
 <div id="drafts"><div class="msg" id="draftMsg">Checking your drafts…</div></div>
+<h2 style="margin-top:22px" data-en="My saved games & apps" data-ur="میرے محفوظ گیم اور ایپس">My saved games & apps</h2>
+<p class="sub" data-en="Builds you approved and saved on this device. Open and play any time — no sign-in needed for these." data-ur="جو بلڈ آپ نے منظور کر کے اس ڈیوائس پر محفوظ کیے۔ جب چاہیں کھول کر کھیلیں — ان کے لیے سائن ان نہیں چاہیے۔">Builds you approved and saved on this device. Open and play any time — no sign-in needed for these.</p>
+<div id="savedBuilds"></div>
 </section>
 
 <section class="card" id="aiCard" hidden>
@@ -160,6 +168,27 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 <div class="tools" id="toolCards"></div>
 </section>
 
+
+<section class="card" id="buildCard" hidden>
+<span class="buildBadge" id="buildBadge">🤖 Your AI sent a game</span>
+<h2 id="buildTitle">Build</h2>
+<p class="sub" id="buildMeta"></p>
+<p id="buildDesign"></p>
+<p id="buildRules" class="note"></p>
+<p class="note" data-en="This runs in a locked box: it cannot reach your data, money or the internet. You only approve, ask for changes, play or export." data-ur="یہ بند ڈبے میں چلتا ہے: آپ کے ڈیٹا، پیسے یا انٹرنیٹ تک نہیں پہنچ سکتا۔ آپ صرف منظور کریں، تبدیلی کہیں، کھیلیں یا ڈاؤن لوڈ کریں۔">This runs in a locked box: it cannot reach your data, money or the internet. You only approve, ask for changes, play or export.</p>
+<iframe id="sandboxFrame" class="sandboxFrame" sandbox="allow-scripts" title="AI build sandbox"></iframe>
+<h2 style="margin-top:18px" data-en="Test report" data-ur="ٹیسٹ رپورٹ">Test report</h2>
+<div id="buildTest"><div class="testline">⏳ Testing…</div></div>
+<p class="note" id="buildStatus"></p>
+<div class="btns">
+<button class="gold" id="approveBuild" type="button" disabled data-en="✓ Approve — play" data-ur="✓ منظور — کھیلیں">✓ Approve — play</button>
+<button id="exportBuild" type="button" data-en="⬇ Export file" data-ur="⬇ فائل ڈاؤن لوڈ کریں">⬇ Export file</button>
+<button id="saveBuild" type="button" data-en="💾 Save to my games" data-ur="💾 میرے گیمز میں محفوظ کریں">💾 Save to my games</button>
+<button id="copyError" type="button" hidden data-en="📋 Copy error for my AI" data-ur="📋 اپنے AI کے لیے خرابی کاپی کریں">📋 Copy error for my AI</button>
+</div>
+<p class="note" data-en="Want a change? Just tell your own AI in your words — for example: “make the background dark and speed faster, then send the new version to GADMS again.” The new version will appear under My AI Drafts. You never touch code." data-ur="تبدیلی چاہیے؟ بس اپنے AI کو اپنے الفاظ میں کہیں — مثلاً: ”پس منظر گہرا اور رفتار تیز کر کے نئی شکل دوبارہ GADMS بھیج دو۔“ نئی شکل My AI Drafts میں آ جائے گی۔ آپ کو کوڈ چھونا ہی نہیں۔">Want a change? Just tell your own AI in your words — for example: “make the background dark and speed faster, then send the new version to GADMS again.” The new version will appear under My AI Drafts. You never touch code.</p>
+</section>
+
 <section class="card" id="playCard" hidden>
 <h2 id="playTitle">Ludo Dost</h2>
 <p class="sub" data-en="Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file with your design; store publishing is Coming Soon." data-ur="آپ کا گیم تیار ہے۔ پاسہ پھینکیں، چمکتی گوٹی دبائیں۔ Export سے آپ کے ڈیزائن سمیت الگ کھیلنے والی فائل ملے گی؛ اسٹور پر شائع کرنا جلد آ رہا ہے۔">Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file with your design; store publishing is Coming Soon.</p>
@@ -186,7 +215,7 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 </div></div>
 </section>
 </main>
-<footer id="gadmsVersion">GADMS by Branleash — v48 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
+<footer id="gadmsVersion">GADMS by Branleash — v49 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
 
 <script id="ludo-engine">
 /* Ludo rules engine — pure logic, no DOM. Token progress: -1 = home yard,
@@ -981,17 +1010,25 @@ function loadDrafts() {
           }
           box.innerHTML = "";
           rows.forEach(function (d) {
-            var row = document.createElement("div"); row.className = "draft";
+            var isBuild = d.action === "submit_build" && d.payload && d.payload.build_code;
+            var row = document.createElement("div"); row.className = "draft" + (isBuild ? " build" : "");
             var tx = document.createElement("div");
-            var b = document.createElement("b"); b.textContent = d.title || "Untitled draft";
+            var b = document.createElement("b");
+            b.textContent = (isBuild ? "🤖 " : "") + (d.title || "Untitled draft");
             var s = document.createElement("small");
-            s.textContent = "GADMS · " + (d.module || "") + " · " + (d.status || "draft") + " · " +
-              new Date(d.created_at).toLocaleString();
+            s.textContent = isBuild
+              ? t("Your AI sent a " + ((d.payload.kind || d.module) === "app" ? "app" : "game") + " — GADMS will run and test it in a locked box · ",
+                  "آپ کے AI نے " + ((d.payload.kind || d.module) === "app" ? "ایپ" : "گیم") + " بھیجی ہے — GADMS بند ڈبے میں چلا کر ٹیسٹ کرے گا · ") +
+                new Date(d.created_at).toLocaleString()
+              : "GADMS · " + (d.module || "") + " · " + (d.status || "draft") + " · " +
+                new Date(d.created_at).toLocaleString();
             tx.appendChild(b); tx.appendChild(s);
             var btn = document.createElement("button");
             btn.className = "primary"; btn.type = "button";
-            btn.textContent = t("Open — approve & play", "کھولیں — منظور کریں اور کھیلیں");
-            btn.onclick = function () { draftToSettings(d); };
+            btn.textContent = isBuild
+              ? t("Open — test & play", "کھولیں — ٹیسٹ کریں اور کھیلیں")
+              : t("Open — approve & play", "کھولیں — منظور کریں اور کھیلیں");
+            btn.onclick = function () { if (isBuild) openBuild(d); else draftToSettings(d); };
             row.appendChild(tx); row.appendChild(btn); box.appendChild(row);
           });
         });
@@ -1004,6 +1041,210 @@ function loadDrafts() {
          "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ اوپر والے دونوں راستے پھر بھی چلتے ہیں۔");
   }
 }
+
+/* ---------- AI-Code Sandbox: your AI wrote it, GADMS runs + tests it ---------- */
+var currentBuild = null, buildState = null, buildTimer = null;
+function buildSlug(x) {
+  return String(x || "ai-build").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "ai-build";
+}
+function sandboxSrcdoc(html) {
+  var reporter = "<scr" + "ipt>(function(){"
+    + "function send(o){try{parent.postMessage(Object.assign({type:'gadms-sandbox'},o),'*')}catch(e){}}"
+    + "window.addEventListener('error',function(e){send({kind:'error',message:String((e&&e.message)||'Script error')+(e&&e.lineno?' (line '+e.lineno+')':'')})});"
+    + "window.addEventListener('unhandledrejection',function(e){send({kind:'error',message:'Unhandled: '+String(e&&e.reason&&e.reason.message||e&&e.reason||'promise error')})});"
+    + "function ready(){try{var q=function(s){return document.querySelectorAll(s).length};"
+    + "var tx=document.body?(document.body.innerText||document.body.textContent||''):'';"
+    + "send({kind:'ready',buttons:q('button'),canvas:q('canvas'),inputs:q('input,select,textarea'),links:q('a'),"
+    + "text:String(tx).trim().length,title:document.title||''})}catch(e){send({kind:'ready',buttons:0,canvas:0,inputs:0,links:0,text:0,title:''})}}"
+    + "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(ready,350)});"
+    + "else setTimeout(ready,350);window.addEventListener('load',function(){setTimeout(ready,150)});"
+    + "})();</scr" + "ipt>";
+  var csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src \'none\'; frame-src \'none\'; form-action \'none\'; base-uri \'none\'">';
+  var out = String(html || "");
+  if (/<head[^>]*>/i.test(out)) out = out.replace(/<head[^>]*>/i, function (m) { return m + csp + reporter; });
+  else if (/<html[^>]*>/i.test(out)) out = out.replace(/<html[^>]*>/i, function (m) { return m + "<head>" + csp + reporter + "</head>"; });
+  else out = csp + reporter + out;
+  return out;
+}
+function renderBuildTest() {
+  var box = $("buildTest"); box.innerHTML = "";
+  if (!buildState) return;
+  var lines = [];
+  lines.push([buildState.loaded, buildState.loaded
+    ? t("Loaded in the locked box", "بند ڈبے میں چل گیا")
+    : t("Did not finish loading in time", "وقت پر لوڈ مکمل نہیں ہوا")]);
+  lines.push([buildState.errors.length === 0, buildState.errors.length === 0
+    ? t("No JavaScript errors", "کوئی JavaScript خرابی نہیں")
+    : t("JavaScript errors: ", "JavaScript خرابیاں: ") + buildState.errors.join(" | ")]);
+  var interactive = buildState.buttons + buildState.canvas + buildState.inputs;
+  lines.push([interactive > 0,
+    t("Interactive parts found: ", "چلنے والے حصے ملے: ") + interactive +
+    " (" + buildState.canvas + " canvas, " + buildState.buttons + " buttons, " + buildState.inputs + " inputs)"]);
+  lines.push([true, t("Code size: ", "کوڈ کا حجم: ") + Math.max(1, Math.round(buildState.bytes / 1024)) + " KB"]);
+  lines.push([true, t("Outside internet, your data and money are blocked in this box",
+                       "اس ڈبے میں باہر کا انٹرنیٹ، آپ کا ڈیٹا اور پیسا بند ہے")]);
+  lines.forEach(function (ln) {
+    var d = document.createElement("div"); d.className = "testline";
+    d.textContent = (ln[0] ? "✅ " : "❌ ") + ln[1]; box.appendChild(d);
+  });
+  var passed = buildState.loaded && buildState.errors.length === 0 && interactive > 0;
+  buildState.passed = passed;
+  $("approveBuild").disabled = !passed;
+  $("copyError").hidden = passed;
+  $("buildStatus").textContent = passed
+    ? t("All checks passed. Approve to play big, export the file, or save it. Want a change? Tell your AI — a new version will arrive under My AI Drafts.",
+        "سارے چیک پاس۔ منظور کر کے بڑا کھیلیں، فائل ڈاؤن لوڈ کریں یا محفوظ کریں۔ تبدیلی چاہیے؟ اپنے AI کو کہیں — نئی شکل My AI Drafts میں آ جائے گی۔")
+    : t("This build has a problem, so Approve is locked. Tap “Copy error for my AI” and paste it to your Claude/ChatGPT — it will fix and resend. You do not touch code.",
+        "اس بلڈ میں مسئلہ ہے، اس لیے منظور بند ہے۔ ”اپنے AI کے لیے خرابی کاپی کریں“ دبا کر اپنے Claude/ChatGPT کو بھیج دیں — وہ ٹھیک کر کے دوبارہ بھیج دے گا۔ آپ کو کوڈ چھونا نہیں۔");
+}
+function openBuild(d) {
+  var p = (d && d.payload) || {};
+  var html = p.build_code || p.html || "";
+  currentBuild = { id: d.id || null, title: d.title || p.title || "AI Build",
+    kind: (p.kind || p.build_kind || d.module) === "app" ? "app" : "game",
+    design: p.design_summary || "", rules: p.rules_summary || "", html: html };
+  buildState = { loaded: false, errors: [], buttons: 0, canvas: 0, inputs: 0,
+    bytes: new Blob([html]).size, passed: false, started: Date.now() };
+  $("buildCard").hidden = false;
+  $("buildBadge").textContent = currentBuild.kind === "app"
+    ? t("🤖 Your AI sent an app", "🤖 آپ کے AI نے ایپ بھیجی ہے")
+    : t("🤖 Your AI sent a game", "🤖 آپ کے AI نے گیم بھیجی ہے");
+  $("buildTitle").textContent = currentBuild.title;
+  $("buildMeta").textContent = t("Made by your AI · tested by GADMS in a locked box · you approve, change, play",
+                                 "آپ کے AI کی بنائی ہوئی · GADMS بند ڈبے میں ٹیسٹ کر رہا ہے · آپ منظور کریں، تبدیلی کہیں، کھیلیں");
+  $("buildDesign").textContent = currentBuild.design;
+  $("buildRules").textContent = currentBuild.rules;
+  var frame = $("sandboxFrame");
+  frame.classList.remove("big");
+  frame.setAttribute("sandbox", "allow-scripts");
+  renderBuildTest();
+  frame.srcdoc = sandboxSrcdoc(html);
+  clearTimeout(buildTimer);
+  buildTimer = setTimeout(function () { if (buildState && !buildState.loaded) renderBuildTest(); }, 4000);
+  $("buildCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+window.addEventListener("message", function (e) {
+  var frame = $("sandboxFrame");
+  if (!frame || e.source !== frame.contentWindow) return;
+  var m = e.data || {};
+  if (m.type !== "gadms-sandbox" || !buildState) return;
+  if (m.kind === "error") {
+    var msg = String(m.message || "Script error").slice(0, 300);
+    if (buildState.errors.indexOf(msg) < 0) buildState.errors.push(msg);
+    renderBuildTest();
+  } else if (m.kind === "ready") {
+    buildState.loaded = true;
+    buildState.buttons = +m.buttons || 0;
+    buildState.canvas = +m.canvas || 0;
+    buildState.inputs = +m.inputs || 0;
+    renderBuildTest();
+  }
+});
+$("approveBuild").onclick = function () {
+  if (!currentBuild || !buildState || !buildState.passed) return;
+  $("sandboxFrame").classList.add("big");
+  $("buildStatus").textContent = t("Approved ✓ Play here. Export gives you the standalone file; Save keeps it under My saved games & apps.",
+                                   "منظور ✓ یہیں کھیلیں۔ Export سے الگ فائل ملے گی؛ Save سے یہ آپ کے محفوظ گیمز میں رہے گی۔");
+  $("sandboxFrame").scrollIntoView({ behavior: "smooth", block: "center" });
+};
+$("exportBuild").onclick = function () {
+  if (!currentBuild) return;
+  var blob = new Blob([currentBuild.html], { type: "text/html" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = buildSlug(currentBuild.title) + ".html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+};
+function savedBuilds() {
+  try { return JSON.parse(localStorage.getItem("gadmsSavedBuilds") || "[]"); } catch (e) { return []; }
+}
+function renderSavedBuilds() {
+  var box = $("savedBuilds"); if (!box) return;
+  box.innerHTML = "";
+  var rows = savedBuilds();
+  if (!rows.length) {
+    var d = document.createElement("div"); d.className = "msg";
+    d.textContent = t("Nothing saved yet. When your AI sends a game/app and you approve it, tap Save and it will live here.",
+                      "ابھی کچھ محفوظ نہیں۔ جب آپ کا AI گیم/ایپ بھیجے اور آپ منظور کریں تو Save دبائیں، یہ یہاں رہے گی۔");
+    box.appendChild(d); return;
+  }
+  rows.forEach(function (r, i) {
+    var row = document.createElement("div"); row.className = "draft build";
+    var tx = document.createElement("div");
+    var b = document.createElement("b"); b.textContent = "🤖 " + r.title;
+    var s = document.createElement("small");
+    s.textContent = (r.kind === "app" ? t("App", "ایپ") : t("Game", "گیم")) + " · " +
+      new Date(r.saved_at).toLocaleString() + (r.html ? "" : t(" · file exported only (too big for device save)", " · صرف فائل ڈاؤن لوڈ (ڈیوائس محفوظ کے لیے بڑی)"));
+    tx.appendChild(b); tx.appendChild(s); row.appendChild(tx);
+    if (r.html) {
+      var btn = document.createElement("button");
+      btn.className = "primary"; btn.type = "button";
+      btn.textContent = t("Open — play", "کھولیں — کھیلیں");
+      btn.onclick = function () {
+        openBuild({ id: null, title: r.title, module: r.kind,
+          payload: { title: r.title, kind: r.kind, design_summary: r.design || "",
+                     rules_summary: r.rules || "", build_code: r.html } });
+      };
+      row.appendChild(btn);
+    }
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = t("Remove", "ہٹائیں");
+    del.onclick = function () {
+      var all = savedBuilds(); all.splice(i, 1);
+      try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(all)); } catch (e) {}
+      renderSavedBuilds();
+    };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+$("saveBuild").onclick = function () {
+  if (!currentBuild) return;
+  var rows = savedBuilds().filter(function (r) { return r.title !== currentBuild.title; });
+  var rec = { title: currentBuild.title, kind: currentBuild.kind,
+    design: currentBuild.design, rules: currentBuild.rules,
+    html: currentBuild.html, saved_at: Date.now() };
+  rows.unshift(rec);
+  try {
+    localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 10)));
+    $("buildStatus").textContent = t("Saved ✓ Find it under “My saved games & apps” above.",
+                                     "محفوظ ہو گئی ✓ اوپر ”میرے محفوظ گیم اور ایپس“ میں ملے گی۔");
+  } catch (e) {
+    rec.html = "";
+    try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 10))); } catch (e2) {}
+    $("buildStatus").textContent = t("Too big to save on this device — use Export to keep the file.",
+                                     "ڈیوائس پر محفوظ کرنے کے لیے بڑی ہے — Export سے فائل رکھ لیں۔");
+  }
+  renderSavedBuilds();
+};
+$("copyError").onclick = function () {
+  if (!currentBuild || !buildState) return;
+  var text = "My GADMS build \"" + currentBuild.title + "\" failed the sandbox test.\n"
+    + "Errors: " + (buildState.errors.join(" | ") || "did not finish loading / no interactive parts found") + "\n"
+    + "Please fix it and resend the COMPLETE single-file HTML with the gadms_submit_build tool "
+    + "(title: " + currentBuild.title + ", kind: " + currentBuild.kind + "). "
+    + "Inline CSS/JS only, no external script/iframe src, no secrets, under 250KB. "
+    + "Keep the same design and rules unless the fix needs a change.";
+  function done() {
+    $("buildStatus").textContent = t("Copied ✓ Paste it to your Claude/ChatGPT. It will fix and resend — the new version will appear under My AI Drafts.",
+                                     "کاپی ہو گیا ✓ اپنے Claude/ChatGPT کو بھیج دیں۔ وہ ٹھیک کر کے دوبارہ بھیج دے گا — نئی شکل My AI Drafts میں آ جائے گی۔");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+};
+window.__openAiBuildForTest = openBuild;
+window.__buildTestState = function () { return buildState; };
+renderSavedBuilds();
+
 
 /* ---------- Playable Ludo ---------- */
 var game = null, dice = 0, awaitingMove = false, busy = false;
@@ -1442,7 +1683,7 @@ function buildStandaloneHtml() {
     "<div class=\"log\" id=\"logBox\"></div>" +
     "<div class=\"btns\"><button class=\"gold\" id=\"exportBtn\" type=\"button\">⬇ Export this game file</button></div>" +
     "</div></div></section></main>" +
-    "<footer>GADMS by Branleash — v48 · Ludo</footer>";
+    "<footer>GADMS by Branleash — v49 · Ludo</footer>";
   var open = "<" + "script>", close = "<" + "/script>";
   return "<!DOCTYPE html>\n<html lang=\"" + lang + "\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -1472,6 +1713,6 @@ renderManual(); renderTools(); syncManual();
 loadDrafts();
 })();
 </script>
-<script src="/support.js?v=gadms48"></script>
-<script src="/branleash-hub.js?v=gadms48"></script>
+<script src="/support.js?v=gadms49"></script>
+<script src="/branleash-hub.js?v=gadms49"></script>
 </body></html>
