@@ -1,4 +1,4 @@
-/* ===== GADMS v44 core: shared safety, language selector, signed-out gate ===== */
+/* ===== GADMS v45 core: shared safety, language selector, signed-out gate ===== */
 // Micro-fix shared: XSS escape, double-submit lock, a11y labels, safe links
 window.esc=window.esc||function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 window.safeUrl=function(u){u=String(u||'').trim();return /^(https:\/\/|tel:|mailto:)/i.test(u)?u:'#'};
@@ -143,7 +143,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 ;
-/* ===== GADMS v44 core UI ===== */
+/* ===== GADMS v45 core UI ===== */
 // GADMS v20 — professional studio shell + service depth layer.
 // 1) Rebuilds the sidebar on every app page (grouped, SVG icons, active
 //    state, one screen on desktop, drawer on mobile) so navigation can
@@ -1065,7 +1065,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 ;
-/* ===== GADMS v44 core: core behaviour, merged (no separate patch file) ===== */
+/* ===== GADMS v45 core: core behaviour, merged (no separate patch file) ===== */
 /* Branleash audit fix (shared, every page): Hub landing links, emoji UI
    icons -> SVG, Urdu Nastaliq/RTL + common-string cleanup, contrast guard,
    pricing defaults ($72/$149/$199, owner-adjustable), bottom-bar/Hub stack.
@@ -1444,8 +1444,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 ;
-/* ===== GADMS v44 core: core behaviour, merged (no separate patch file) ===== */
-/* GADMS v44 screen-audit fix — loaded on every page (core after it).
+/* ===== GADMS v45 core: core behaviour, merged (no separate patch file) ===== */
+/* GADMS v45 screen-audit fix — loaded on every page (core after it).
    Urdu supplement (real strings, Nastaliq/RTL, bidi-safe), stray-envelope
    removal, one distinct SVG icon set, Branleash Hub root links, hamburger,
    duplicate-heading removal, >=4.5:1 contrast guard, honest pricing note. */
@@ -2127,7 +2127,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 ;
-/* ===== GADMS v44 core: core behaviour, merged (no separate patch file) ===== */
+/* ===== GADMS v45 core: core behaviour, merged (no separate patch file) ===== */
 /* Branleash sidebar guarantee (owner screenshots 2026-12-16):
    1) Sidebar kabhi gayab nahi: logged-out class ki wajah se app page ka
       sidebar hide nahi hoga. Sirf asal public pages par, jab signed-in
@@ -2331,8 +2331,8 @@ try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(func
 })();
 
 ;
-/* ===== GADMS v44 core: core behaviour, merged (no separate patch file) ===== */
-/* GADMS v44 — functional + Ask AI execution layer (loads LAST on every page).
+/* ===== GADMS v45 core: core behaviour, merged (no separate patch file) ===== */
+/* GADMS v45 — functional + Ask AI execution layer (loads LAST on every page).
    v40 root fixes: Ask AI create game/app/character writes the exact shapes
    Projects/Characters/Planner read (v39 wrote {name} only, so created
    projects rendered as "undefined" cards and "create character" made a
@@ -2655,7 +2655,7 @@ try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(func
     var name=projectName();
     var listing=load("gadms_listing",{});
     var txt=
-    "STORE SUBMISSION PACK — "+name+"\nGenerated on-device by GADMS v44. Review before submitting.\n\n"+
+    "STORE SUBMISSION PACK — "+name+"\nGenerated on-device by GADMS v45. Review before submitting.\n\n"+
     "== Google Play ==\nTitle (30 chars): "+name.slice(0,30)+"\nShort description (80 chars): "+(listing.short||("Play "+name+" — fun, fast, free to start.")).slice(0,80)+"\n"+
     "Full description:\n"+(listing.full||(name+" is a casual game made with GADMS. Easy to learn, hard to master. Play anywhere, save your progress, challenge friends."))+"\n"+
     "Category: Games · Tags: casual, offline, family\nGraphics needed: icon 512×512 PNG, feature graphic 1024×500, phone screenshots 1080×1920 (min 2)\n\n"+
@@ -2678,7 +2678,7 @@ try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(func
     return "gadms-localisation-15.json";
   }
   function projectBundle(){
-    var bundle={exported_by:"GADMS v44",exported_at:new Date().toISOString(),note:"Your project, your ownership. No lock-in: this bundle + the playable HTML export are yours to keep and continue anywhere."};
+    var bundle={exported_by:"GADMS v45",exported_at:new Date().toISOString(),note:"Your project, your ownership. No lock-in: this bundle + the playable HTML export are yours to keep and continue anywhere."};
     try{
       for(var i=0;i<localStorage.length;i++){
         var k=localStorage.key(i);
@@ -3040,10 +3040,10 @@ try{var t=null;new MutationObserver(function(ms){if(ms&&ms.length&&ms.every(func
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
   else boot();
-  window.GADMS_V39={ask:handle,calc:calcFormula,version:"v44"};
+  window.GADMS_V39={ask:handle,calc:calcFormula,version:"v45"};
 })();
 
-/* GADMS v44: language combobox always reflects saved/?lang= language,
+/* GADMS v45: language combobox always reflects saved/?lang= language,
    including back/forward cache restores after Designer/Maker toggle. */
 (function(){function syncLangSelects(){try{
   var q=new URLSearchParams(location.search).get("lang");
