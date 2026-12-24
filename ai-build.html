@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Build — Tell AI, Approve, Play — GADMS by Branleash</title>
 <meta name="description" content="Tell AI what game you imagine, see design samples, approve or ask for changes, then play. Or make everything yourself in Manual Studio — same project, both paths.">
-<link rel="manifest" href="/manifest.json?v=gadms47"><link rel="icon" href="/icon-gadms-32.png?v=gadms47">
+<link rel="manifest" href="/manifest.json?v=gadms48"><link rel="icon" href="/icon-gadms-32.png?v=gadms48">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -45,7 +45,8 @@ button:active{transform:scale(.98)}
 .mini{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid rgba(0,0,0,.25)}
 .miniBoard{position:absolute;inset:11%;background:#fff;border:2.5px solid #17251d;border-radius:7px;overflow:hidden}
 .miniBoard i{position:absolute;width:38%;height:38%;display:flex;align-items:center;justify-content:center;font-style:normal}
-.miniBoard i b{width:52%;height:52%;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;margin:0}
+.miniBoard i b{width:58%;height:58%;background:#fff;border:2px solid rgba(0,0,0,.35);border-radius:7px;display:grid;grid-template-columns:1fr 1fr;place-items:center;margin:0;padding:7%}
+.miniBoard i b u{width:82%;aspect-ratio:1;border-radius:50%;border:1.5px solid #17251d;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-style:normal;text-decoration:none;font-weight:900;line-height:1}
 .miniBoard .cross{position:absolute;inset:38% 0;background:repeating-linear-gradient(90deg,#fff 0 12%,#dfe9e2 12% 13%)}
 .miniBoard .crossV{position:absolute;inset:0 38%;background:repeating-linear-gradient(0deg,#fff 0 12%,#dfe9e2 12% 13%)}
 .miniBoard .center{position:absolute;left:41%;top:41%;width:18%;height:18%;background:#f5b301;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px}
@@ -69,10 +70,11 @@ input[type=color]{width:56px;height:42px;border:0;background:none;cursor:pointer
 .tool small{color:#4b6255;line-height:1.45;display:block}
 .playGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media(max-width:820px){.playGrid{grid-template-columns:1fr}}
-.boardWrap{border-radius:18px;padding:16px;max-width:680px;margin:auto}
-.boardBox{position:relative;width:100%;max-width:640px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}
-.cell{position:absolute;border:.5px solid rgba(20,40,30,.25);display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#7a8a80}
-.token{position:absolute;width:5.4%;height:5.4%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}
+.boardWrap{border-radius:18px;padding:16px;width:100%;max-width:680px;margin:auto}
+.playGrid>*{min-width:0}
+.boardBox{position:relative;width:min(100%,640px);min-width:260px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}
+.cell{position:absolute;border:1px solid #3d4a42;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#33413a;font-weight:800}
+.token{position:absolute;width:6.3%;height:6.3%;border-radius:50%;border:2.5px solid #17251d;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);text-shadow:0 1px 2px rgba(0,0,0,.6);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}
 .token.legal{outline:3px solid #f5b301;outline-offset:1px;cursor:pointer;animation:pulse .7s infinite alternate}
 @keyframes pulse{from{box-shadow:0 0 0 2px rgba(245,179,1,.4)}to{box-shadow:0 0 0 7px rgba(245,179,1,.75)}}
 .dice{width:84px;height:84px;border-radius:16px;background:#fff;border:3px solid #17251d;font-size:44px;display:flex;align-items:center;justify-content:center;margin:8px auto;font-weight:900}
@@ -86,6 +88,12 @@ input[type=color]{width:56px;height:42px;border:0;background:none;cursor:pointer
 .testline:last-child{border-bottom:0}
 footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 #photoPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
+/* Hub + Support: stacked with a clear gap, physical right in EN and RTL */
+#bhBtn{right:14px!important;left:auto!important;bottom:84px!important;z-index:99998!important}
+#bhPanel{right:14px!important;left:auto!important;bottom:136px!important}
+.sb-btn{right:14px!important;left:auto!important;bottom:16px!important;background:#0a7d4f!important;color:#fff!important;width:auto!important;height:52px!important;border-radius:999px!important;padding:0 18px!important;display:flex!important;align-items:center;gap:7px;font-size:15px!important;font-weight:800;z-index:99997!important}
+.sb-panel{right:14px!important;left:auto!important;bottom:150px!important;z-index:99999!important}
+@media(max-width:700px){#bhBtn{bottom:80px!important}.sb-btn{height:48px!important;bottom:14px!important}.sb-panel{bottom:140px!important}}
 </style></head><body>
 <header><div class="hrow"><div>
 <h1 data-en="Make your game — your way" data-ur="اپنا گیم بنائیں — اپنے انداز میں">Make your game — your way</h1>
@@ -178,7 +186,7 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 </div></div>
 </section>
 </main>
-<footer id="gadmsVersion">GADMS by Branleash — v47 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
+<footer id="gadmsVersion">GADMS by Branleash — v48 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
 
 <script id="ludo-engine">
 /* Ludo rules engine — pure logic, no DOM. Token progress: -1 = home yard,
@@ -429,11 +437,13 @@ function parseCommand(text) {
       found.push("your colour changed");
     }
   });
-  if (/2\s*(player|khiladi)|do\s*khiladi|two player|quick|2 کھلاڑی/.test(s)) {
+  var sp = s.replace(/\b(bana|kar|karo|banao|banado)\s+(do|dein|dena)\b/g, " ")
+            .replace(/\b(bana|kar)\s+do\b/g, " ");
+  if (/\b2\s*(players?|khiladi|khilari)\b|\bdo\s+(khiladi|khilari|players?)\b|\btwo\s+players?\b|quick\s+(game|mode)|2\s*کھلاڑی|دو\s+کھلاڑی/.test(sp)) {
     settings.players = 2; settings.template = "quick2"; found.push("2 players");
     if (settings.human !== 0 && settings.human !== 2) settings.human = 0;
   }
-  if (/4\s*(player|khiladi)|char khiladi|four player|4 کھلاڑی/.test(s)) {
+  if (/\b4\s*(players?|khiladi|khilari)\b|\b(char|chaar)\s+(khiladi|khilari)\b|\bfour\s+players?\b|4\s*کھلاڑی|چار\s+کھلاڑی/.test(sp)) {
     settings.players = 4; settings.template = "classic4"; found.push("4 players");
   }
   var m = s.match(/(?:title|naam|name)[:\s"]+([a-z0-9 ]{2,30})/i) ||
@@ -451,25 +461,25 @@ function parseCommand(text) {
 }
 
 /* ---------- Design samples ---------- */
-function makeSamples() {
+function makeSamples(keepSelection) {
   var base = BG[settings.bg] || BG.classic;
   var altColors = settings.colors.slice();
   var swap = altColors[0]; altColors[0] = altColors[3]; altColors[3] = swap;
   samples = [
     { name: t("Sample 1 — ", "نمونہ 1 — ") + (lang === "ur" ? base.ur : base.en),
       bg: settings.bg, css: settings.bgCss, board: base.board,
-      colors: settings.colors.slice(), token: settings.tokenStyle },
+      colors: settings.colors.slice(), token: settings.tokenStyle, players: settings.players },
     { name: t("Sample 2 — ", "نمونہ 2 — ") + (lang === "ur" ? base.ur : base.en) + t(", soft light", "، نرم روشنی"),
       bg: settings.bg, board: base.board,
       css: "linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38))," + base.css,
-      colors: settings.colors.slice(), token: settings.tokenStyle },
+      colors: settings.colors.slice(), token: settings.tokenStyle, players: settings.players },
     { name: t("Sample 3 — ", "نمونہ 3 — ") + (lang === "ur" ? base.ur : base.en) + t(", bold colours", "، تیز رنگ"),
       bg: settings.bg, board: base.board,
       css: "linear-gradient(rgba(0,0,30,.28),rgba(0,0,30,.28))," + base.css,
-      colors: altColors, token: settings.tokenStyle }
+      colors: altColors, token: settings.tokenStyle, players: settings.players }
   ];
-  selectedSample = 0;
-  applySample(0);
+  selectedSample = keepSelection ? Math.min(selectedSample, samples.length - 1) : 0;
+  applySample(selectedSample);
 }
 function applySample(i) {
   selectedSample = i;
@@ -484,26 +494,29 @@ function miniBoard(sample) {
   d.style.background = sample.css;
   var b = document.createElement("div"); b.className = "miniBoard";
   b.style.background = sample.board;
+  var players = sample.players === 2 ? 2 : 4;
   var pos = [[0,0],[0,62],[62,62],[62,0]];
   pos.forEach(function (p, i) {
+    var active = players === 4 || i === 0 || i === 2;
     var q = document.createElement("i");
     q.style.left = p[1] + "%"; q.style.top = p[0] + "%";
-    q.style.background = sample.colors[i] + "55";
-    q.innerHTML = "<b></b>";
-    q.querySelector("b").textContent = sample.token;
-    q.querySelector("b").style.color = sample.colors[i];
+    q.style.background = active ? sample.colors[i] : "#c9d4cc";
+    var yard = document.createElement("b");
+    if (active) {
+      for (var k = 0; k < 4; k++) {
+        var tok = document.createElement("u");
+        tok.className = "miniTokIn";
+        tok.textContent = sample.token;
+        tok.style.background = sample.colors[i];
+        yard.appendChild(tok);
+      }
+    }
+    q.appendChild(yard);
     b.appendChild(q);
   });
   var cv = document.createElement("div"); cv.className = "crossV"; b.appendChild(cv);
   var ch = document.createElement("div"); ch.className = "cross"; b.appendChild(ch);
   var c = document.createElement("div"); c.className = "center"; c.textContent = "★"; b.appendChild(c);
-  [0,1,2,3].forEach(function (i) {
-    var tok = document.createElement("span");
-    tok.className = "miniTok"; tok.textContent = sample.token;
-    tok.style.background = sample.colors[i];
-    tok.style.left = (14 + i * 20) + "%"; tok.style.bottom = "3%";
-    d.appendChild(tok);
-  });
   d.appendChild(b);
   return d;
 }
@@ -594,6 +607,7 @@ function onCommand(text) {
 }
 function ideaCard(found) {
   chatStep = 2;
+  var oldIdea = $("ideaCard"); if (oldIdea) oldIdea.remove();
   var d = bubble("ai"); d.id = "ideaCard";
   var h = document.createElement("h3");
   h.textContent = t("Step 1 of 4 — Idea & features. Is this right?", "مرحلہ 1 از 4 — خیال اور خصوصیات۔ یہ ٹھیک ہے؟");
@@ -621,7 +635,8 @@ function ideaCard(found) {
 }
 function designCard() {
   chatStep = 3;
-  makeSamples();
+  var oldDesign = $("designCard"); if (oldDesign) oldDesign.remove();
+  makeSamples(true);
   var d = bubble("ai"); d.id = "designCard";
   var h = document.createElement("h3");
   h.textContent = t("Step 2 of 4 — Pick the design you like", "مرحلہ 2 از 4 — پسند کا ڈیزائن چنیں");
@@ -683,6 +698,7 @@ function rulesSummaryList() {
 }
 function rulesCard() {
   chatStep = 4;
+  var oldRules = $("rulesCard"); if (oldRules) oldRules.remove();
   var d = bubble("ai"); d.id = "rulesCard";
   var h = document.createElement("h3");
   h.textContent = t("Step 3 of 4 — Rules. Approve, or tell me a change", "مرحلہ 3 از 4 — اصول۔ منظور کریں یا تبدیلی بتائیں");
@@ -707,7 +723,8 @@ function runTests() {
   buildGame(true);
   check("Board built — 15×15, all cells drawn", "بورڈ تیار — 15×15، سارے خانے بنے", function () {
     var n = $("board").querySelectorAll(".cell").length;
-    return { ok: n >= 100, detail: n + t(" cells", " خانے") };
+    var w = Math.round($("board").getBoundingClientRect().width);
+    return { ok: n >= 100 && w >= 200, detail: n + t(" cells", " خانے") + " · " + w + "px" };
   });
   check("Tokens on board", "گوٹیاں بورڈ پر", function () {
     var n = $("board").querySelectorAll(".token").length;
@@ -728,23 +745,29 @@ function runTests() {
     return { ok: $("boardWrap").style.background.length > 0 && settings.bgCss.length > 0,
              detail: settings.designName };
   });
-  check("Export file — scripts valid, no sign-in, no drafts page inside",
-        "ڈاؤن لوڈ فائل — کوڈ درست، سائن ان نہیں، اندر ڈرافٹ والا صفحہ نہیں", function () {
+  check("Export file generated — valid structure, no sign-in, no drafts page inside",
+        "ڈاؤن لوڈ فائل بن گئی — ساخت درست، سائن ان نہیں، اندر ڈرافٹ والا صفحہ نہیں", function () {
     var html = buildStandaloneHtml();
+    if (!html || html.length < 5000) return { ok: false, detail: "empty" };
     if (/My AI Drafts|Your command|supabase/i.test(html)) return false;
+    if (/<script\s+src=/i.test(html)) return false;
     var scripts = html.match(/<script>[\s\S]*?<\/script>/g) || [];
     if (scripts.length !== 3) return { ok: false, detail: scripts.length + " scripts" };
-    scripts.forEach(function (sc) {
-      new Function(sc.replace(/^<script>/, "").replace(/<\/script>$/, ""));
-    });
-    return { ok: html.indexOf(settings.bgCss.slice(0, 24)) > -1 ||
-                 html.indexOf(JSON.stringify(settings.bgCss).slice(1, 25)) > -1,
+    var m = scripts[0].match(/window\.__SETTINGS__=([\s\S]*);<\/script>$/);
+    if (!m) return { ok: false, detail: "settings missing" };
+    var parsed = JSON.parse(m[1]);
+    if (parsed.title !== settings.title || parsed.players !== settings.players) return false;
+    if (scripts[1].indexOf("LudoEngine") < 0 || scripts[2].indexOf("buildBoard") < 0) return false;
+    if (html.indexOf('id="board"') < 0 || html.indexOf('id="rollBtn"') < 0) return false;
+    return { ok: html.indexOf(JSON.stringify(settings.bgCss).slice(1, 25)) > -1,
              detail: Math.round(html.length / 1024) + " KB" };
   });
   return results;
 }
 function testCard() {
   chatStep = 5;
+  var oldTest = $("testCard"); if (oldTest) oldTest.remove();
+  $("playCard").hidden = false;
   var results = runTests();
   var d = bubble("ai"); d.id = "testCard";
   var h = document.createElement("h3");
@@ -769,6 +792,7 @@ function testCard() {
   var btns = document.createElement("div"); btns.className = "btns";
   btns.appendChild(approveBtn(t("🎲 Play my game", "🎲 میرا گیم کھیلیں"), function () {
     $("playCard").hidden = false;
+    buildBoard(); paintAll();
     $("playCard").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
   d.appendChild(btns);
@@ -863,7 +887,7 @@ function renderManual() {
 function manualPreview() {
   var box = $("manualPreview"); if (!box) return; box.innerHTML = "";
   box.appendChild(miniBoard({ css: settings.bgCss, board: (BG[settings.bg] || BG.classic).board,
-    colors: settings.colors, token: settings.tokenStyle }));
+    colors: settings.colors, token: settings.tokenStyle, players: settings.players }));
   var cap = document.createElement("p"); cap.className = "note";
   cap.textContent = settings.title + " · " + settings.players + t(" players · ", " کھلاڑی · ") + settings.designName;
   box.appendChild(cap);
@@ -891,8 +915,8 @@ $("mToken").onchange = function () { settings.tokenStyle = this.value; manualPre
 $("mHuman").onchange = function () { settings.human = +this.value; };
 $("mOpponent").onchange = function () { settings.passAndPlay = this.value === "pass"; };
 $("manualPlay").onclick = function () {
-  buildGame();
   $("playCard").hidden = false;
+  buildGame();
   $("playCard").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
@@ -902,7 +926,7 @@ function draftToSettings(d) {
   var blob = JSON.stringify(p).toLowerCase();
   settings.title = d.title || p.title || settings.title;
   parseCommand(blob + " " + (d.title || ""));
-  if (!/2\s*player|two player|quick/.test(blob)) { settings.players = 4; settings.template = "classic4"; }
+  if (!/\b2\s*(players?|khiladi)|\btwo\s+players?\b|quick\s+(game|mode)/.test(blob)) { settings.players = 4; settings.template = "classic4"; }
   chatStep = 0; startAiChat();
   sayMe(t("Open my draft: ", "میرا ڈرافٹ کھولیں: ") + settings.title);
   ideaCard([t("your AI draft", "آپ کا AI ڈرافٹ")]);
@@ -990,7 +1014,8 @@ function buildBoard() {
   var cellMap = {};
   function addCell(r, c, bg, label) {
     var key = r + "," + c;
-    if (cellMap[key]) return cellMap[key];
+    if (cellMap[key]) { if (bg) cellMap[key].style.background = bg;
+      if (label) cellMap[key].textContent = label; return cellMap[key]; }
     var d = document.createElement("div");
     d.className = "cell";
     d.style.left = (c * 100 / 15) + "%"; d.style.top = (r * 100 / 15) + "%";
@@ -1000,24 +1025,25 @@ function buildBoard() {
     board.appendChild(d); cellMap[key] = d; return d;
   }
   [[0,0,0],[0,9,1],[9,9,2],[9,0,3]].forEach(function (q) {
-    for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
-      addCell(q[0] + r2, q[1] + c2, "#ffffff");
+    var active = settings.players === 4 || q[2] === 0 || q[2] === 2;
     for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++)
-      addCell(q[0] + r, q[1] + c, settings.colors[q[2]] + "33");
+      addCell(q[0] + r, q[1] + c, active ? settings.colors[q[2]] : "#c9d4cc");
+    for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
+      addCell(q[0] + r2, q[1] + c2, active ? "#ffffff" : "#eef2ef");
   });
   LudoEngine.TRACK.forEach(function (cell, i) {
-    var bg = "";
-    for (var p = 0; p < 4; p++) if (LudoEngine.START[p] === i) bg = settings.colors[p] + "88";
+    var bg = LudoEngine.SAFE[i] ? "#fff3c4" : "#ffffff";
+    for (var p = 0; p < 4; p++) if (LudoEngine.START[p] === i) bg = settings.colors[p];
     addCell(cell[0], cell[1], bg, LudoEngine.SAFE[i] ? "★" : "");
   });
   LudoEngine.HOME_COL.forEach(function (col, p) {
-    col.forEach(function (cell) { addCell(cell[0], cell[1], settings.colors[p] + "aa"); });
+    col.forEach(function (cell) { addCell(cell[0], cell[1], settings.colors[p]); });
   });
   addCell(7, 7, "#f5b301", "★");
-  addCell(6, 6, settings.colors[0] + "55"); addCell(6, 7, settings.colors[1] + "55");
-  addCell(6, 8, settings.colors[1] + "55"); addCell(7, 6, settings.colors[0] + "55");
-  addCell(7, 8, settings.colors[2] + "55"); addCell(8, 6, settings.colors[3] + "55");
-  addCell(8, 7, settings.colors[3] + "55"); addCell(8, 8, settings.colors[2] + "55");
+  addCell(6, 6, settings.colors[0]); addCell(6, 7, settings.colors[1]);
+  addCell(6, 8, settings.colors[1]); addCell(7, 6, settings.colors[0]);
+  addCell(7, 8, settings.colors[2]); addCell(8, 6, settings.colors[3]);
+  addCell(8, 7, settings.colors[3]); addCell(8, 8, settings.colors[2]);
 }
 function log(msg) {
   var box = $("logBox");
@@ -1191,7 +1217,8 @@ function __ludoStandalone() {
     var cellMap = {};
     function addCell(r, c, bg, label) {
       var key = r + "," + c;
-      if (cellMap[key]) return;
+      if (cellMap[key]) { if (bg) cellMap[key].style.background = bg;
+        if (label) cellMap[key].textContent = label; return; }
       var d = document.createElement("div");
       d.className = "cell";
       d.style.left = (c * 100 / 15) + "%"; d.style.top = (r * 100 / 15) + "%";
@@ -1201,24 +1228,25 @@ function __ludoStandalone() {
       board.appendChild(d); cellMap[key] = d;
     }
     [[0,0,0],[0,9,1],[9,9,2],[9,0,3]].forEach(function (q) {
-      for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
-        addCell(q[0] + r2, q[1] + c2, "#ffffff");
+      var active = settings.players === 4 || q[2] === 0 || q[2] === 2;
       for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++)
-        addCell(q[0] + r, q[1] + c, settings.colors[q[2]] + "33");
+        addCell(q[0] + r, q[1] + c, active ? settings.colors[q[2]] : "#c9d4cc");
+      for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
+        addCell(q[0] + r2, q[1] + c2, active ? "#ffffff" : "#eef2ef");
     });
     LudoEngine.TRACK.forEach(function (cell, i) {
-      var bg = "";
-      for (var p = 0; p < 4; p++) if (LudoEngine.START[p] === i) bg = settings.colors[p] + "88";
+      var bg = LudoEngine.SAFE[i] ? "#fff3c4" : "#ffffff";
+      for (var p = 0; p < 4; p++) if (LudoEngine.START[p] === i) bg = settings.colors[p];
       addCell(cell[0], cell[1], bg, LudoEngine.SAFE[i] ? "★" : "");
     });
     LudoEngine.HOME_COL.forEach(function (col, p) {
-      col.forEach(function (cell) { addCell(cell[0], cell[1], settings.colors[p] + "aa"); });
+      col.forEach(function (cell) { addCell(cell[0], cell[1], settings.colors[p]); });
     });
     addCell(7, 7, "#f5b301", "★");
-    addCell(6, 6, settings.colors[0] + "55"); addCell(6, 7, settings.colors[1] + "55");
-    addCell(6, 8, settings.colors[1] + "55"); addCell(7, 6, settings.colors[0] + "55");
-    addCell(7, 8, settings.colors[2] + "55"); addCell(8, 6, settings.colors[3] + "55");
-    addCell(8, 7, settings.colors[3] + "55"); addCell(8, 8, settings.colors[2] + "55");
+    addCell(6, 6, settings.colors[0]); addCell(6, 7, settings.colors[1]);
+    addCell(6, 8, settings.colors[1]); addCell(7, 6, settings.colors[0]);
+    addCell(7, 8, settings.colors[2]); addCell(8, 6, settings.colors[3]);
+    addCell(8, 7, settings.colors[3]); addCell(8, 8, settings.colors[2]);
   }
   function log(msg) {
     var box = $("logBox");
@@ -1381,10 +1409,11 @@ function buildStandaloneHtml() {
     "button:disabled{opacity:.45;cursor:not-allowed}button:active{transform:scale(.98)}",
     ".playGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}",
     "@media(max-width:820px){.playGrid{grid-template-columns:1fr}}",
-    ".boardWrap{border-radius:18px;padding:16px;max-width:680px;margin:auto}",
-    ".boardBox{position:relative;width:100%;max-width:640px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}",
-    ".cell{position:absolute;border:.5px solid rgba(20,40,30,.25);display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#7a8a80}",
-    ".token{position:absolute;width:5.4%;height:5.4%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}",
+    ".boardWrap{border-radius:18px;padding:16px;width:100%;max-width:680px;margin:auto}",
+    ".playGrid>*{min-width:0}",
+    ".boardBox{position:relative;width:min(100%,640px);min-width:260px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}",
+    ".cell{position:absolute;border:1px solid #3d4a42;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#33413a;font-weight:800}",
+    ".token{position:absolute;width:6.3%;height:6.3%;border-radius:50%;border:2.5px solid #17251d;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);text-shadow:0 1px 2px rgba(0,0,0,.6);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}",
     ".token.legal{outline:3px solid #f5b301;outline-offset:1px;cursor:pointer;animation:pulse .7s infinite alternate}",
     "@keyframes pulse{from{box-shadow:0 0 0 2px rgba(245,179,1,.4)}to{box-shadow:0 0 0 7px rgba(245,179,1,.75)}}",
     ".dice{width:84px;height:84px;border-radius:16px;background:#fff;border:3px solid #17251d;font-size:44px;display:flex;align-items:center;justify-content:center;margin:8px auto;font-weight:900}",
@@ -1413,7 +1442,7 @@ function buildStandaloneHtml() {
     "<div class=\"log\" id=\"logBox\"></div>" +
     "<div class=\"btns\"><button class=\"gold\" id=\"exportBtn\" type=\"button\">⬇ Export this game file</button></div>" +
     "</div></div></section></main>" +
-    "<footer>GADMS by Branleash — v47 · Ludo</footer>";
+    "<footer>GADMS by Branleash — v48 · Ludo</footer>";
   var open = "<" + "script>", close = "<" + "/script>";
   return "<!DOCTYPE html>\n<html lang=\"" + lang + "\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -1443,6 +1472,6 @@ renderManual(); renderTools(); syncManual();
 loadDrafts();
 })();
 </script>
-<script src="/support.js?v=gadms47"></script>
-<script src="/branleash-hub.js?v=gadms47"></script>
+<script src="/support.js?v=gadms48"></script>
+<script src="/branleash-hub.js?v=gadms48"></script>
 </body></html>

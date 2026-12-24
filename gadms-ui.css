@@ -312,7 +312,7 @@ html.pro-dark .btn.ghost{background:#18211c !important;color:#a9e6c6 !important}
 }
 @media (prefers-reduced-motion:reduce){.sidebar.pro-shell,.pro-scrim{transition:none}}
 
-/* ===== GADMS v47 core styles (merged layers, original cascade order) ===== */
+/* ===== GADMS v48 core styles (merged layers, original cascade order) ===== */
 /* Branleash audit fix: fixed professional palette, no colour animation,
    readable contrast, clean layout stack, Urdu Nastaliq + RTL, pricing scroll.
    Loaded on every page; selectors are deliberately specific + !important
@@ -919,7 +919,7 @@ html[dir="rtl"] .v31-price-note{text-align:right}
 /* Urdu Nastaliq: select/option bhi, clipping nahi */
 html[lang="ur"] select,html.af-ur select{line-height:1.9!important;min-height:48px}
 
-/* GADMS v47: Hub / Support / Ask AI physical right in every language incl. RTL;
+/* GADMS v48: Hub / Support / Ask AI physical right in every language incl. RTL;
    compact mobile stack so fixed buttons do not cover hero CTAs. */
 html body #bhBtn{right:14px!important;left:auto!important}
 html body .sb-btn{right:18px!important;left:auto!important}
@@ -938,7 +938,7 @@ html[dir="rtl"] body .sb-btn,html[dir="rtl"] body .sb-panel{right:18px!important
   html body .hero{padding-bottom:84px}
 }
 
-/* GADMS v47 mobile: compact topbar + hero so hero CTAs sit above the fixed
+/* GADMS v48 mobile: compact topbar + hero so hero CTAs sit above the fixed
    Ask AI / Hub / Support stack instead of underneath it. */
 @media(max-width:760px){
   html body>.topbar{padding:10px 12px!important;gap:6px!important}
