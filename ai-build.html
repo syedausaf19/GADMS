@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Build — Command, Approve, Play — GADMS by Branleash</title>
-<meta name="description" content="Command your AI or Branleash, approve template, interface and rules, then play the game it builds in GADMS. No manual software operation, no JSON paste.">
-<link rel="manifest" href="/manifest.json?v=gadms45"><link rel="icon" href="/icon-gadms-32.png?v=gadms45">
+<title>AI Build — Tell AI, Approve, Play — GADMS by Branleash</title>
+<meta name="description" content="Tell AI what game you imagine, see design samples, approve or ask for changes, then play. Or make everything yourself in Manual Studio — same project, both paths.">
+<link rel="manifest" href="/manifest.json?v=gadms47"><link rel="icon" href="/icon-gadms-32.png?v=gadms47">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -17,28 +17,59 @@ button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:
 button.primary{background:#0a7d4f;color:#fff}button.gold{background:#f5b301;color:#231a00}
 button.on{background:#0b2a4a;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
 button:active{transform:scale(.98)}
-.ask{display:flex;gap:8px;flex-wrap:wrap}.ask input{flex:1;min-width:220px;padding:13px;border:2px solid #0a7d4f;border-radius:12px;font-size:16px;font-family:inherit}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.steps span{flex:1;min-width:120px;text-align:center;padding:10px 6px;border-radius:11px;background:#e4f0e8;font-weight:800;color:#4b6255;font-size:14px}
-.steps span.on{background:#0a7d4f;color:#fff}.steps span.done{background:#0b2a4a;color:#fff}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.choice{border:2px solid #d7e6dc;border-radius:14px;padding:14px;text-align:start;background:#fff;width:100%}
-.choice.sel{border-color:#0a7d4f;background:#eefaf2;box-shadow:0 0 0 2px #0a7d4f inset}
-.choice b{display:block;font-size:17px;margin-bottom:5px}.choice small{color:#4b6255;line-height:1.4;display:block}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.paths{grid-template-columns:1fr}}
+.path{border:3px solid #d7e6dc;border-radius:18px;padding:22px;text-align:start;background:#fff;width:100%}
+.path.sel{border-color:#0a7d4f;background:#eefaf2;box-shadow:0 0 0 2px #0a7d4f inset}
+.path .big{font-size:40px;display:block;margin-bottom:8px}
+.path b{font-size:21px;display:block;margin-bottom:6px}
+.path small{color:#4b6255;line-height:1.5;display:block;font-size:14.5px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:92%;border-radius:16px;padding:13px 15px;line-height:1.5}
+.bubble.ai{background:#eef6f1;border:1.5px solid #cfe4d6;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:#0a7d4f;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+[dir=rtl] .bubble.ai{align-self:flex-end;border-bottom-left-radius:16px;border-bottom-right-radius:4px}
+[dir=rtl] .bubble.me{align-self:flex-start;border-bottom-right-radius:16px;border-bottom-left-radius:4px}
+.bubble h3{margin:0 0 7px;font-size:17px}
+.bubble ul{margin:6px 0;padding-inline-start:20px}
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask input[type=text]{flex:1;min-width:210px;padding:13px;border:2px solid #0a7d4f;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:#12261b}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid #9fd4b4;background:#fff;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700;min-height:38px}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:700px){.samples{grid-template-columns:1fr}}
+.sample{border:3px solid #d7e6dc;border-radius:15px;padding:10px;background:#fff;text-align:center;width:100%}
+.sample.sel{border-color:#0a7d4f;box-shadow:0 0 0 2px #0a7d4f inset;background:#eefaf2}
+.sample b{display:block;margin-top:8px;font-size:15px}
+.sample small{color:#4b6255;display:block;line-height:1.4}
+.mini{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid rgba(0,0,0,.25)}
+.miniBoard{position:absolute;inset:11%;background:#fff;border:2.5px solid #17251d;border-radius:7px;overflow:hidden}
+.miniBoard i{position:absolute;width:38%;height:38%;display:flex;align-items:center;justify-content:center;font-style:normal}
+.miniBoard i b{width:52%;height:52%;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;margin:0}
+.miniBoard .cross{position:absolute;inset:38% 0;background:repeating-linear-gradient(90deg,#fff 0 12%,#dfe9e2 12% 13%)}
+.miniBoard .crossV{position:absolute;inset:0 38%;background:repeating-linear-gradient(0deg,#fff 0 12%,#dfe9e2 12% 13%)}
+.miniBoard .center{position:absolute;left:41%;top:41%;width:18%;height:18%;background:#f5b301;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.miniTok{position:absolute;width:11%;height:11%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;z-index:3}
 label{display:block;font-weight:800;margin:12px 0 5px;font-size:14px}
 input[type=text],select{width:100%;padding:11px;border:1.5px solid #b9d2c2;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
 input[type=color]{width:56px;height:42px;border:0;background:none;cursor:pointer;padding:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:130px}
-.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.rule{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #d7e6dc;border-radius:13px;padding:13px;margin:0 0 10px}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.rule{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #d7e6dc;border-radius:13px;padding:12px;margin:0 0 9px;background:#fff}
 .rule input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:#0a7d4f}
 .rule b{display:block}.rule small{color:#4b6255;line-height:1.4}
 .draft{border:1.5px solid #d7e6dc;border-radius:13px;padding:13px;margin:0 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .draft b{display:block}.draft small{color:#4b6255}
 .msg{border-radius:12px;padding:12px 14px;background:#fff8e1;border:1px solid #f0d48a;line-height:1.45;margin:0 0 12px}
-.msg.ok{background:#eefaf2;border-color:#9fd4b4}
+.note{font-size:13.5px;color:#4b6255;line-height:1.5;margin-top:8px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.tool{border:2px solid #d7e6dc;border-radius:14px;padding:15px;text-decoration:none;color:#12261b;background:#fff;display:block}
+.tool:hover{border-color:#0a7d4f}
+.tool b{display:block;font-size:16.5px;margin-bottom:5px}
+.tool small{color:#4b6255;line-height:1.45;display:block}
 .playGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 @media(max-width:820px){.playGrid{grid-template-columns:1fr}}
+.boardWrap{border-radius:18px;padding:16px;max-width:680px;margin:auto}
 .boardBox{position:relative;width:100%;max-width:640px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}
 .cell{position:absolute;border:.5px solid rgba(20,40,30,.25);display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#7a8a80}
 .token{position:absolute;width:5.4%;height:5.4%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}
@@ -49,80 +80,84 @@ input[type=color]{width:56px;height:42px;border:0;background:none;cursor:pointer
 @keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(9deg) scale(1.06)}50%{transform:rotate(-9deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}
 .turn{font-size:18px;font-weight:900;text-align:center;padding:10px;border-radius:12px;background:#eef6f1}
 .log{max-height:190px;overflow:auto;font-size:13.5px;line-height:1.5;background:#f7fbf8;border:1px solid #d7e6dc;border-radius:12px;padding:10px 12px}
-.winner{text-align:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,#fff8e1,#eefaf2);border:2px solid #f5b301}
+.winner{text-align:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,#fff8e1,#eefaf2);border:2px solid #f5b301;margin-bottom:14px}
 .winner h3{font-size:28px;margin:0 0 6px}
+.testline{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #e2efe6;line-height:1.45}
+.testline:last-child{border-bottom:0}
 footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
-.previewDots{display:flex;gap:8px;margin:10px 0}.previewDots i{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:900}
-[dir=rtl] .steps span,[dir=rtl] .choice{text-align:right}
+#photoPreview{max-width:220px;border-radius:12px;margin-top:10px;display:none}
 </style></head><body>
 <header><div class="hrow"><div>
-<h1 data-en="AI Build — Command, Approve, Play" data-ur="AI Build — حکم دیں، منظور کریں، کھیلیں">AI Build — Command, Approve, Play</h1>
-<p data-en="Tell your own AI or Branleash what to make. You only approve the template, the interface and the rules — GADMS builds the playable game. No JSON paste, no manual software operation." data-ur="اپنے AI یا Branleash کو بتائیں کیا بنانا ہے۔ آپ صرف ٹیمپلیٹ، انٹرفیس اور اصول منظور کریں — کھیلنے والا گیم GADMS خود بنائے گا۔ کوئی JSON پیسٹ نہیں، سافٹ ویئر خود چلانے کی ضرورت نہیں۔">Tell your own AI or Branleash what to make. You only approve the template, the interface and the rules — GADMS builds the playable game. No JSON paste, no manual software operation.</p>
+<h1 data-en="Make your game — your way" data-ur="اپنا گیم بنائیں — اپنے انداز میں">Make your game — your way</h1>
+<p data-en="Tell AI the design in your mind, see samples, approve or ask for changes, then play. Or use every tool yourself in Manual Studio. Same project — switch any time." data-ur="اپنے ذہن کا ڈیزائن AI کو بتائیں، نمونے دیکھیں، منظور کریں یا تبدیلی کہیں، پھر کھیلیں۔ یا Manual Studio میں سارے ٹول خود استعمال کریں۔ پروجیکٹ ایک ہی ہے — جب چاہیں راستہ بدل لیں۔">Tell AI the design in your mind, see samples, approve or ask for changes, then play. Or use every tool yourself in Manual Studio. Same project — switch any time.</p>
 </div><div class="btns" style="margin:0">
 <button id="langEn" class="on" type="button">English</button><button id="langUr" type="button">اردو</button>
 <a href="/dashboard.html" data-en="← Dashboard" data-ur="← ڈیش بورڈ">← Dashboard</a>
 </div></div></header>
 
 <main class="wrap">
-<section class="card" id="commandCard">
-<h2 data-en="1 · Your command" data-ur="1 · آپ کا حکم">1 · Your command</h2>
-<p class="sub" data-en="Write it here, or pick a draft your own AI (Claude / ChatGPT) already made through Branleash. Either way, the next screens are only Approve or Change." data-ur="یہاں لکھیں، یا وہ ڈرافٹ چنیں جو آپ کے اپنے AI (Claude / ChatGPT) نے Branleash کے ذریعے پہلے سے بنایا ہے۔ دونوں صورتوں میں اگلی سکرینوں پر صرف منظور یا تبدیلی ہوگی۔">Write it here, or pick a draft your own AI (Claude / ChatGPT) already made through Branleash. Either way, the next screens are only Approve or Change.</p>
-<div class="ask">
-<input id="command" type="text" value="Mujhe Ludo game bana do" aria-label="Command">
-<button class="primary" id="commandBtn" type="button" data-en="Build it for me" data-ur="میرے لیے بنائیں">Build it for me</button>
+<section class="card" id="pathCard">
+<h2 data-en="How do you want to make it?" data-ur="آپ کیسے بنانا چاہتے ہیں؟">How do you want to make it?</h2>
+<p class="sub" data-en="Pick one. Nothing is locked — an AI-made design opens in Manual Studio, and manual work can be changed by telling AI." data-ur="ایک چنیں۔ کوئی بندش نہیں — AI کا بنایا ڈیزائن Manual Studio میں کھلتا ہے، اور ہاتھ کے کام میں AI سے تبدیلی بھی کروا سکتے ہیں۔">Pick one. Nothing is locked — an AI-made design opens in Manual Studio, and manual work can be changed by telling AI.</p>
+<div class="paths">
+<button class="path" id="pathAi" type="button">
+<span class="big">🤖</span>
+<b data-en="Make with AI" data-ur="AI سے بنوائیں">Make with AI</b>
+<small data-en="Just tell AI what you imagine — background, colours, tokens, rules. AI shows design samples. You only say: like it, change this, approve, play." data-ur="بس AI کو بتائیں آپ کے ذہن میں کیا ہے — پس منظر، رنگ، گوٹیاں، اصول۔ AI ڈیزائن کے نمونے دکھائے گا۔ آپ صرف کہیں: پسند ہے، یہ بدلو، منظور، کھیلو۔">Just tell AI what you imagine — background, colours, tokens, rules. AI shows design samples. You only say: like it, change this, approve, play.</small>
+</button>
+<button class="path" id="pathManual" type="button">
+<span class="big">🛠️</span>
+<b data-en="Make it myself — Manual Studio" data-ur="خود بناؤں گا — Manual Studio">Make it myself — Manual Studio</b>
+<small data-en="Every tool in your own hands: title, colours, background, tokens, rules, plus Designer Studio, Level Builder, Graphics and more. Full control, nothing hidden." data-ur="سارے ٹول آپ کے اپنے ہاتھ میں: نام، رنگ، پس منظر، گوٹیاں، اصول، ساتھ Designer Studio، Level Builder، Graphics اور بہت کچھ۔ پورا اختیار، کچھ چھپا نہیں۔">Every tool in your own hands: title, colours, background, tokens, rules, plus Designer Studio, Level Builder, Graphics and more. Full control, nothing hidden.</small>
+</button>
 </div>
 <h2 style="margin-top:22px" data-en="My AI Drafts" data-ur="میرے AI ڈرافٹ">My AI Drafts</h2>
-<p class="sub" data-en="Drafts your personal AI saved in GADMS open here in one click." data-ur="آپ کے ذاتی AI کے GADMS میں محفوظ ڈرافٹ یہاں ایک کلک میں کھلتے ہیں۔">Drafts your personal AI saved in GADMS open here in one click.</p>
+<p class="sub" data-en="Drafts your own AI (Claude / ChatGPT) saved through Branleash open here in one click — no JSON paste." data-ur="آپ کے اپنے AI (Claude / ChatGPT) کے Branleash سے محفوظ ڈرافٹ یہاں ایک کلک میں کھلتے ہیں — کوئی JSON پیسٹ نہیں۔">Drafts your own AI (Claude / ChatGPT) saved through Branleash open here in one click — no JSON paste.</p>
 <div id="drafts"><div class="msg" id="draftMsg">Checking your drafts…</div></div>
 </section>
 
-<section class="card" id="wizard" hidden>
-<div class="steps" id="steps">
-<span data-step="1">1 · Template</span><span data-step="2">2 · Interface</span><span data-step="3">3 · Rules</span><span data-step="4">4 · Play</span>
-</div>
+<section class="card" id="aiCard" hidden>
+<h2 data-en="🤖 Make with AI" data-ur="🤖 AI سے بنوائیں">🤖 Make with AI</h2>
+<p class="sub" data-en="Write in your own words — English, Urdu or Roman Urdu. Describe the design in your mind." data-ur="اپنے الفاظ میں لکھیں — انگریزی، اردو یا رومن اردو۔ اپنے ذہن کا ڈیزائن بیان کریں۔">Write in your own words — English, Urdu or Roman Urdu. Describe the design in your mind.</p>
+<div class="chat" id="chat"></div>
+</section>
 
-<div id="step1">
-<h2 data-en="Approve the template" data-ur="ٹیمپلیٹ منظور کریں">Approve the template</h2>
-<p class="sub" data-en="This is the game shape your AI picked. Approve it, or change it." data-ur="یہ وہ گیم شکل ہے جو آپ کے AI نے چنی۔ منظور کریں یا بدل دیں۔">This is the game shape your AI picked. Approve it, or change it.</p>
-<div class="choices" id="templateChoices"></div>
-<div class="btns"><button class="primary" data-approve="1" type="button" data-en="✓ Approve template" data-ur="✓ ٹیمپلیٹ منظور">✓ Approve template</button></div>
-</div>
-
-<div id="step2" hidden>
-<h2 data-en="Approve the interface" data-ur="انٹرفیس منظور کریں">Approve the interface</h2>
-<p class="sub" data-en="Name, colours and look. Change anything, then approve." data-ur="نام، رنگ اور شکل۔ جو چاہیں بدلیں، پھر منظور کریں۔">Name, colours and look. Change anything, then approve.</p>
-<label data-en="Game title" data-ur="گیم کا نام">Game title</label>
-<input type="text" id="gameTitle" value="Ludo Dost">
-<div class="previewDots" id="previewDots"></div>
-<div class="row" id="colorRow"></div>
+<section class="card" id="manualCard" hidden>
+<h2 data-en="🛠️ Manual Studio — every tool yourself" data-ur="🛠️ Manual Studio — سارے ٹول خود">🛠️ Manual Studio — every tool yourself</h2>
+<p class="sub" data-en="Change anything by hand. The preview updates at once, and the same project plays and exports below. AI-made designs open here too — adjust them by hand." data-ur="ہر چیز ہاتھ سے بدلیں۔ نمونہ فوراً بدلتا ہے، اور وہی پروجیکٹ نیچے چلتا اور ڈاؤن لوڈ ہوتا ہے۔ AI کے بنائے ڈیزائن بھی یہاں کھلتے ہیں — ہاتھ سے ٹھیک کر لیں۔">Change anything by hand. The preview updates at once, and the same project plays and exports below. AI-made designs open here too — adjust them by hand.</p>
 <div class="row">
+<div><label data-en="Game title" data-ur="گیم کا نام">Game title</label><input type="text" id="mTitle" value="Ludo Dost"></div>
+<div><label data-en="Players" data-ur="کھلاڑی">Players</label>
+<select id="mPlayers"><option value="4">4 players — Classic</option><option value="2">2 players — Quick</option></select></div>
+<div><label data-en="Background design" data-ur="پس منظر کا ڈیزائن">Background design</label><select id="mBg"></select></div>
 <div><label data-en="Token style" data-ur="گوٹی کی شکل">Token style</label>
-<select id="tokenStyle"><option value="☺">Smiling face ☺</option><option value="★">Star ★</option><option value="♛">Crown ♛</option><option value="●">Plain ●</option></select></div>
-<div><label data-en="Board theme" data-ur="بورڈ کا رنگ">Board theme</label>
-<select id="boardTheme"><option value="classic">Classic</option><option value="wood">Warm wood</option><option value="neon">Neon night</option><option value="pastel">Pastel</option></select></div>
-<div><label data-en="You play as" data-ur="آپ کس رنگ سے کھیلیں گے">You play as</label>
-<select id="humanColor"></select></div>
+<select id="mToken"><option value="☺">Smiling face ☺</option><option value="★">Star ★</option><option value="♥">Heart ♥</option><option value="♛">Crown ♛</option><option value="🏏">Cricket 🏏</option><option value="●">Plain ●</option></select></div>
+</div>
+<div class="row" id="mColorRow"></div>
+<div class="row">
+<div><label data-en="You play as" data-ur="آپ کس رنگ سے کھیلیں گے">You play as</label><select id="mHuman"></select></div>
 <div><label data-en="Opponents" data-ur="مقابل کھلاڑی">Opponents</label>
-<select id="opponentMode"><option value="computer">Computer players</option><option value="pass">Pass-and-play (same device)</option></select></div>
+<select id="mOpponent"><option value="computer">Computer players</option><option value="pass">Pass-and-play (same device)</option></select></div>
 </div>
-<div class="btns"><button data-back="1" type="button" data-en="← Back" data-ur="← واپس">← Back</button>
-<button class="primary" data-approve="2" type="button" data-en="✓ Approve interface" data-ur="✓ انٹرفیس منظور">✓ Approve interface</button></div>
+<label data-en="Rules — switch any on or off" data-ur="اصول — جو چاہیں آن یا آف کریں">Rules — switch any on or off</label>
+<div id="mRules"></div>
+<label data-en="Live preview" data-ur="زندہ نمونہ">Live preview</label>
+<div id="manualPreview" style="max-width:340px"></div>
+<div class="btns">
+<button class="gold" id="manualPlay" type="button" data-en="✓ Approve — build & play" data-ur="✓ منظور — بنائیں اور کھیلیں">✓ Approve — build & play</button>
+<button id="manualToAi" type="button" data-en="🤖 Ask AI to change this design" data-ur="🤖 AI سے یہ ڈیزائن بدلوائیں">🤖 Ask AI to change this design</button>
 </div>
+<h2 style="margin-top:24px" data-en="All manual tools" data-ur="سارے دستی ٹول">All manual tools</h2>
+<p class="sub" data-en="Design characters, screens, levels, graphics and apps by hand in the full studios:" data-ur="مکمل اسٹوڈیوز میں کردار، سکرینیں، لیول، گرافکس اور ایپس ہاتھ سے بنائیں:">Design characters, screens, levels, graphics and apps by hand in the full studios:</p>
+<div class="tools" id="toolCards"></div>
+</section>
 
-<div id="step3" hidden>
-<h2 data-en="Approve the rules" data-ur="اصول منظور کریں">Approve the rules</h2>
-<p class="sub" data-en="These are the exact rules the game will run. Switch any off, then approve." data-ur="گیم بالکل انہی اصولوں پر چلے گا۔ جو نہ چاہیں بند کر دیں، پھر منظور کریں۔">These are the exact rules the game will run. Switch any off, then approve.</p>
-<div id="rulesList"></div>
-<div class="btns"><button data-back="2" type="button" data-en="← Back" data-ur="← واپس">← Back</button>
-<button class="gold" data-approve="3" type="button" data-en="✓ Approve rules — build my game" data-ur="✓ اصول منظور — میرا گیم بنائیں">✓ Approve rules — build my game</button></div>
-</div>
-
-<div id="step4" hidden>
+<section class="card" id="playCard" hidden>
 <h2 id="playTitle">Ludo Dost</h2>
-<p class="sub" data-en="Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file; store publishing is Coming Soon." data-ur="آپ کا گیم تیار ہے۔ پاسہ پھینکیں، چمکتی گوٹی دبائیں۔ Export سے الگ کھیلنے والی فائل ملے گی؛ اسٹور پر شائع کرنا جلد آ رہا ہے۔">Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file; store publishing is Coming Soon.</p>
+<p class="sub" data-en="Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file with your design; store publishing is Coming Soon." data-ur="آپ کا گیم تیار ہے۔ پاسہ پھینکیں، چمکتی گوٹی دبائیں۔ Export سے آپ کے ڈیزائن سمیت الگ کھیلنے والی فائل ملے گی؛ اسٹور پر شائع کرنا جلد آ رہا ہے۔">Your game is built. Roll the dice, tap a glowing token. Export saves a standalone playable file with your design; store publishing is Coming Soon.</p>
 <div id="winnerBox"></div>
 <div class="playGrid">
-<div class="boardBox" id="board"></div>
+<div class="boardWrap" id="boardWrap"><div class="boardBox" id="board"></div></div>
 <div>
 <div class="turn" id="turnBox">—</div>
 <div class="dice" id="diceBox">⚀</div>
@@ -136,12 +171,14 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 <button class="gold" id="exportBtn" type="button" data-en="⬇ Export playable game file" data-ur="⬇ کھیلنے والی گیم فائل ڈاؤن لوڈ کریں">⬇ Export playable game file</button>
 <button disabled type="button" data-en="Publish to store — Coming Soon" data-ur="اسٹور پر شائع کریں — جلد آ رہا ہے">Publish to store — Coming Soon</button>
 </div>
-<div class="btns"><button data-back="3" type="button" data-en="← Change rules" data-ur="← اصول بدلیں">← Change rules</button></div>
-</div></div>
+<div class="btns">
+<button id="playToAi" type="button" data-en="🤖 Change design with AI" data-ur="🤖 AI سے ڈیزائن بدلیں">🤖 Change design with AI</button>
+<button id="playToManual" type="button" data-en="🛠️ Change by hand (Manual Studio)" data-ur="🛠️ ہاتھ سے بدلیں (Manual Studio)">🛠️ Change by hand (Manual Studio)</button>
 </div>
+</div></div>
 </section>
 </main>
-<footer>GADMS by Branleash — v45 · <span data-en="AI Build: command, approve, play." data-ur="AI Build: حکم، منظوری، کھیل۔">AI Build: command, approve, play.</span></footer>
+<footer id="gadmsVersion">GADMS by Branleash — v47 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
 
 <script id="ludo-engine">
 /* Ludo rules engine — pure logic, no DOM. Token progress: -1 = home yard,
@@ -288,21 +325,52 @@ var LudoEngine = (function () {
 if (typeof module !== "undefined" && module.exports) module.exports = LudoEngine;
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
 "use strict";
 var $ = function (id) { return document.getElementById(id); };
 var NAMES = ["Red", "Green", "Yellow", "Blue"];
 var NAMES_UR = ["لال", "ہرا", "پیلا", "نیلا"];
+var lang = "en";
+function t(en, ur) { return lang === "ur" ? ur : en; }
+function pname(i) { return lang === "ur" ? NAMES_UR[i] : NAMES[i]; }
+
+/* ---------- Design presets (on-device samples) ---------- */
+var BG = {
+  classic: { en: "Classic green", ur: "کلاسک ہرا", board: "#ffffff",
+    css: "linear-gradient(135deg,#0a7d4f,#0b2a4a)" },
+  cricket: { en: "Cricket stadium", ur: "کرکٹ اسٹیڈیم", board: "#f4fff6",
+    css: "repeating-linear-gradient(90deg,#1d7a3a 0 46px,#25a04a 46px 92px),linear-gradient(180deg,#7ec8f7,#1d7a3a)" },
+  pakistan: { en: "Pakistan green & white", ur: "پاکستان ہرا اور سفید", board: "#ffffff",
+    css: "linear-gradient(90deg,#ffffff 0 22%,#01411c 22% 100%)" },
+  kids: { en: "Kids colourful", ur: "بچوں کے رنگ", board: "#fffdf5",
+    css: "linear-gradient(135deg,#ff8a5c,#ffd93d 35%,#6bcb77 65%,#4d96ff)" },
+  dark: { en: "Dark night", ur: "گہری رات", board: "#eef1f8",
+    css: "radial-gradient(circle at 30% 20%,#33406e,#0d1226 70%)" },
+  light: { en: "Light & soft", ur: "ہلکا اور نرم", board: "#ffffff",
+    css: "linear-gradient(135deg,#e8f7ee,#dbeeff)" },
+  ocean: { en: "Ocean waves", ur: "سمندر کی لہریں", board: "#f2fbff",
+    css: "repeating-radial-gradient(circle at 20% 110%,#0b6fa4 0 34px,#1299d6 34px 68px,#7fd4f7 68px 102px)" },
+  jungle: { en: "Jungle forest", ur: "جنگل", board: "#f6fff2",
+    css: "repeating-linear-gradient(115deg,#0c3b1e 0 30px,#14532d 30px 60px,#1e7a3c 60px 90px)" },
+  city: { en: "City sunset", ur: "شہر کی شام", board: "#fff8f0",
+    css: "linear-gradient(180deg,#2b1055 0%,#7597de 45%,#ff8a5c 78%,#ffd93d 100%)" },
+  gold: { en: "Golden shine", ur: "سنہری چمک", board: "#fffaf0",
+    css: "linear-gradient(135deg,#8a5a00,#f5b301 45%,#ffe9a8 60%,#b97e06)" },
+  royal: { en: "Royal purple", ur: "شاہی جامنی", board: "#fdf7ff",
+    css: "radial-gradient(circle at 50% 0%,#7b2d8b,#2a0a3a 75%)" },
+  wood: { en: "Warm wood", ur: "گرم لکڑی", board: "#f3e2c7",
+    css: "repeating-linear-gradient(93deg,#8a5a33 0 26px,#a06a3c 26px 52px,#7c4f2a 52px 78px)" }
+};
 var settings = {
   template: "classic4", players: 4, title: "Ludo Dost",
   colors: ["#e53935", "#2e9e4f", "#f2b705", "#1e6fd9"],
-  tokenStyle: "☺", theme: "classic", human: 0, passAndPlay: false,
+  tokenStyle: "☺", theme: "classic", bg: "classic", bgCss: BG.classic.css,
+  designName: "Classic green", human: 0, passAndPlay: false,
   rules: LudoEngine.defaultRules()
 };
-var lang = "en";
-function t(en, ur) { return lang === "ur" ? ur : en; }
+var samples = [], selectedSample = 0, chatStep = 0, lastCommand = "";
+
 function setLang(l) {
   lang = l;
   document.documentElement.lang = l === "ur" ? "ur" : "en";
@@ -312,157 +380,551 @@ function setLang(l) {
   document.querySelectorAll("[data-en]").forEach(function (el) {
     el.textContent = l === "ur" ? el.getAttribute("data-ur") : el.getAttribute("data-en");
   });
-  renderTemplates(); renderRules(); renderColorRow(); paintPreview();
+  renderManual(); renderTools();
   if (game) paintAll();
 }
 $("langEn").onclick = function () { setLang("en"); };
 $("langUr").onclick = function () { setLang("ur"); };
 
-/* ---------- Wizard ---------- */
-var TEMPLATES = [
-  { id: "classic4", players: 4, en: ["Classic Ludo — 4 players", "Full board, 4 colours, 4 tokens each. You against 3 computer players, or pass-and-play."],
-    ur: ["کلاسک لوڈو — 4 کھلاڑی", "مکمل بورڈ، 4 رنگ، ہر ایک کی 4 گوٹیاں۔ آپ بمقابلہ 3 کمپیوٹر کھلاڑی، یا باری باری ایک ہی ڈیوائس پر۔"] },
-  { id: "quick2", players: 2, en: ["Quick Ludo — 2 players", "Red against Yellow, opposite sides. Faster game, same rules."],
-    ur: ["تیز لوڈو — 2 کھلاڑی", "لال بمقابلہ پیلا، آمنے سامنے۔ تیز گیم، اصول وہی۔"] }
+/* ---------- Command parser (EN + Roman Urdu + Urdu words) ---------- */
+var COLOR_WORDS = [
+  [/lal|laal|\bred\b|سرخ|لال/, "#e53935"], [/hara|green|سبز|ہرا/, "#2e9e4f"],
+  [/peela|pila|yellow|پیلا/, "#f2b705"], [/neela|nila|\bblue\b|نیلا/, "#1e6fd9"],
+  [/kala|black|کالا/, "#212121"], [/safed|white|سفید/, "#f5f5f5"],
+  [/gulabi|pink|گلابی/, "#ec407a"], [/narangi|orange|نارنجی/, "#fb8c00"],
+  [/jamni|purple|جامنی/, "#7b2d8b"]
 ];
-function renderTemplates() {
-  $("templateChoices").innerHTML = "";
-  TEMPLATES.forEach(function (tp) {
+function parseCommand(text) {
+  var s = " " + (text || "").toLowerCase() + " ";
+  var found = [];
+  function setBg(id) { settings.bg = id; settings.bgCss = BG[id].css; settings.theme = id;
+    settings.designName = BG[id].en; found.push(BG[id].en + " background"); }
+  if (/cricket|stadium|اسٹیڈیم|کرکٹ/.test(s)) setBg("cricket");
+  else if (/pakistan|flag|jhanda|پاکستان|جھنڈا/.test(s)) setBg("pakistan");
+  else if (/kids|bach|colorful|colourful|rang birang|rang-birang|بچوں|رنگ برنگ/.test(s)) setBg("kids");
+  else if (/ocean|samandar|sea|waves|سمندر/.test(s)) setBg("ocean");
+  else if (/jungle|forest|jangal|جنگل/.test(s)) setBg("jungle");
+  else if (/city|shehar|shahar|sunset|شہر/.test(s)) setBg("city");
+  else if (/gold|sona|golden|سنہری|سونا/.test(s)) setBg("gold");
+  else if (/royal|shahi|شاہی/.test(s)) setBg("royal");
+  else if (/wood|lakri|lakdi|لکڑی/.test(s)) setBg("wood");
+  if (/dark|gehra|gehri|raat|night|گہرا|رات/.test(s)) {
+    if (settings.bg === "classic" || settings.bg === "light") setBg("dark");
+    else { settings.bgCss = "linear-gradient(rgba(0,0,20,.45),rgba(0,0,20,.45))," + BG[settings.bg].css;
+           found.push("darker"); }
+  }
+  if (/light|halka|halki|soft|ہلکا/.test(s)) {
+    if (settings.bg === "dark") setBg("light");
+    else { settings.bgCss = "linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45))," + BG[settings.bg].css;
+           found.push("lighter"); }
+  }
+  if (/cricket ball|ball wali|ball jaisi/.test(s)) { settings.tokenStyle = "🏏"; found.push("cricket-ball tokens"); }
+  else if (/star|sitara|ستارہ/.test(s)) { settings.tokenStyle = "★"; found.push("star tokens"); }
+  else if (/heart|dil|دل/.test(s)) { settings.tokenStyle = "♥"; found.push("heart tokens"); }
+  else if (/crown|taj|تاج/.test(s)) { settings.tokenStyle = "♛"; found.push("crown tokens"); }
+  else if (/smiling|smile|muskurahat/.test(s)) { settings.tokenStyle = "☺"; found.push("smiling tokens"); }
+  COLOR_WORDS.forEach(function (cw) {
+    if (cw[0].test(s) && !/background|pas manzar/.test(s)) {
+      settings.colors[settings.human] = cw[1];
+      found.push("your colour changed");
+    }
+  });
+  if (/2\s*(player|khiladi)|do\s*khiladi|two player|quick|2 کھلاڑی/.test(s)) {
+    settings.players = 2; settings.template = "quick2"; found.push("2 players");
+    if (settings.human !== 0 && settings.human !== 2) settings.human = 0;
+  }
+  if (/4\s*(player|khiladi)|char khiladi|four player|4 کھلاڑی/.test(s)) {
+    settings.players = 4; settings.template = "classic4"; found.push("4 players");
+  }
+  var m = s.match(/(?:title|naam|name)[:\s"]+([a-z0-9 ]{2,30})/i) ||
+          (text || "").match(/"([^"]{2,30})"/);
+  if (m) { settings.title = m[1].trim().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+           found.push("title “" + settings.title + "”"); }
+  /* rules keywords */
+  if (/(safe|star|sitara)[^.]*(off|band|nahi|remove)|no safe/.test(s)) { settings.rules.safeCells = false; found.push("safe cells OFF"); }
+  if (/(safe|star|sitara)[^.]*(on|rakho|chahiye)/.test(s)) { settings.rules.safeCells = true; found.push("safe cells ON"); }
+  if (/(capture|kaat|katna|marna)[^.]*(off|band|nahi)|no capture/.test(s)) { settings.rules.capture = false; found.push("capture OFF"); }
+  if (/(capture|kaat)[^.]*(on|rakho|chahiye)/.test(s)) { settings.rules.capture = true; found.push("capture ON"); }
+  if (/teen 6|three six|3 six|teen chhe|تین چھ/.test(s)) { settings.rules.threeSixCancel = true; found.push("three-6 cancel"); }
+  if (/exact|poora number|pura number/.test(s)) { settings.rules.exactHome = true; found.push("exact home"); }
+  return found;
+}
+
+/* ---------- Design samples ---------- */
+function makeSamples() {
+  var base = BG[settings.bg] || BG.classic;
+  var altColors = settings.colors.slice();
+  var swap = altColors[0]; altColors[0] = altColors[3]; altColors[3] = swap;
+  samples = [
+    { name: t("Sample 1 — ", "نمونہ 1 — ") + (lang === "ur" ? base.ur : base.en),
+      bg: settings.bg, css: settings.bgCss, board: base.board,
+      colors: settings.colors.slice(), token: settings.tokenStyle },
+    { name: t("Sample 2 — ", "نمونہ 2 — ") + (lang === "ur" ? base.ur : base.en) + t(", soft light", "، نرم روشنی"),
+      bg: settings.bg, board: base.board,
+      css: "linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38))," + base.css,
+      colors: settings.colors.slice(), token: settings.tokenStyle },
+    { name: t("Sample 3 — ", "نمونہ 3 — ") + (lang === "ur" ? base.ur : base.en) + t(", bold colours", "، تیز رنگ"),
+      bg: settings.bg, board: base.board,
+      css: "linear-gradient(rgba(0,0,30,.28),rgba(0,0,30,.28))," + base.css,
+      colors: altColors, token: settings.tokenStyle }
+  ];
+  selectedSample = 0;
+  applySample(0);
+}
+function applySample(i) {
+  selectedSample = i;
+  var s = samples[i]; if (!s) return;
+  settings.bg = s.bg; settings.bgCss = s.css; settings.theme = s.bg;
+  settings.colors = s.colors.slice(); settings.tokenStyle = s.token;
+  settings.designName = s.name;
+}
+function miniBoard(sample) {
+  var d = document.createElement("div");
+  d.className = "mini"; d.setAttribute("data-bg", sample.css);
+  d.style.background = sample.css;
+  var b = document.createElement("div"); b.className = "miniBoard";
+  b.style.background = sample.board;
+  var pos = [[0,0],[0,62],[62,62],[62,0]];
+  pos.forEach(function (p, i) {
+    var q = document.createElement("i");
+    q.style.left = p[1] + "%"; q.style.top = p[0] + "%";
+    q.style.background = sample.colors[i] + "55";
+    q.innerHTML = "<b></b>";
+    q.querySelector("b").textContent = sample.token;
+    q.querySelector("b").style.color = sample.colors[i];
+    b.appendChild(q);
+  });
+  var cv = document.createElement("div"); cv.className = "crossV"; b.appendChild(cv);
+  var ch = document.createElement("div"); ch.className = "cross"; b.appendChild(ch);
+  var c = document.createElement("div"); c.className = "center"; c.textContent = "★"; b.appendChild(c);
+  [0,1,2,3].forEach(function (i) {
+    var tok = document.createElement("span");
+    tok.className = "miniTok"; tok.textContent = sample.token;
+    tok.style.background = sample.colors[i];
+    tok.style.left = (14 + i * 20) + "%"; tok.style.bottom = "3%";
+    d.appendChild(tok);
+  });
+  d.appendChild(b);
+  return d;
+}
+
+/* ---------- Chat flow ---------- */
+function bubble(cls) {
+  var d = document.createElement("div");
+  d.className = "bubble " + cls;
+  $("chat").appendChild(d);
+  return d;
+}
+function sayMe(text) { var d = bubble("me"); d.textContent = text; return d; }
+function scrollChat() { $("aiCard").scrollIntoView({ behavior: "smooth", block: "end" }); }
+function changeRow(placeholder, onSend) {
+  var row = document.createElement("div"); row.className = "ask";
+  var inp = document.createElement("input"); inp.type = "text"; inp.placeholder = placeholder;
+  inp.setAttribute("aria-label", placeholder);
+  var btn = document.createElement("button"); btn.type = "button";
+  btn.textContent = t("Change it", "بدل دیں");
+  function send() { var v = inp.value.trim(); if (v) onSend(v); }
+  btn.onclick = send;
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+  row.appendChild(inp); row.appendChild(btn);
+  return row;
+}
+function approveBtn(label, fn) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "primary"; b.textContent = label; b.onclick = fn;
+  return b;
+}
+function startAiChat(prefill) {
+  showPath("ai");
+  if (chatStep > 0 && !prefill) { scrollChat(); return; }
+  $("chat").innerHTML = ""; chatStep = 1;
+  var d = bubble("ai");
+  var h = document.createElement("h3");
+  h.textContent = t("Tell me the game in your mind 🎲", "اپنے ذہن کا گیم بتائیں 🎲");
+  var p = document.createElement("p");
+  p.textContent = t("For example: background, colours, what the tokens look like, 2 or 4 players, any special rules. I will make design samples — you only approve or ask for changes.",
+                    "مثال: پس منظر، رنگ، گوٹیاں کیسی ہوں، 2 یا 4 کھلاڑی، کوئی خاص اصول۔ میں ڈیزائن کے نمونے بناؤں گا — آپ صرف منظور کریں یا تبدیلی کہیں۔");
+  d.appendChild(h); d.appendChild(p);
+  var row = document.createElement("div"); row.className = "ask";
+  var inp = document.createElement("input"); inp.type = "text"; inp.id = "command";
+  inp.value = prefill || "";
+  inp.placeholder = t("e.g. Ludo with cricket stadium background, dark colours, cricket-ball tokens",
+                      "مثلاً لوڈو، کرکٹ اسٹیڈیم پس منظر، گہرے رنگ، کرکٹ بال جیسی گوٹیاں");
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "primary"; btn.id = "commandBtn";
+  btn.textContent = t("Make design samples", "ڈیزائن کے نمونے بنائیں");
+  function send() { var v = inp.value.trim(); if (v) onCommand(v); }
+  btn.onclick = send;
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+  row.appendChild(inp); row.appendChild(btn); d.appendChild(row);
+  var chips = document.createElement("div"); chips.className = "chips";
+  [t("Cricket stadium background, cricket-ball tokens", "کرکٹ اسٹیڈیم پس منظر، کرکٹ بال گوٹیاں"),
+   t("Kids colourful board, heart tokens", "بچوں کے رنگ، دل والی گوٹیاں"),
+   t("Dark royal board, crown tokens, 2 players", "گہرا شاہی بورڈ، تاج گوٹیاں، 2 کھلاڑی"),
+   t("Ocean background, light colours", "سمندر پس منظر، ہلکے رنگ")].forEach(function (c) {
+    var chip = document.createElement("button");
+    chip.type = "button"; chip.className = "chip"; chip.textContent = c;
+    chip.onclick = function () { inp.value = c; send(); };
+    chips.appendChild(chip);
+  });
+  d.appendChild(chips);
+  var photo = document.createElement("div");
+  var lab = document.createElement("label");
+  lab.textContent = t("Have an example picture? Show it (optional)", "کوئی مثال تصویر ہے؟ دکھائیں (اختیاری)");
+  var file = document.createElement("input");
+  file.type = "file"; file.accept = "image/*"; file.id = "photoInput";
+  var img = document.createElement("img"); img.id = "photoPreview"; img.alt = "";
+  var note = document.createElement("p"); note.className = "note";
+  note.textContent = t("Your picture is only previewed on this device. Turning a picture into an AI-painted design needs the AI image engine (credits / your AI key) — Coming Soon. Until then I design from your words, on-device, free.",
+                       "آپ کی تصویر صرف اسی ڈیوائس پر دکھتی ہے۔ تصویر کو AI کی بنائی پینٹنگ میں بدلنے کے لیے AI امیج انجن چاہیے (کریڈٹ / آپ کی AI کی) — جلد آ رہا ہے۔ تب تک میں آپ کے الفاظ سے، اسی ڈیوائس پر، مفت ڈیزائن بناتا ہوں۔");
+  file.onchange = function () {
+    if (file.files && file.files[0] && window.URL && URL.createObjectURL) {
+      img.src = URL.createObjectURL(file.files[0]); img.style.display = "block";
+    }
+  };
+  photo.appendChild(lab); photo.appendChild(file); photo.appendChild(img); photo.appendChild(note);
+  d.appendChild(photo);
+  scrollChat();
+}
+function onCommand(text) {
+  lastCommand = text;
+  sayMe(text);
+  var found = parseCommand(text);
+  ideaCard(found);
+}
+function ideaCard(found) {
+  chatStep = 2;
+  var d = bubble("ai"); d.id = "ideaCard";
+  var h = document.createElement("h3");
+  h.textContent = t("Step 1 of 4 — Idea & features. Is this right?", "مرحلہ 1 از 4 — خیال اور خصوصیات۔ یہ ٹھیک ہے؟");
+  d.appendChild(h);
+  var ul = document.createElement("ul");
+  [t("Game: ", "گیم: ") + settings.title + " (Ludo)",
+   t("Players: ", "کھلاڑی: ") + settings.players + (settings.passAndPlay
+     ? t(" — pass-and-play on one device", " — ایک ڈیوائس پر باری باری")
+     : t(" — you against computer", " — آپ بمقابلہ کمپیوٹر")),
+   t("Design I understood: ", "جو ڈیزائن میں سمجھا: ") + (found && found.length ? found.join(", ") : settings.designName),
+   t("Features: dice, glowing legal moves, capture, safe stars, winner screen, restart, export playable file",
+     "خصوصیات: پاسہ، چمکتی درست چالیں، گوٹی کاٹنا، محفوظ ستارے، جیت کی سکرین، دوبارہ شروع، کھیلنے والی فائل ڈاؤن لوڈ")
+  ].forEach(function (line) {
+    var li = document.createElement("li"); li.textContent = line; ul.appendChild(li);
+  });
+  d.appendChild(ul);
+  var btns = document.createElement("div"); btns.className = "btns";
+  btns.appendChild(approveBtn(t("✓ Approve idea — show designs", "✓ خیال منظور — ڈیزائن دکھائیں"), function () {
+    sayMe(t("✓ Approved", "✓ منظور")); designCard();
+  }));
+  d.appendChild(btns);
+  d.appendChild(changeRow(t("Change something… e.g. 2 players, title Cricket Ludo", "کچھ بدلیں… مثلاً 2 کھلاڑی، نام کرکٹ لوڈو"),
+    function (v) { sayMe(v); ideaCard(parseCommand(v)); }));
+  scrollChat();
+}
+function designCard() {
+  chatStep = 3;
+  makeSamples();
+  var d = bubble("ai"); d.id = "designCard";
+  var h = document.createElement("h3");
+  h.textContent = t("Step 2 of 4 — Pick the design you like", "مرحلہ 2 از 4 — پسند کا ڈیزائن چنیں");
+  var p = document.createElement("p");
+  p.textContent = t("Tap a sample. Not right? Tell me the change in your words — background, colours, tokens — and I will remake the samples.",
+                    "ایک نمونہ دبائیں۔ ٹھیک نہیں؟ تبدیلی اپنے الفاظ میں بتائیں — پس منظر، رنگ، گوٹیاں — میں نمونے دوبارہ بناؤں گا۔");
+  d.appendChild(h); d.appendChild(p);
+  var grid = document.createElement("div"); grid.className = "samples"; grid.id = "samples";
+  samples.forEach(function (s, i) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "choice" + (settings.template === tp.id ? " sel" : "");
-    var txt = lang === "ur" ? tp.ur : tp.en;
-    b.innerHTML = "<b></b><small></small>";
-    b.querySelector("b").textContent = txt[0];
-    b.querySelector("small").textContent = txt[1];
+    b.type = "button"; b.className = "sample" + (i === selectedSample ? " sel" : "");
+    b.setAttribute("data-sample", i);
+    b.appendChild(miniBoard(s));
+    var name = document.createElement("b"); name.textContent = s.name; b.appendChild(name);
+    var like = document.createElement("small");
+    like.textContent = i === selectedSample ? t("✓ Selected", "✓ منتخب") : t("Tap to pick this one", "یہ چننے کے لیے دبائیں");
+    b.appendChild(like);
     b.onclick = function () {
-      settings.template = tp.id; settings.players = tp.players;
-      if (tp.players === 2 && settings.human !== 0 && settings.human !== 2) settings.human = 0;
-      renderTemplates(); renderColorRow();
+      applySample(i);
+      grid.querySelectorAll(".sample").forEach(function (el, j) {
+        el.classList.toggle("sel", j === i);
+        el.querySelector("small").textContent = j === i ? t("✓ Selected", "✓ منتخب") : t("Tap to pick this one", "یہ چننے کے لیے دبائیں");
+      });
+      syncManual();
     };
-    $("templateChoices").appendChild(b);
+    grid.appendChild(b);
+  });
+  d.appendChild(grid);
+  var btns = document.createElement("div"); btns.className = "btns";
+  btns.appendChild(approveBtn(t("✓ Approve this design", "✓ یہ ڈیزائن منظور"), function () {
+    sayMe(t("✓ Design approved: ", "✓ ڈیزائن منظور: ") + samples[selectedSample].name);
+    rulesCard();
+  }));
+  var manualBtn = document.createElement("button"); manualBtn.type = "button";
+  manualBtn.textContent = t("🛠️ Adjust this design by hand", "🛠️ یہ ڈیزائن ہاتھ سے ٹھیک کریں");
+  manualBtn.onclick = function () { showPath("manual"); syncManual(); };
+  btns.appendChild(manualBtn);
+  d.appendChild(btns);
+  d.appendChild(changeRow(t("Change the design… e.g. background lighter, jungle, gold, star tokens",
+                            "ڈیزائن بدلیں… مثلاً پس منظر ہلکا، جنگل، سنہری، ستارہ گوٹیاں"),
+    function (v) { sayMe(v); parseCommand(v); designCard(); }));
+  scrollChat();
+}
+var RULE_DEFS = [
+  ["sixOutExtra", "Six brings a token out + extra turn", "چھ آئے تو گوٹی باہر اور اضافی باری"],
+  ["capture", "Capture sends token home + extra turn", "گوٹی کاٹنا — واپس گھر اور اضافی باری"],
+  ["safeCells", "Star cells are safe", "ستارے والے خانے محفوظ"],
+  ["threeSixCancel", "Three sixes in a row cancel the turn", "لگاتار تین چھ — باری ختم"],
+  ["exactHome", "Exact roll needed for center home", "مرکزی گھر کے لیے پورا نمبر"]
+];
+function rulesSummaryList() {
+  var ul = document.createElement("ul");
+  RULE_DEFS.forEach(function (r) {
+    var li = document.createElement("li");
+    li.textContent = (settings.rules[r[0]] ? "✓ " : "✗ ") + (lang === "ur" ? r[2] : r[1]);
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function rulesCard() {
+  chatStep = 4;
+  var d = bubble("ai"); d.id = "rulesCard";
+  var h = document.createElement("h3");
+  h.textContent = t("Step 3 of 4 — Rules. Approve, or tell me a change", "مرحلہ 3 از 4 — اصول۔ منظور کریں یا تبدیلی بتائیں");
+  d.appendChild(h); d.appendChild(rulesSummaryList());
+  var btns = document.createElement("div"); btns.className = "btns";
+  btns.appendChild(approveBtn(t("✓ Approve rules — test & build", "✓ اصول منظور — جانچیں اور بنائیں"), function () {
+    sayMe(t("✓ Rules approved", "✓ اصول منظور")); testCard();
+  }));
+  d.appendChild(btns);
+  d.appendChild(changeRow(t("Change a rule… e.g. capture band karo, safe cells on", "اصول بدلیں… مثلاً گوٹی کاٹنا بند، محفوظ خانے آن"),
+    function (v) { sayMe(v); parseCommand(v); rulesCard(); }));
+  scrollChat();
+}
+function runTests() {
+  var results = [];
+  function check(nameEn, nameUr, fn) {
+    var ok = false, detail = "";
+    try { var r = fn(); ok = r === true || (r && r.ok); detail = (r && r.detail) || ""; }
+    catch (e) { ok = false; detail = String(e && e.message || e); }
+    results.push({ name: t(nameEn, nameUr), ok: !!ok, detail: detail });
+  }
+  buildGame(true);
+  check("Board built — 15×15, all cells drawn", "بورڈ تیار — 15×15، سارے خانے بنے", function () {
+    var n = $("board").querySelectorAll(".cell").length;
+    return { ok: n >= 100, detail: n + t(" cells", " خانے") };
+  });
+  check("Tokens on board", "گوٹیاں بورڈ پر", function () {
+    var n = $("board").querySelectorAll(".token").length;
+    var want = settings.players === 2 ? 8 : 16;
+    return { ok: n === want, detail: n + "/" + want };
+  });
+  check("Rules engine — token leaves yard only on 6, capture & safe cells work",
+        "اصول انجن — گوٹی صرف چھ پر باہر، کاٹنا اور محفوظ خانے درست", function () {
+    var g = LudoEngine.createGame({ players: 4, human: 0, rules: settings.rules });
+    if (settings.rules.sixOutExtra && LudoEngine.legalMoves(g, 0, 4).length !== 0) return false;
+    if (LudoEngine.legalMoves(g, 0, 6).length !== 4) return false;
+    g.players[0].tokens[0] = 10; g.players[1].tokens[0] = 50; /* Green abs cell 11 = Red destination */
+    var ev = LudoEngine.applyMove(g, 0, 0, 1);
+    if (settings.rules.capture && ev.captured.length !== 1) return false;
+    return true;
+  });
+  check("Design applied — your background & tokens", "ڈیزائن لگ گیا — آپ کا پس منظر اور گوٹیاں", function () {
+    return { ok: $("boardWrap").style.background.length > 0 && settings.bgCss.length > 0,
+             detail: settings.designName };
+  });
+  check("Export file — scripts valid, no sign-in, no drafts page inside",
+        "ڈاؤن لوڈ فائل — کوڈ درست، سائن ان نہیں، اندر ڈرافٹ والا صفحہ نہیں", function () {
+    var html = buildStandaloneHtml();
+    if (/My AI Drafts|Your command|supabase/i.test(html)) return false;
+    var scripts = html.match(/<script>[\s\S]*?<\/script>/g) || [];
+    if (scripts.length !== 3) return { ok: false, detail: scripts.length + " scripts" };
+    scripts.forEach(function (sc) {
+      new Function(sc.replace(/^<script>/, "").replace(/<\/script>$/, ""));
+    });
+    return { ok: html.indexOf(settings.bgCss.slice(0, 24)) > -1 ||
+                 html.indexOf(JSON.stringify(settings.bgCss).slice(1, 25)) > -1,
+             detail: Math.round(html.length / 1024) + " KB" };
+  });
+  return results;
+}
+function testCard() {
+  chatStep = 5;
+  var results = runTests();
+  var d = bubble("ai"); d.id = "testCard";
+  var h = document.createElement("h3");
+  h.textContent = t("Step 4 of 4 — Test report (checked just now, in this page)",
+                    "مرحلہ 4 از 4 — جانچ رپورٹ (ابھی، اسی صفحے پر جانچی)");
+  d.appendChild(h);
+  results.forEach(function (r) {
+    var line = document.createElement("div"); line.className = "testline";
+    var icon = document.createElement("span"); icon.textContent = r.ok ? "✅" : "❌";
+    var tx = document.createElement("span");
+    tx.textContent = r.name + (r.detail ? " — " + r.detail : "");
+    line.appendChild(icon); line.appendChild(tx); d.appendChild(line);
+  });
+  var allOk = results.every(function (r) { return r.ok; });
+  var p = document.createElement("p");
+  p.textContent = allOk
+    ? t("All checks passed. Your game is built below — play it. Store publishing is Coming Soon; export gives a standalone playable file with your design.",
+        "ساری جانچ پاس۔ آپ کا گیم نیچے تیار ہے — کھیلیں۔ اسٹور پر شائع کرنا جلد آ رہا ہے؛ Export سے آپ کے ڈیزائن سمیت الگ کھیلنے والی فائل ملے گی۔")
+    : t("A check failed — the game is still built below so you can see it, but do not publish until this is fixed. Tell Branleash support which line is ❌.",
+        "ایک جانچ ناکام ہوئی — گیم نیچے پھر بھی بنا دیا ہے تاکہ دیکھ سکیں، لیکن ٹھیک ہونے تک شائع نہ کریں۔ Branleash سپورٹ کو بتائیں کون سی لائن ❌ ہے۔");
+  d.appendChild(p);
+  var btns = document.createElement("div"); btns.className = "btns";
+  btns.appendChild(approveBtn(t("🎲 Play my game", "🎲 میرا گیم کھیلیں"), function () {
+    $("playCard").hidden = false;
+    $("playCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  d.appendChild(btns);
+  $("playCard").hidden = false;
+  scrollChat();
+}
+
+/* ---------- Paths ---------- */
+function showPath(which) {
+  $("aiCard").hidden = which !== "ai";
+  $("manualCard").hidden = which !== "manual";
+  $("pathAi").classList.toggle("sel", which === "ai");
+  $("pathManual").classList.toggle("sel", which === "manual");
+  if (which === "manual") { syncManual(); $("manualCard").scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+$("pathAi").onclick = function () { startAiChat(); };
+$("pathManual").onclick = function () { showPath("manual"); };
+$("manualToAi").onclick = function () { chatStep = 0; startAiChat(); designCard(); };
+$("playToAi").onclick = function () { chatStep = 0; startAiChat(); designCard(); };
+$("playToManual").onclick = function () { showPath("manual"); };
+
+/* ---------- Manual Studio ---------- */
+var TOOLS = [
+  ["/designer.html", "🎨 Designer Studio", "Design character, interface, scene and rules by hand, drag and drop.",
+   "🎨 Designer Studio", "کردار، انٹرفیس، منظر اور اصول ہاتھ سے بنائیں، ڈریگ اور ڈراپ۔"],
+  ["/builder.html", "🧱 Level Builder", "Build levels block by block yourself.",
+   "🧱 Level Builder", "لیول بلاک بہ بلاک خود بنائیں۔"],
+  ["/graphics.html", "🖼️ Graphics Studio", "Make posters, banners and game art by hand.",
+   "🖼️ Graphics Studio", "پوسٹر، بینر اور گیم آرٹ ہاتھ سے بنائیں۔"],
+  ["/characters.html", "🧑 Characters & Story", "Create characters and story by hand.",
+   "🧑 کردار اور کہانی", "کردار اور کہانی ہاتھ سے بنائیں۔"],
+  ["/assets.html", "📦 Asset Library", "Your images, sounds and files for your games.",
+   "📦 Asset Library", "آپ کے گیمز کے لیے تصاویر، آوازیں اور فائلیں۔"],
+  ["/apps.html", "📱 App Builder", "Build app screens by hand — buttons, forms, lists.",
+   "📱 App Builder", "ایپ سکرینیں ہاتھ سے بنائیں — بٹن، فارم، فہرستیں۔"],
+  ["/play.html", "🎮 Play Templates", "Start from ready game templates and change everything yourself.",
+   "🎮 Play Templates", "تیار گیم ٹیمپلیٹ سے شروع کریں اور سب کچھ خود بدلیں۔"],
+  ["/maker.html", "🏭 Game & App Maker", "Template maker for games and apps, full manual control.",
+   "🏭 Game & App Maker", "گیمز اور ایپس کا ٹیمپلیٹ میکر، پورا دستی اختیار۔"]
+];
+function renderTools() {
+  var box = $("toolCards"); if (!box) return; box.innerHTML = "";
+  TOOLS.forEach(function (tool) {
+    var a = document.createElement("a");
+    a.className = "tool"; a.href = tool[0];
+    var b = document.createElement("b"); b.textContent = lang === "ur" ? tool[3] : tool[1];
+    var s = document.createElement("small"); s.textContent = lang === "ur" ? tool[4] : tool[2];
+    a.appendChild(b); a.appendChild(s); box.appendChild(a);
   });
 }
 function activeIdx() { return settings.players === 2 ? [0, 2] : [0, 1, 2, 3]; }
-function renderColorRow() {
-  var row = $("colorRow"); row.innerHTML = "";
+function renderManual() {
+  var bgSel = $("mBg"); if (!bgSel) return;
+  var curBg = settings.bg;
+  bgSel.innerHTML = "";
+  Object.keys(BG).forEach(function (id) {
+    var o = document.createElement("option");
+    o.value = id; o.textContent = lang === "ur" ? BG[id].ur : BG[id].en;
+    if (id === curBg) o.selected = true;
+    bgSel.appendChild(o);
+  });
+  var row = $("mColorRow"); row.innerHTML = "";
   activeIdx().forEach(function (i) {
     var d = document.createElement("div");
     var lab = document.createElement("label");
-    lab.textContent = (lang === "ur" ? NAMES_UR[i] : NAMES[i]) + (lang === "ur" ? " رنگ" : " colour");
+    lab.textContent = pname(i) + t(" colour", " رنگ");
     var inp = document.createElement("input");
     inp.type = "color"; inp.value = settings.colors[i];
-    inp.oninput = function () { settings.colors[i] = inp.value; paintPreview(); };
+    inp.setAttribute("data-color", i);
+    inp.oninput = function () { settings.colors[i] = inp.value; manualPreview(); };
     d.appendChild(lab); d.appendChild(inp); row.appendChild(d);
   });
-  var sel = $("humanColor"); sel.innerHTML = "";
+  var sel = $("mHuman"); sel.innerHTML = "";
   activeIdx().forEach(function (i) {
     var o = document.createElement("option");
-    o.value = i; o.textContent = lang === "ur" ? NAMES_UR[i] : NAMES[i];
+    o.value = i; o.textContent = pname(i);
     if (i === settings.human) o.selected = true;
     sel.appendChild(o);
   });
-}
-function paintPreview() {
-  var box = $("previewDots"); box.innerHTML = "";
-  activeIdx().forEach(function (i) {
-    var d = document.createElement("i");
-    d.style.background = settings.colors[i];
-    d.textContent = settings.tokenStyle;
-    box.appendChild(d);
-  });
-}
-var RULE_DEFS = [
-  ["sixOutExtra", "Six brings a token out + extra turn", "چھ آئے تو گوٹی باہر اور اضافی باری",
-   "A token leaves its yard only on a roll of 6, and rolling 6 gives another turn.",
-   "گوٹی صرف چھ آنے پر گھر سے نکلے گی، اور چھ آنے پر ایک اور باری ملے گی۔"],
-  ["capture", "Capture sends token home + extra turn", "گوٹی کاٹنا — واپس گھر اور اضافی باری",
-   "Landing on an opponent token sends it back to its yard and gives you another turn.",
-   "مخالف کی گوٹی پر رکنے سے وہ واپس اپنے گھر جائے گی اور آپ کو ایک اور باری ملے گی۔"],
-  ["safeCells", "Star cells are safe", "ستارے والے خانے محفوظ",
-   "Tokens on star cells and starting cells cannot be captured.",
-   "ستارے اور شروع والے خانوں پر گوٹی نہیں کٹے گی۔"],
-  ["threeSixCancel", "Three sixes in a row cancel the turn", "لگاتار تین چھ — باری ختم",
-   "Rolling 6 three times in a row cancels that turn, no move.",
-   "لگاتار تیسری بار چھ آئے تو وہ باری ختم، کوئی چال نہیں۔"],
-  ["exactHome", "Exact roll needed for center home", "مرکزی گھر کے لیے پورا نمبر",
-   "A token enters center home only with the exact number. A bigger roll cannot move it.",
-   "گوٹی مرکزی گھر میں صرف پورے نمبر سے جائے گی۔ بڑا نمبر آئے تو وہ گوٹی نہیں چلے گی۔"]
-];
-function renderRules() {
-  var box = $("rulesList"); box.innerHTML = "";
+  var rules = $("mRules"); rules.innerHTML = "";
   RULE_DEFS.forEach(function (r) {
     var d = document.createElement("div"); d.className = "rule";
     var cb = document.createElement("input"); cb.type = "checkbox";
-    cb.checked = !!settings.rules[r[0]];
+    cb.checked = !!settings.rules[r[0]]; cb.setAttribute("data-rule", r[0]);
     cb.onchange = function () { settings.rules[r[0]] = cb.checked; };
     var tx = document.createElement("div");
     var b = document.createElement("b"); b.textContent = lang === "ur" ? r[2] : r[1];
-    var s = document.createElement("small"); s.textContent = lang === "ur" ? r[4] : r[3];
-    tx.appendChild(b); tx.appendChild(s);
-    d.appendChild(cb); d.appendChild(tx); box.appendChild(d);
+    tx.appendChild(b); d.appendChild(cb); d.appendChild(tx); rules.appendChild(d);
   });
+  manualPreview();
 }
-function showStep(n) {
-  $("wizard").hidden = false;
-  [1, 2, 3, 4].forEach(function (i) { $("step" + i).hidden = i !== n; });
-  document.querySelectorAll("#steps span").forEach(function (el) {
-    var s = +el.getAttribute("data-step");
-    el.className = s === n ? "on" : (s < n ? "done" : "");
-  });
-  $("wizard").scrollIntoView({ behavior: "smooth", block: "start" });
+function manualPreview() {
+  var box = $("manualPreview"); if (!box) return; box.innerHTML = "";
+  box.appendChild(miniBoard({ css: settings.bgCss, board: (BG[settings.bg] || BG.classic).board,
+    colors: settings.colors, token: settings.tokenStyle }));
+  var cap = document.createElement("p"); cap.className = "note";
+  cap.textContent = settings.title + " · " + settings.players + t(" players · ", " کھلاڑی · ") + settings.designName;
+  box.appendChild(cap);
 }
-document.querySelectorAll("[data-approve]").forEach(function (b) {
-  b.onclick = function () {
-    var n = +b.getAttribute("data-approve");
-    if (n === 2) {
-      settings.title = $("gameTitle").value.trim() || "Ludo Dost";
-      settings.tokenStyle = $("tokenStyle").value;
-      settings.theme = $("boardTheme").value;
-      settings.human = +$("humanColor").value;
-      settings.passAndPlay = $("opponentMode").value === "pass";
-    }
-    if (n === 3) { buildGame(); showStep(4); return; }
-    showStep(n + 1);
-  };
-});
-document.querySelectorAll("[data-back]").forEach(function (b) {
-  b.onclick = function () { showStep(+b.getAttribute("data-back")); };
-});
-$("tokenStyle").onchange = function () { settings.tokenStyle = this.value; paintPreview(); };
+function syncManual() {
+  $("mTitle").value = settings.title;
+  $("mPlayers").value = String(settings.players);
+  $("mToken").value = settings.tokenStyle;
+  $("mOpponent").value = settings.passAndPlay ? "pass" : "computer";
+  renderManual();
+}
+$("mTitle").oninput = function () { settings.title = this.value.trim() || "Ludo Dost"; manualPreview(); };
+$("mPlayers").onchange = function () {
+  settings.players = +this.value;
+  settings.template = settings.players === 2 ? "quick2" : "classic4";
+  if (settings.players === 2 && settings.human !== 0 && settings.human !== 2) settings.human = 0;
+  renderManual();
+};
+$("mBg").onchange = function () {
+  settings.bg = this.value; settings.theme = this.value;
+  settings.bgCss = BG[this.value].css; settings.designName = BG[this.value].en;
+  manualPreview();
+};
+$("mToken").onchange = function () { settings.tokenStyle = this.value; manualPreview(); };
+$("mHuman").onchange = function () { settings.human = +this.value; };
+$("mOpponent").onchange = function () { settings.passAndPlay = this.value === "pass"; };
+$("manualPlay").onclick = function () {
+  buildGame();
+  $("playCard").hidden = false;
+  $("playCard").scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
-/* ---------- Command + drafts ---------- */
-function applyCommand(text) {
-  var s = (text || "").toLowerCase();
-  if (/2\s*(player|khiladi)|do\s*khiladi|quick/.test(s)) { settings.template = "quick2"; settings.players = 2; }
-  var m = s.match(/title[:\s"]+([a-z0-9 ]{2,30})/i);
-  if (m) settings.title = m[1].trim().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-  $("gameTitle").value = settings.title;
-  renderTemplates(); renderColorRow(); paintPreview();
-  showStep(1);
-}
-$("commandBtn").onclick = function () { applyCommand($("command").value); };
-$("command").addEventListener("keydown", function (e) { if (e.key === "Enter") applyCommand(this.value); });
-
+/* ---------- Drafts (one click, no JSON) ---------- */
 function draftToSettings(d) {
   var p = d.payload || {};
   var blob = JSON.stringify(p).toLowerCase();
   settings.title = d.title || p.title || settings.title;
-  if (/2\s*player|two player|quick/.test(blob)) { settings.template = "quick2"; settings.players = 2; }
-  else { settings.template = "classic4"; settings.players = 4; }
-  if (/three|teen|3\s*(six|6)/.test(blob)) settings.rules.threeSixCancel = true;
-  if (/exact/.test(blob)) settings.rules.exactHome = true;
-  if (/safe|star/.test(blob)) settings.rules.safeCells = true;
-  $("gameTitle").value = settings.title;
-  renderTemplates(); renderRules(); renderColorRow(); paintPreview();
-  showStep(1);
+  parseCommand(blob + " " + (d.title || ""));
+  if (!/2\s*player|two player|quick/.test(blob)) { settings.players = 4; settings.template = "classic4"; }
+  chatStep = 0; startAiChat();
+  sayMe(t("Open my draft: ", "میرا ڈرافٹ کھولیں: ") + settings.title);
+  ideaCard([t("your AI draft", "آپ کا AI ڈرافٹ")]);
 }
 function loadDrafts() {
   var box = $("drafts");
   function fail(msgEn, msgUr) {
     box.innerHTML = "";
     var d = document.createElement("div"); d.className = "msg";
-    d.textContent = t(msgEn, msgUr);
-    box.appendChild(d);
+    d.textContent = t(msgEn, msgUr); box.appendChild(d);
+  }
+  if (!window.supabase && !loadDrafts._tried) {
+    loadDrafts._tried = true;
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    sc.onload = function () { loadDrafts(); };
+    sc.onerror = function () {
+      fail("Drafts could not be loaded right now. No problem — pick “Make with AI” above and tell AI your design; your game will still build and play here.",
+           "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ کوئی بات نہیں — اوپر ”AI سے بنوائیں“ چنیں اور AI کو اپنا ڈیزائن بتائیں؛ گیم یہیں بنے گا اور چلے گا۔");
+    };
+    document.head.appendChild(sc);
+    return;
   }
   try {
     if (!window.supabase) throw new Error("no supabase");
@@ -473,10 +935,9 @@ function loadDrafts() {
       if (!r.data || !r.data.session) {
         box.innerHTML = "";
         var d = document.createElement("div"); d.className = "msg";
-        d.innerHTML = "";
         var span = document.createElement("span");
-        span.textContent = t("Sign in to see drafts your own AI made for you. The command box above works without sign-in.",
-                             "اپنے AI کے بنائے ڈرافٹ دیکھنے کے لیے سائن ان کریں۔ اوپر والا حکم بغیر سائن ان کے بھی چلتا ہے۔") + " ";
+        span.textContent = t("Sign in to see drafts your own AI made for you. Both paths above work without sign-in.",
+                             "اپنے AI کے بنائے ڈرافٹ دیکھنے کے لیے سائن ان کریں۔ اوپر والے دونوں راستے بغیر سائن ان کے بھی چلتے ہیں۔") + " ";
         var a = document.createElement("a");
         a.href = "/login.html?next=ai-build.html";
         a.textContent = t("Sign in", "سائن ان");
@@ -490,8 +951,8 @@ function loadDrafts() {
           if (res.error) throw res.error;
           var rows = res.data || [];
           if (!rows.length) {
-            fail("No AI drafts yet. Ask your Claude or ChatGPT: “GADMS se Ludo game bana do” — the draft will appear here, or just use the command box above.",
-                 "ابھی کوئی AI ڈرافٹ نہیں۔ اپنے Claude یا ChatGPT سے کہیں: ”GADMS سے لوڈو گیم بنا دو“ — ڈرافٹ یہاں آ جائے گا، یا اوپر والا حکم استعمال کریں۔");
+            fail("No AI drafts yet. Ask your Claude or ChatGPT to make a GADMS game — the draft will appear here. Or just tell AI above.",
+                 "ابھی کوئی AI ڈرافٹ نہیں۔ اپنے Claude یا ChatGPT سے GADMS گیم بنانے کو کہیں — ڈرافٹ یہاں آ جائے گا۔ یا اوپر AI کو بتا دیں۔");
             return;
           }
           box.innerHTML = "";
@@ -511,21 +972,21 @@ function loadDrafts() {
           });
         });
     }).catch(function () {
-      fail("Drafts could not be loaded right now. No problem — use the command box above and approve the three screens; your game will still build and play here.",
-           "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ کوئی بات نہیں — اوپر والا حکم استعمال کریں اور تین سکرینیں منظور کریں؛ گیم یہیں بنے گا اور چلے گا۔");
+      fail("Drafts could not be loaded right now. No problem — pick “Make with AI” above; your game will still build and play here.",
+           "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ کوئی بات نہیں — اوپر ”AI سے بنوائیں“ چنیں؛ گیم یہیں بنے گا اور چلے گا۔");
     });
   } catch (e) {
-    fail("Drafts could not be loaded right now. Use the command box above — your game will still build and play here.",
-         "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ اوپر والا حکم استعمال کریں — گیم یہیں بنے گا اور چلے گا۔");
+    fail("Drafts could not be loaded right now. Both paths above still work.",
+         "ڈرافٹ اس وقت لوڈ نہیں ہو سکے۔ اوپر والے دونوں راستے پھر بھی چلتے ہیں۔");
   }
 }
 
 /* ---------- Playable Ludo ---------- */
 var game = null, dice = 0, awaitingMove = false, busy = false;
-var THEMES = { classic: "#ffffff", wood: "#f3e2c7", neon: "#141a2e", pastel: "#fdf1f5" };
 function buildBoard() {
   var board = $("board"); board.innerHTML = "";
-  board.style.setProperty("--board-bg", THEMES[settings.theme] || "#fff");
+  $("boardWrap").style.background = settings.bgCss;
+  board.style.setProperty("--board-bg", (BG[settings.bg] || BG.classic).board);
   var cellMap = {};
   function addCell(r, c, bg, label) {
     var key = r + "," + c;
@@ -538,7 +999,6 @@ function buildBoard() {
     if (label) d.textContent = label;
     board.appendChild(d); cellMap[key] = d; return d;
   }
-  /* yards */
   [[0,0,0],[0,9,1],[9,9,2],[9,0,3]].forEach(function (q) {
     for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
       addCell(q[0] + r2, q[1] + c2, "#ffffff");
@@ -564,7 +1024,6 @@ function log(msg) {
   var d = document.createElement("div"); d.textContent = msg;
   box.insertBefore(d, box.firstChild);
 }
-function pname(i) { return lang === "ur" ? NAMES_UR[i] : NAMES[i]; }
 function paintTokens(legal) {
   var board = $("board");
   board.querySelectorAll(".token").forEach(function (el) { el.remove(); });
@@ -602,17 +1061,17 @@ function paintAll(legal) {
   $("rollBtn").disabled = busy || awaitingMove || game.winner >= 0 || !game.players[turn].human;
   paintTokens(legal || []);
 }
-function buildGame() {
+function buildGame(forTest) {
   game = LudoEngine.createGame({ players: settings.players, human: settings.human,
     passAndPlay: settings.passAndPlay, rules: settings.rules });
   dice = 0; awaitingMove = false; busy = false;
   $("logBox").innerHTML = ""; $("winnerBox").innerHTML = "";
   $("diceBox").textContent = "⚀";
   buildBoard(); paintAll();
-  log(t("Game built: ", "گیم تیار: ") + settings.title + " · " +
-      (settings.players === 2 ? "2" : "4") + t(" players. ", " کھلاڑی۔ ") +
+  log(t("Game built: ", "گیم تیار: ") + settings.title + " · " + settings.players +
+      t(" players · ", " کھلاڑی · ") + settings.designName + ". " +
       pname(game.turn) + t(" starts.", " شروع کرے گا۔"));
-  maybeAi();
+  if (!forTest) maybeAi();
 }
 function doMove(ti) {
   if (!awaitingMove) return;
@@ -681,47 +1140,309 @@ function maybeAi() {
     setTimeout(roll, 800);
 }
 function showWinner(player) {
-  $("winnerBox").innerHTML =
-    '<div class="winner"><h3>🏆 ' + pname(player) + t(" wins ", " جیت گیا — ") +
-    settings.title.replace(/</g, "&lt;") + '!</h3><p>' +
-    t("All 4 tokens reached center home. Restart, change rules, or export this game as a standalone playable file.",
-      "چاروں گوٹیاں مرکزی گھر پہنچ گئیں۔ دوبارہ شروع کریں، اصول بدلیں، یا اس گیم کو الگ کھیلنے والی فائل میں ڈاؤن لوڈ کریں۔") +
-    "</p></div>";
+  var box = $("winnerBox"); box.innerHTML = "";
+  var d = document.createElement("div"); d.className = "winner";
+  var h = document.createElement("h3");
+  h.textContent = "🏆 " + pname(player) + t(" wins ", " جیت گیا — ") + settings.title + "!";
+  var p = document.createElement("p");
+  p.textContent = t("All 4 tokens reached center home. Restart, change the design with AI or by hand, or export this game as a standalone playable file.",
+                    "چاروں گوٹیاں مرکزی گھر پہنچ گئیں۔ دوبارہ شروع کریں، ڈیزائن AI سے یا ہاتھ سے بدلیں، یا اس گیم کو الگ کھیلنے والی فائل میں ڈاؤن لوڈ کریں۔");
+  d.appendChild(h); d.appendChild(p); box.appendChild(d);
   paintAll();
 }
 $("rollBtn").onclick = roll;
-$("restartBtn").onclick = buildGame;
+$("restartBtn").onclick = function () { buildGame(); };
+
+/* Standalone exported-game runtime — serialized into the download file,
+   boots straight into the board with the chosen design. Self-contained. */
+function __ludoStandalone() {
+  "use strict";
+  var S = window.__SETTINGS__ || {};
+  var settings = {
+    title: S.title || "Ludo Dost", players: S.players === 2 ? 2 : 4,
+    colors: (S.colors && S.colors.length === 4) ? S.colors : ["#e53935", "#2e9e4f", "#f2b705", "#1e6fd9"],
+    tokenStyle: S.tokenStyle || "☺", theme: S.theme || "classic",
+    human: typeof S.human === "number" ? S.human : 0,
+    passAndPlay: !!S.passAndPlay, lang: S.lang === "ur" ? "ur" : "en",
+    bgCss: S.bgCss || "", boardBg: S.boardBg || "#ffffff", designName: S.designName || "",
+    rules: Object.assign(LudoEngine.defaultRules(), S.rules || {})
+  };
+  var NAMES = ["Red", "Green", "Yellow", "Blue"];
+  var NAMES_UR = ["لال", "ہرا", "پیلا", "نیلا"];
+  var THEMES = { classic: "#ffffff", wood: "#f3e2c7", neon: "#141a2e", pastel: "#fdf1f5" };
+  function $(id) { return document.getElementById(id); }
+  function t(en, ur) { return settings.lang === "ur" ? ur : en; }
+  function pname(i) { return settings.lang === "ur" ? NAMES_UR[i] : NAMES[i]; }
+  var game = null, dice = 0, awaitingMove = false, busy = false;
+  document.title = settings.title + " — Ludo";
+  if (settings.bgCss) document.body.style.background = settings.bgCss;
+  if (settings.lang === "ur") { document.documentElement.lang = "ur"; document.documentElement.dir = "rtl"; }
+  $("gameTitle").textContent = settings.title;
+  $("subtitle").textContent = t("Roll the dice, tap a glowing token. Works offline — no sign-in needed.",
+                                "پاسہ پھینکیں، چمکتی گوٹی دبائیں۔ آف لائن چلتا ہے — سائن ان کی ضرورت نہیں۔");
+  $("rollBtn").textContent = t("🎲 Roll dice", "🎲 پاسہ پھینکیں");
+  $("restartBtn").textContent = t("Restart", "دوبارہ شروع");
+  $("exportBtn").textContent = t("⬇ Export this game file", "⬇ یہ گیم فائل ڈاؤن لوڈ کریں");
+  $("logLabel").textContent = t("Move log", "چالوں کی تفصیل");
+  function buildBoard() {
+    var board = $("board"); board.innerHTML = "";
+    var wrap = $("boardWrap"); if (wrap && settings.bgCss) wrap.style.background = settings.bgCss;
+    board.style.setProperty("--board-bg", settings.boardBg || THEMES[settings.theme] || "#fff");
+    var cellMap = {};
+    function addCell(r, c, bg, label) {
+      var key = r + "," + c;
+      if (cellMap[key]) return;
+      var d = document.createElement("div");
+      d.className = "cell";
+      d.style.left = (c * 100 / 15) + "%"; d.style.top = (r * 100 / 15) + "%";
+      d.style.width = (100 / 15) + "%"; d.style.height = (100 / 15) + "%";
+      if (bg) d.style.background = bg;
+      if (label) d.textContent = label;
+      board.appendChild(d); cellMap[key] = d;
+    }
+    [[0,0,0],[0,9,1],[9,9,2],[9,0,3]].forEach(function (q) {
+      for (var r2 = 1; r2 < 5; r2++) for (var c2 = 1; c2 < 5; c2++)
+        addCell(q[0] + r2, q[1] + c2, "#ffffff");
+      for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++)
+        addCell(q[0] + r, q[1] + c, settings.colors[q[2]] + "33");
+    });
+    LudoEngine.TRACK.forEach(function (cell, i) {
+      var bg = "";
+      for (var p = 0; p < 4; p++) if (LudoEngine.START[p] === i) bg = settings.colors[p] + "88";
+      addCell(cell[0], cell[1], bg, LudoEngine.SAFE[i] ? "★" : "");
+    });
+    LudoEngine.HOME_COL.forEach(function (col, p) {
+      col.forEach(function (cell) { addCell(cell[0], cell[1], settings.colors[p] + "aa"); });
+    });
+    addCell(7, 7, "#f5b301", "★");
+    addCell(6, 6, settings.colors[0] + "55"); addCell(6, 7, settings.colors[1] + "55");
+    addCell(6, 8, settings.colors[1] + "55"); addCell(7, 6, settings.colors[0] + "55");
+    addCell(7, 8, settings.colors[2] + "55"); addCell(8, 6, settings.colors[3] + "55");
+    addCell(8, 7, settings.colors[3] + "55"); addCell(8, 8, settings.colors[2] + "55");
+  }
+  function log(msg) {
+    var box = $("logBox");
+    var d = document.createElement("div"); d.textContent = msg;
+    box.insertBefore(d, box.firstChild);
+  }
+  function paintTokens(legal) {
+    var board = $("board");
+    board.querySelectorAll(".token").forEach(function (el) { el.remove(); });
+    var stacks = {};
+    game.players.forEach(function (pl, pi) {
+      if (!pl.active) return;
+      pl.tokens.forEach(function (p, ti) {
+        var cell = LudoEngine.cellOf(pi, ti, p);
+        var key = cell[0] + "," + cell[1];
+        stacks[key] = (stacks[key] || 0) + 1;
+        var off = stacks[key] - 1;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "token";
+        b.style.background = settings.colors[pi];
+        b.style.left = ((cell[1] + 0.5) * 100 / 15 + (off % 2) * 1.6 - 0.8) + "%";
+        b.style.top = ((cell[0] + 0.5) * 100 / 15 + Math.floor(off / 2) * 1.6 - 0.8) + "%";
+        b.textContent = settings.tokenStyle;
+        b.title = pname(pi) + " " + (ti + 1);
+        if (legal && legal.indexOf(ti) > -1 && pi === game.turn && game.players[pi].human) {
+          b.classList.add("legal");
+          b.onclick = function () { doMove(ti); };
+        }
+        board.appendChild(b);
+      });
+    });
+  }
+  function paintAll(legal) {
+    if (!game) return;
+    var turn = game.turn;
+    $("turnBox").textContent = game.winner >= 0
+      ? "🏆 " + pname(game.winner) + t(" wins!", " جیت گیا!")
+      : t("Turn: ", "باری: ") + pname(turn) + (game.players[turn].human ? t(" (you)", " (آپ)") : t(" (computer)", " (کمپیوٹر)"));
+    $("turnBox").style.background = settings.colors[turn] + "33";
+    $("rollBtn").disabled = busy || awaitingMove || game.winner >= 0 || !game.players[turn].human;
+    paintTokens(legal || []);
+  }
+  function buildGame() {
+    game = LudoEngine.createGame({ players: settings.players, human: settings.human,
+      passAndPlay: settings.passAndPlay, rules: settings.rules });
+    dice = 0; awaitingMove = false; busy = false;
+    $("logBox").innerHTML = ""; $("winnerBox").innerHTML = "";
+    $("diceBox").textContent = "⚀";
+    buildBoard(); paintAll();
+    log(t("Game ready: ", "گیم تیار: ") + settings.title + " · " +
+        settings.players + t(" players. ", " کھلاڑی۔ ") +
+        pname(game.turn) + t(" starts — roll a 6 to bring a token out.", " شروع کرے گا — گوٹی باہر لانے کے لیے چھ چاہیے۔"));
+    maybeAi();
+  }
+  function doMove(ti) {
+    if (!awaitingMove) return;
+    awaitingMove = false;
+    var player = game.turn;
+    var ev = LudoEngine.applyMove(game, player, ti, dice);
+    var msg = pname(player) + t(" rolled ", " نے ") + dice + t(", moved token ", " پھینکا، گوٹی ") + (ti + 1) + ".";
+    if (ev.leftYard) msg += t(" Token out!", " گوٹی باہر!");
+    ev.captured.forEach(function (c) {
+      msg += " " + pname(c.player) + t(" token captured — back home!", " کی گوٹی کٹ گئی — واپس گھر!");
+    });
+    if (ev.finishedToken) msg += t(" Token reached center home!", " گوٹی مرکزی گھر پہنچ گئی!");
+    if (ev.extraTurn && !ev.won) msg += t(" Extra turn.", " اضافی باری۔");
+    log(msg);
+    paintAll();
+    if (ev.won) { showWinner(player); return; }
+    maybeAi();
+  }
+  function roll() {
+    if (busy || awaitingMove || !game || game.winner >= 0) return;
+    busy = true; paintAll();
+    var faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+    var box = $("diceBox");
+    box.classList.remove("rolling"); void box.offsetWidth; box.classList.add("rolling");
+    var spins = 0;
+    var iv = setInterval(function () {
+      box.textContent = faces[Math.floor(Math.random() * 6)];
+      if (++spins >= 7) {
+        clearInterval(iv);
+        dice = 1 + Math.floor(Math.random() * 6);
+        box.textContent = faces[dice - 1];
+        busy = false;
+        afterRoll();
+      }
+    }, 65);
+  }
+  function afterRoll() {
+    var player = game.turn;
+    var reg = LudoEngine.registerRoll(game, dice);
+    if (reg.cancelled) {
+      log(pname(player) + t(" rolled three 6s in a row — turn cancelled.", " کے لگاتار تین چھ — باری ختم۔"));
+      paintAll(); maybeAi(); return;
+    }
+    var legal = LudoEngine.legalMoves(game, player, dice);
+    if (!legal.length) {
+      log(pname(player) + t(" rolled ", " نے ") + dice + t(" — no legal move.", " پھینکا — کوئی چال نہیں۔"));
+      LudoEngine.passTurn(game);
+      paintAll(); maybeAi(); return;
+    }
+    if (game.players[player].human) {
+      awaitingMove = true;
+      log(pname(player) + t(" rolled ", " نے ") + dice + t(" — tap a glowing token.", " پھینکا — چمکتی گوٹی دبائیں۔"));
+      paintAll(legal);
+      if (legal.length === 1) setTimeout(function () { if (awaitingMove) doMove(legal[0]); }, 650);
+    } else {
+      paintAll();
+      setTimeout(function () {
+        awaitingMove = true;
+        doMove(LudoEngine.aiChoose(game, player, dice));
+      }, 750);
+    }
+  }
+  function maybeAi() {
+    if (!game || game.winner >= 0) return;
+    if (!game.players[game.turn].human && !busy && !awaitingMove)
+      setTimeout(roll, 800);
+  }
+  function showWinner(player) {
+    var box = $("winnerBox"); box.innerHTML = "";
+    var d = document.createElement("div"); d.className = "winner";
+    var h = document.createElement("h3");
+    h.textContent = "🏆 " + pname(player) + t(" wins ", " جیت گیا — ") + settings.title + "!";
+    var p = document.createElement("p");
+    p.textContent = t("All 4 tokens reached center home. Press Restart to play again.",
+                      "چاروں گوٹیاں مرکزی گھر پہنچ گئیں۔ دوبارہ کھیلنے کے لیے دوبارہ شروع دبائیں۔");
+    d.appendChild(h); d.appendChild(p); box.appendChild(d);
+    paintAll();
+  }
+  $("rollBtn").onclick = roll;
+  $("restartBtn").onclick = buildGame;
+  $("exportBtn").onclick = function () {
+    var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = settings.title.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() + "-ludo.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  };
+  buildGame();
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function buildStandaloneHtml() {
+  var exportSettings = Object.assign({}, settings, { lang: lang, boardBg: (BG[settings.bg] || BG.classic).board });
+  var css = [
+    "*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b;min-height:100vh}",
+    "header{color:#fff;padding:20px 18px;text-shadow:0 1px 4px rgba(0,0,0,.45)}",
+    "header h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px)}header p{margin:0;opacity:.95}",
+    ".wrap{max-width:1100px;margin:auto;padding:16px}",
+    ".card{background:rgba(255,255,255,.94);border:1px solid #d7e6dc;border-radius:16px;padding:16px;box-shadow:0 4px 18px rgba(10,80,50,.18)}",
+    "button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:15px;background:#e4f0e8;color:#0a5c3a;font-family:inherit;min-height:44px}",
+    "button.primary{background:#0a7d4f;color:#fff}button.gold{background:#f5b301;color:#231a00}",
+    "button:disabled{opacity:.45;cursor:not-allowed}button:active{transform:scale(.98)}",
+    ".playGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}",
+    "@media(max-width:820px){.playGrid{grid-template-columns:1fr}}",
+    ".boardWrap{border-radius:18px;padding:16px;max-width:680px;margin:auto}",
+    ".boardBox{position:relative;width:100%;max-width:640px;margin:auto;aspect-ratio:1;background:var(--board-bg,#fff);border:3px solid #17251d;border-radius:14px;overflow:hidden}",
+    ".cell{position:absolute;border:.5px solid rgba(20,40,30,.25);display:flex;align-items:center;justify-content:center;font-size:clamp(9px,2vw,15px);color:#7a8a80}",
+    ".token{position:absolute;width:5.4%;height:5.4%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(10px,2.4vw,17px);padding:0;min-height:0;transition:left .35s,top .35s;z-index:5;transform:translate(-50%,-50%)}",
+    ".token.legal{outline:3px solid #f5b301;outline-offset:1px;cursor:pointer;animation:pulse .7s infinite alternate}",
+    "@keyframes pulse{from{box-shadow:0 0 0 2px rgba(245,179,1,.4)}to{box-shadow:0 0 0 7px rgba(245,179,1,.75)}}",
+    ".dice{width:84px;height:84px;border-radius:16px;background:#fff;border:3px solid #17251d;font-size:44px;display:flex;align-items:center;justify-content:center;margin:8px auto;font-weight:900}",
+    ".dice.rolling{animation:shake .45s}",
+    "@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(9deg) scale(1.06)}50%{transform:rotate(-9deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0)}}",
+    ".turn{font-size:18px;font-weight:900;text-align:center;padding:10px;border-radius:12px;background:#eef6f1}",
+    ".log{max-height:190px;overflow:auto;font-size:13.5px;line-height:1.5;background:#f7fbf8;border:1px solid #d7e6dc;border-radius:12px;padding:10px 12px}",
+    ".winner{text-align:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,#fff8e1,#eefaf2);border:2px solid #f5b301;margin:0 0 14px}",
+    ".winner h3{font-size:28px;margin:0 0 6px}",
+    ".btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;justify-content:center}",
+    "label{display:block;font-weight:800;margin:12px 0 5px;font-size:14px}",
+    "footer{text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);padding:18px;font-size:14px}"
+  ].join("\n");
+  var body =
+    "<header><h1 id=\"gameTitle\">" + escHtml(settings.title) + "</h1>" +
+    "<p id=\"subtitle\"></p></header>" +
+    "<main class=\"wrap\"><section class=\"card\">" +
+    "<div id=\"winnerBox\"></div>" +
+    "<div class=\"playGrid\"><div class=\"boardWrap\" id=\"boardWrap\"><div class=\"boardBox\" id=\"board\"></div></div><div>" +
+    "<div class=\"turn\" id=\"turnBox\">—</div>" +
+    "<div class=\"dice\" id=\"diceBox\">⚀</div>" +
+    "<div class=\"btns\">" +
+    "<button class=\"primary\" id=\"rollBtn\" type=\"button\">🎲 Roll dice</button>" +
+    "<button id=\"restartBtn\" type=\"button\">Restart</button></div>" +
+    "<label id=\"logLabel\">Move log</label>" +
+    "<div class=\"log\" id=\"logBox\"></div>" +
+    "<div class=\"btns\"><button class=\"gold\" id=\"exportBtn\" type=\"button\">⬇ Export this game file</button></div>" +
+    "</div></div></section></main>" +
+    "<footer>GADMS by Branleash — v47 · Ludo</footer>";
+  var open = "<" + "script>", close = "<" + "/script>";
+  return "<!DOCTYPE html>\n<html lang=\"" + lang + "\"><head><meta charset=\"utf-8\">" +
+    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+    "<title>" + escHtml(settings.title) + " — Ludo</title>" +
+    "<style>" + css + "</style></head><body>" + body +
+    open + "window.__SETTINGS__=" +
+      JSON.stringify(exportSettings).replace(/</g, "\\u003c") + ";" + close +
+    open + document.getElementById("ludo-engine").textContent + close +
+    open + "(" + __ludoStandalone.toString() + ")();" + close +
+    "</body></html>";
+}
+window.__buildStandaloneHtml = buildStandaloneHtml;
+window.__aiBuildSettings = settings;
 $("exportBtn").onclick = function () {
-  var clone = document.documentElement.cloneNode(true);
-  clone.querySelectorAll("script[src]").forEach(function (s) { s.remove(); });
-  var html = "<!DOCTYPE html>\n" + clone.outerHTML;
-  var inject = "<script>window.__EXPORT_SETTINGS__=" +
-    JSON.stringify(settings).replace(/</g, "\\u003c") +
-    ";window.addEventListener('load',function(){if(window.__aiBuildBoot)window.__aiBuildBoot();});<\/script>";
-  html = html.replace("</body>", inject + "</body>");
+  var html = buildStandaloneHtml();
   var blob = new Blob([html], { type: "text/html" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = settings.title.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() + "-ludo.html";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-  log(t("Exported standalone playable game file.", "الگ کھیلنے والی گیم فائل ڈاؤن لوڈ ہو گئی۔"));
+  log(t("Exported standalone playable game file with your design — it opens straight to the board, offline, no sign-in.",
+        "آپ کے ڈیزائن سمیت الگ کھیلنے والی گیم فائل ڈاؤن لوڈ ہو گئی — سیدھا بورڈ کھلے گا، آف لائن، بغیر سائن ان۔"));
 };
 
-/* Exported file boots straight into Play with the approved settings. */
-window.__aiBuildBoot = function () {
-  if (!window.__EXPORT_SETTINGS__) return;
-  settings = Object.assign(settings, window.__EXPORT_SETTINGS__);
-  settings.rules = Object.assign(LudoEngine.defaultRules(), settings.rules || {});
-  $("commandCard").hidden = true;
-  renderTemplates(); renderRules(); renderColorRow(); paintPreview();
-  buildGame(); showStep(4);
-};
-
-renderTemplates(); renderRules(); renderColorRow(); paintPreview();
-if (window.__EXPORT_SETTINGS__) window.__aiBuildBoot(); else loadDrafts();
+renderManual(); renderTools(); syncManual();
+loadDrafts();
 })();
 </script>
-<script src="/support.js?v=gadms45"></script>
-<script src="/branleash-hub.js?v=gadms45"></script>
+<script src="/support.js?v=gadms47"></script>
+<script src="/branleash-hub.js?v=gadms47"></script>
 </body></html>

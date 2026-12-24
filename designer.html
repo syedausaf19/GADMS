@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Designer Studio — design your own game &amp; app — GADMS by Branleash</title>
 <meta name="description" content="Design your own character, game interface, rules and scene, or your own app screens — then play-test and export a working file. No coding.">
-<link rel="manifest" href="/manifest.json?v=gadms45"><link rel="icon" href="/icon-gadms-32.png?v=gadms45">
+<link rel="manifest" href="/manifest.json?v=gadms47"><link rel="icon" href="/icon-gadms-32.png?v=gadms47">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -301,7 +301,7 @@ x/y = percent (0-92).</pre><p class="sub" id="schemaNote">Send only what should 
  <p class="note" data-t="honest">Honest note: today you design and export a working browser game/app file. Play Store / App Store builds, online multiplayer and a pro 3D engine come in the company phase — Coming Soon, never faked. Designer labels: English + Urdu today; the other 13 languages for this new page are pending.</p>
 </section>
 </div>
-<footer id="gadmsVersion">GADMS by Branleash — v45 · Designer Studio</footer>
+<footer id="gadmsVersion">GADMS by Branleash — v47 · Designer Studio</footer>
 <script>
 "use strict";
 /* ============ shared character painter (also baked into exported game) ============ */
@@ -433,14 +433,14 @@ $("randChar").onclick=function(){
  S.char.outfit=pick(cols);S.char.pants=pick(cols);S.char.hairColor=pick(["#222222","#5d4037","#c62828","#1565c0","#f5b301"]);
  syncCharInputs();paintChar();paintScene();status("🎲 New character: "+S.char.shape+" body, "+S.char.hair+", "+S.char.accessory+". Change anything you like.");
 };
-function savedChars(){try{return JSON.parse(localStorage.getItem("gadms45-chars")||localStorage.getItem("gadms43-chars")||"[]");}catch(e){return[];}}
+function savedChars(){try{return JSON.parse(localStorage.getItem("gadms47-chars")||localStorage.getItem("gadms43-chars")||"[]");}catch(e){return[];}}
 function refreshCharList(){
  var l=savedChars();$("charList").innerHTML=l.length?l.map(function(c,i){return '<option value="'+i+'">'+esc(c.name)+'</option>';}).join("")
   :'<option value="">(none saved yet)</option>';
 }
 $("saveChar").onclick=function(){
  var l=savedChars();l=l.filter(function(c){return c.name!==S.char.name;});l.push(JSON.parse(JSON.stringify(S.char)));
- localStorage.setItem("gadms45-chars",JSON.stringify(l));refreshCharList();status("💾 Character “"+S.char.name+"” saved. Load it any time.");
+ localStorage.setItem("gadms47-chars",JSON.stringify(l));refreshCharList();status("💾 Character “"+S.char.name+"” saved. Load it any time.");
 };
 $("loadChar").onclick=function(){
  var l=savedChars(),i=+$("charList").value;if(!l[i]){status("No saved character selected.");return;}
@@ -448,7 +448,7 @@ $("loadChar").onclick=function(){
 };
 $("delChar").onclick=function(){
  var l=savedChars(),i=+$("charList").value;if(!l[i])return;l.splice(i,1);
- localStorage.setItem("gadms45-chars",JSON.stringify(l));refreshCharList();status("Character deleted.");
+ localStorage.setItem("gadms47-chars",JSON.stringify(l));refreshCharList();status("Character deleted.");
 };
 /* ============ scene + HUD designer ============ */
 function paintScene(){
@@ -730,7 +730,7 @@ function gameEngine(){
 }
 function gameConfig(){
  return{char:S.char,gameTitle:S.gameTitle,theme:S.theme,themeCols:THEMES[S.theme]||THEMES.forest,
-  ground:S.ground,items:S.items,hud:S.hud,rules:S.rules,sound:S.sound,designedWith:"GADMS Designer Studio v45"};
+  ground:S.ground,items:S.items,hud:S.hud,rules:S.rules,sound:S.sound,designedWith:"GADMS Designer Studio v47"};
 }
 function buildGameHTML(){
  var c=gameConfig();
@@ -898,7 +898,7 @@ function appEngine(){
  render();
 }
 function buildAppHTML(){
- var a=JSON.parse(JSON.stringify(S.app));a.designedWith="GADMS Designer Studio v45";
+ var a=JSON.parse(JSON.stringify(S.app));a.designedWith="GADMS Designer Studio v47";
  return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"+
  "<title>"+esc(a.name)+"</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#dfe9e2;padding:12px}"+
  "#app{position:relative;width:360px;max-width:96vw;height:620px;margin:auto;background:#f4faf6;border:9px solid #17251d;border-radius:34px;overflow:hidden}"+
@@ -939,7 +939,7 @@ $("exportApp").onclick=function(){
  status("⬇ App exported: "+S.app.screens.length+" screens ("+S.app.screens.map(function(s){return s.name;}).join(", ")+TX("). Open the file and run it."," )۔ فائل کھول کر چلائیں۔"));
 };
 function saveProject(){
- localStorage.setItem("gadms45-project",JSON.stringify(S));
+ localStorage.setItem("gadms47-project",JSON.stringify(S));
  status(TX("💾 Project saved in this browser — character, interface, rules, scene and app screens. Load brings it back.","💾 پروجیکٹ اس براؤزر میں محفوظ ہو گیا — کردار، انٹرفیس، اصول، منظر اور ایپ اسکرینیں۔ Load سے واپس آئے گا۔"));
 }
 function applyProject(p){
@@ -951,7 +951,7 @@ function applyProject(p){
  renderRules();setMode(S.mode||"game");syncHudEdit();
 }
 function loadProject(){
- try{var raw=localStorage.getItem("gadms45-project")||localStorage.getItem("gadms43-project");
+ try{var raw=localStorage.getItem("gadms47-project")||localStorage.getItem("gadms43-project");
   if(!raw){status(TX("No saved project in this browser yet — press Save first.","اس براؤزر میں ابھی کوئی محفوظ پروجیکٹ نہیں — پہلے Save دبائیں۔"));return;}
   applyProject(JSON.parse(raw));status(TX("📂 Project loaded — your full design is back. Edit it or play-test it.","📂 پروجیکٹ کھل گیا — پورا ڈیزائن واپس آ گیا۔ بدلیں یا کھیل کر دیکھیں۔"));
  }catch(e){status("Saved project could not be read.");}
@@ -1214,7 +1214,7 @@ function setLang(ur){
  $("schemaNote").textContent=TX("Send only what should change — the rest of the design stays as it is.","صرف جو بدلنا ہے وہی بھیجیں — باقی ڈیزائن ویسا ہی رہے گا۔");
  renderChips();
  if(window.__localizeFloat)window.__localizeFloat();
- $("gadmsVersion").textContent=TX("GADMS by Branleash — v45 · Designer Studio","Branleash کا GADMS — v45 · ڈیزائنر اسٹوڈیو");
+ $("gadmsVersion").textContent=TX("GADMS by Branleash — v47 · Designer Studio","Branleash کا GADMS — v47 · ڈیزائنر اسٹوڈیو");
  try{localStorage.setItem("lang",ur?"ur":"en");
   var u=new URL(location.href);u.searchParams.set("lang",ur?"ur":"en");history.replaceState(null,"",u);}catch(e){}
 }
@@ -1241,7 +1241,7 @@ function aiPrompt(){
  TX("\nMy command: [WRITE YOUR COMMAND HERE — for example: red cap hero, 5 lives, win at 100 points, blue background]","\nمیری کمانڈ: [یہاں اپنی کمانڈ لکھیں — مثلاً: لال ٹوپی والا ہیرو، 5 lives، جیت 100 پوائنٹس پر، نیلا پس منظر]");
 }
 function exportDesignJSON(){
- return{designedWith:"GADMS Designer Studio v45",gameTitle:S.gameTitle,theme:S.theme,ground:S.ground,sound:S.sound,character:S.char,
+ return{designedWith:"GADMS Designer Studio v47",gameTitle:S.gameTitle,theme:S.theme,ground:S.ground,sound:S.sound,character:S.char,
   interface:S.hud.map(function(h){return{type:h.type,text:h.text,x:Math.round(h.x),y:Math.round(h.y),size:h.size,color:h.color};}),
   scene:{items:S.items},rules:S.rules,app:S.app};
 }
@@ -1412,10 +1412,10 @@ try{var __q=new URLSearchParams(location.search).get("lang");
 }catch(e){}
 $("playFrame").srcdoc=buildGameHTML();
 window.GADMS_DESIGNER={get state(){return S;},ask:askAI,buildGameHTML:buildGameHTML,buildAppHTML:buildAppHTML,
- setMode:setMode,applyProject:applyProject,importAIDesign:importAIDesign,exportDesignJSON:exportDesignJSON,aiPrompt:aiPrompt,version:"v45"};
+ setMode:setMode,applyProject:applyProject,importAIDesign:importAIDesign,exportDesignJSON:exportDesignJSON,aiPrompt:aiPrompt,version:"v47"};
 </script>
-<script src="/support.js?v=gadms45"></script>
-<script src="/branleash-hub.js?v=gadms45" defer></script>
+<script src="/support.js?v=gadms47"></script>
+<script src="/branleash-hub.js?v=gadms47" defer></script>
 <script>/* Hub/Support labels follow EN/Urdu on this standalone page */
 window.__localizeFloat=function(){try{var ur=localStorage.getItem("lang")==="ur";
  var bh=document.getElementById("bhBtn");if(bh)bh.textContent=ur?"⬢ بران لیش مرکز":"⬢ Branleash Hub";
