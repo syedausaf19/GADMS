@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Build — Tell AI, Approve, Play — GADMS by Branleash</title>
 <meta name="description" content="Tell AI what game you imagine, see design samples, approve or ask for changes, then play. Or make everything yourself in Manual Studio — same project, both paths.">
-<link rel="manifest" href="/manifest.json?v=gadms49"><link rel="icon" href="/icon-gadms-32.png?v=gadms49">
+<link rel="manifest" href="/manifest.json?v=gadms50"><link rel="icon" href="/icon-gadms-32.png?v=gadms50">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -99,6 +99,13 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 .sb-btn{right:14px!important;left:auto!important;bottom:16px!important;background:#0a7d4f!important;color:#fff!important;width:auto!important;height:52px!important;border-radius:999px!important;padding:0 18px!important;display:flex!important;align-items:center;gap:7px;font-size:15px!important;font-weight:800;z-index:99997!important}
 .sb-panel{right:14px!important;left:auto!important;bottom:150px!important;z-index:99999!important}
 @media(max-width:700px){#bhBtn{bottom:80px!important}.sb-btn{height:48px!important;bottom:14px!important}.sb-panel{bottom:140px!important}}
+.needGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.needBox{border:1px solid #d7e6dc;border-radius:14px;padding:14px;background:#fbfefc;min-width:0}
+.needBox h3{margin:0 0 6px;font-size:17px}
+.needBox .btns{justify-content:flex-start}
+#needQr canvas{width:168px;height:168px;image-rendering:pixelated;background:#fff;padding:8px;border:1px solid #d7e6dc;border-radius:10px}
+.scoreRow{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #e4f0e8;font-weight:700}
+@media(max-width:700px){.needGrid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="hrow"><div>
 <h1 data-en="Make your game — your way" data-ur="اپنا گیم بنائیں — اپنے انداز میں">Make your game — your way</h1>
@@ -214,8 +221,44 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 </div>
 </div></div>
 </section>
+<section class="card" id="needCard">
+<h2 data-en="📱 Phone, leaderboard, launch & store — your game, ready for customers" data-ur="📱 فون، لیڈر بورڈ، لانچ اور اسٹور — آپ کا گیم، کسٹمر کے لیے تیار">📱 Phone, leaderboard, launch & store — your game, ready for customers</h2>
+<p class="sub" id="needTargetLine"></p>
+<div class="needGrid">
+<div class="needBox"><h3 data-en="📱 Put it on a phone (PWA)" data-ur="📱 فون پر لگائیں (PWA)">📱 Put it on a phone (PWA)</h3>
+<p class="note" data-en="Download a phone app package: game + icon + offline. Host the folder anywhere, open it on the phone, then Add to Home Screen." data-ur="فون ایپ پیکج ڈاؤن لوڈ کریں: گیم + آئیکن + آف لائن۔ فولڈر کہیں بھی لگائیں، فون پر کھولیں، پھر Add to Home Screen کریں۔">Download a phone app package: game + icon + offline. Host the folder anywhere, open it on the phone, then Add to Home Screen.</p>
+<div id="needQr" style="text-align:center;margin:10px 0"></div>
+<p class="note" style="text-align:center">gadms.vercel.app/ai-build.html</p>
+<p class="note" data-en="Android: Chrome menu ⋮ → Add to Home screen. iPhone: Safari Share → Add to Home Screen." data-ur="Android: Chrome مینو ⋮ ← Add to Home screen۔ iPhone: Safari Share ← Add to Home Screen۔">Android: Chrome menu ⋮ → Add to Home screen. iPhone: Safari Share → Add to Home Screen.</p>
+<div class="btns"><button class="gold" id="needPwa" type="button" data-en="⬇ Download phone app package (ZIP)" data-ur="⬇ فون ایپ پیکج ڈاؤن لوڈ (ZIP)">⬇ Download phone app package (ZIP)</button></div></div>
+<div class="needBox"><h3 data-en="🏆 Leaderboard — top 10" data-ur="🏆 لیڈر بورڈ — ٹاپ 10">🏆 Leaderboard — top 10</h3>
+<p class="note" id="needCloudLine"></p>
+<div id="needScores"></div>
+<div class="row"><div><label data-en="Player name" data-ur="کھلاڑی کا نام">Player name</label><input type="text" id="needName" maxlength="40" placeholder="Ali"></div>
+<div><label data-en="Score" data-ur="اسکور">Score</label><input type="number" id="needScore" min="0" max="100000000" placeholder="100"></div></div>
+<div class="btns"><button class="primary" id="needAddScore" type="button" data-en="＋ Add score" data-ur="＋ اسکور شامل کریں">＋ Add score</button>
+<button id="needCloudBtn" type="button" data-en="☁ Try cloud leaderboard" data-ur="☁ کلاؤڈ لیڈر بورڈ آزمائیں">☁ Try cloud leaderboard</button></div>
+<p class="note" data-en="Games can send score automatically with postMessage {type:'gadms-score', score}. Manual add also works." data-ur="گیم postMessage {type:'gadms-score', score} سے اسکور خود بھیج سکتا ہے۔ ہاتھ سے شامل کرنا بھی چلتا ہے۔">Games can send score automatically. Manual add also works.</p></div>
+<div class="needBox"><h3 data-en="🚀 Launch kit — poster & share" data-ur="🚀 لانچ کٹ — پوسٹر اور شیئر">🚀 Launch kit — poster & share</h3>
+<p class="note" data-en="Poster, WhatsApp share text, SCCMS trailer command and SCMS launch command — ready to copy. Send only to people who agreed (opt-in)." data-ur="پوسٹر، WhatsApp شیئر متن، SCCMS ٹریلر کمانڈ اور SCMS لانچ کمانڈ — کاپی کے لیے تیار۔ صرف ان لوگوں کو بھیجیں جنہوں نے اجازت دی ہو۔">Poster, share text, SCCMS and SCMS commands — ready to copy. Opt-in only.</p>
+<div class="btns">
+<button class="gold" id="needPoster" type="button" data-en="⬇ Poster PNG 1080×1350" data-ur="⬇ پوسٹر PNG 1080×1350">⬇ Poster PNG 1080×1350</button>
+<button id="needShare" type="button" data-en="📋 Copy share text" data-ur="📋 شیئر متن کاپی">📋 Copy share text</button>
+<button id="needSccms" type="button" data-en="🎬 Copy SCCMS trailer command" data-ur="🎬 SCCMS ٹریلر کمانڈ کاپی">🎬 Copy SCCMS trailer command</button>
+<button id="needScms" type="button" data-en="📣 Copy SCMS launch command" data-ur="📣 SCMS لانچ کمانڈ کاپی">📣 Copy SCMS launch command</button></div>
+<p class="note" id="needLaunchStatus"></p></div>
+<div class="needBox"><h3 data-en="🏪 Store readiness kit" data-ur="🏪 اسٹور تیاری کٹ">🏪 Store readiness kit</h3>
+<p class="note" data-en="Icons, listing text and privacy policy — generated now. Honest label: Android AAB / iOS IPA build and store submit need a build server + your store accounts (Google Play $25 once, Apple $99/year) — company phase, not faked here." data-ur="آئیکن، لسٹنگ متن اور پرائیویسی پالیسی — ابھی بن جائیں گے۔ سچا لیبل: Android AAB / iOS IPA بلڈ اور اسٹور جمع کرانے کے لیے بلڈ سرور + آپ کے اسٹور اکاؤنٹ چاہئیں (Google Play $25 ایک بار، Apple $99 سالانہ) — کمپنی مرحلہ، یہاں جھوٹا بٹن نہیں۔">Icons, listing and privacy now. AAB/IPA + submit need build server + store accounts — company phase.</p>
+<div class="btns">
+<button id="needIcon512" type="button">⬇ Icon 512</button>
+<button id="needIcon1024" type="button">⬇ Icon 1024</button>
+<button id="needListing" type="button" data-en="⬇ Listing text" data-ur="⬇ لسٹنگ متن">⬇ Listing text</button>
+<button id="needPrivacy" type="button" data-en="⬇ Privacy policy" data-ur="⬇ پرائیویسی پالیسی">⬇ Privacy policy</button></div>
+<p class="note" data-en="Checklist: 1) Play Console $25 / Apple $99yr account in your name 2) icon + screenshots + listing (here) 3) privacy policy link (here) 4) AAB/IPA build server — Coming Soon 5) submit only after your approval." data-ur="چیک لسٹ: 1) Play Console $25 / Apple $99 سالانہ اکاؤنٹ آپ کے نام 2) آئیکن + اسکرین شاٹ + لسٹنگ (یہاں) 3) پرائیویسی پالیسی لنک (یہاں) 4) AAB/IPA بلڈ سرور — جلد آ رہا ہے 5) جمع صرف آپ کی منظوری کے بعد۔">Checklist: 1) Play Console $25 / Apple $99yr account in your name 2) icon + screenshots + listing (here) 3) privacy policy link (here) 4) AAB/IPA build server — Coming Soon 5) submit only after your approval.</p></div>
+</div>
+</section>
 </main>
-<footer id="gadmsVersion">GADMS by Branleash — v49 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
+<footer id="gadmsVersion">GADMS by Branleash — v50 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
 
 <script id="ludo-engine">
 /* Ludo rules engine — pure logic, no DOM. Token progress: -1 = home yard,
@@ -417,7 +460,7 @@ function setLang(l) {
   document.querySelectorAll("[data-en]").forEach(function (el) {
     el.textContent = l === "ur" ? el.getAttribute("data-ur") : el.getAttribute("data-en");
   });
-  renderManual(); renderTools();
+  renderManual(); renderTools(); if (window.__renderNeed) window.__renderNeed();
   if (game) paintAll();
 }
 $("langEn").onclick = function () { setLang("en"); };
@@ -1169,13 +1212,19 @@ function renderSavedBuilds() {
                       "ابھی کچھ محفوظ نہیں۔ جب آپ کا AI گیم/ایپ بھیجے اور آپ منظور کریں تو Save دبائیں، یہ یہاں رہے گی۔");
     box.appendChild(d); return;
   }
+  var totals = {}, seen = {};
+  rows.forEach(function (r) { totals[r.title] = (totals[r.title] || 0) + 1; });
   rows.forEach(function (r, i) {
+    seen[r.title] = (seen[r.title] || 0) + 1;
+    var version = totals[r.title] - seen[r.title] + 1;
     var row = document.createElement("div"); row.className = "draft build";
     var tx = document.createElement("div");
-    var b = document.createElement("b"); b.textContent = "🤖 " + r.title;
+    var b = document.createElement("b"); b.textContent = "🤖 " + r.title + " · v" + version;
     var s = document.createElement("small");
     s.textContent = (r.kind === "app" ? t("App", "ایپ") : t("Game", "گیم")) + " · " +
-      new Date(r.saved_at).toLocaleString() + (r.html ? "" : t(" · file exported only (too big for device save)", " · صرف فائل ڈاؤن لوڈ (ڈیوائس محفوظ کے لیے بڑی)"));
+      new Date(r.saved_at).toLocaleString() +
+      (totals[r.title] > 1 ? " · " + totals[r.title] + t(" versions saved", " شکلیں محفوظ") : "") +
+      (r.html ? "" : t(" · file exported only (too big for device save)", " · صرف فائل ڈاؤن لوڈ (ڈیوائس محفوظ کے لیے بڑی)"));
     tx.appendChild(b); tx.appendChild(s); row.appendChild(tx);
     if (r.html) {
       var btn = document.createElement("button");
@@ -1187,10 +1236,28 @@ function renderSavedBuilds() {
                      rules_summary: r.rules || "", build_code: r.html } });
       };
       row.appendChild(btn);
+      var exp = document.createElement("button");
+      exp.type = "button"; exp.textContent = t("⬇ Export again", "⬇ دوبارہ ڈاؤن لوڈ");
+      exp.onclick = function () {
+        dlBlob(new Blob([r.html], { type: "text/html" }), buildSlug(r.title) + "-v" + version + ".html");
+      };
+      row.appendChild(exp);
     }
+    var ren = document.createElement("button");
+    ren.type = "button"; ren.textContent = t("Rename", "نام بدلیں");
+    ren.onclick = function () {
+      var name = prompt(t("New name:", "نیا نام:"), r.title);
+      if (!name || !name.trim()) return;
+      var all = savedBuilds(); all[i].title = name.trim().slice(0, 80);
+      try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(all)); } catch (e) {}
+      renderSavedBuilds();
+    };
+    row.appendChild(ren);
     var del = document.createElement("button");
-    del.type = "button"; del.textContent = t("Remove", "ہٹائیں");
+    del.type = "button"; del.textContent = t("Delete", "حذف کریں");
     del.onclick = function () {
+      if (!confirm(t("Delete this saved version? This cannot be undone.",
+                     "یہ محفوظ شکل حذف کر دیں؟ یہ واپس نہیں آئے گی۔"))) return;
       var all = savedBuilds(); all.splice(i, 1);
       try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(all)); } catch (e) {}
       renderSavedBuilds();
@@ -1201,18 +1268,18 @@ function renderSavedBuilds() {
 }
 $("saveBuild").onclick = function () {
   if (!currentBuild) return;
-  var rows = savedBuilds().filter(function (r) { return r.title !== currentBuild.title; });
+  var rows = savedBuilds(); /* v50: keep every version */
   var rec = { title: currentBuild.title, kind: currentBuild.kind,
     design: currentBuild.design, rules: currentBuild.rules,
     html: currentBuild.html, saved_at: Date.now() };
   rows.unshift(rec);
   try {
-    localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 10)));
+    localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 30)));
     $("buildStatus").textContent = t("Saved ✓ Find it under “My saved games & apps” above.",
                                      "محفوظ ہو گئی ✓ اوپر ”میرے محفوظ گیم اور ایپس“ میں ملے گی۔");
   } catch (e) {
     rec.html = "";
-    try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 10))); } catch (e2) {}
+    try { localStorage.setItem("gadmsSavedBuilds", JSON.stringify(rows.slice(0, 30))); } catch (e2) {}
     $("buildStatus").textContent = t("Too big to save on this device — use Export to keep the file.",
                                      "ڈیوائس پر محفوظ کرنے کے لیے بڑی ہے — Export سے فائل رکھ لیں۔");
   }
@@ -1683,7 +1750,7 @@ function buildStandaloneHtml() {
     "<div class=\"log\" id=\"logBox\"></div>" +
     "<div class=\"btns\"><button class=\"gold\" id=\"exportBtn\" type=\"button\">⬇ Export this game file</button></div>" +
     "</div></div></section></main>" +
-    "<footer>GADMS by Branleash — v49 · Ludo</footer>";
+    "<footer>GADMS by Branleash — v50 · Ludo</footer>";
   var open = "<" + "script>", close = "<" + "/script>";
   return "<!DOCTYPE html>\n<html lang=\"" + lang + "\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -1709,10 +1776,395 @@ $("exportBtn").onclick = function () {
         "آپ کے ڈیزائن سمیت الگ کھیلنے والی گیم فائل ڈاؤن لوڈ ہو گئی — سیدھا بورڈ کھلے گا، آف لائن، بغیر سائن ان۔"));
 };
 
+
+/* ---------- v50 Customer Need: PWA, leaderboard, launch, store kit ---------- */
+function needTarget() {
+  if (currentBuild && currentBuild.html) return { title: currentBuild.title, kind: currentBuild.kind,
+    design: currentBuild.design || "", rules: currentBuild.rules || "", html: currentBuild.html };
+  return { title: settings.title, kind: "game",
+    design: settings.designName + " Ludo design, " + settings.players + " players",
+    rules: "Ludo rules approved in GADMS", html: buildStandaloneHtml() };
+}
+function needSlug(x) { return buildSlug(x); }
+function needTheme() { return (settings.colors && settings.colors[0]) || "#0a7d4f"; }
+function dlBlob(blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+function copyText(txt, statusEl) {
+  function done() { if (statusEl) statusEl.textContent = t("Copied ✓ Paste it where you want.", "کاپی ہو گیا ✓ جہاں چاہیں لگا دیں۔"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fb(); done(); });
+  else { fb(); done(); }
+  function fb() { var ta = document.createElement("textarea"); ta.value = txt;
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); }
+}
+/* QR encoder (byte mode, ECC M, versions 4/6, mask 0) — local, no API */
+function qrMatrix(text) {
+  var bytes = []; var enc = unescape(encodeURIComponent(text));
+  for (var i = 0; i < enc.length; i++) bytes.push(enc.charCodeAt(i) & 255);
+  var V = bytes.length <= 62 ? 4 : 6;
+  var spec = V === 4 ? { total: 100, ec: 18, blocks: 2, align: [6, 26], rem: 7 }
+                     : { total: 172, ec: 16, blocks: 4, align: [6, 34], rem: 7 };
+  var dataTotal = spec.total - spec.ec * spec.blocks;
+  var bits = [];
+  function put(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >> k) & 1); }
+  put(4, 4); put(bytes.length, 8);
+  bytes.forEach(function (b) { put(b, 8); });
+  var cap = dataTotal * 8;
+  put(0, Math.min(4, cap - bits.length));
+  while (bits.length % 8) bits.push(0);
+  var pads = [0xec, 0x11], pi = 0;
+  while (bits.length < cap) { put(pads[pi++ % 2], 8); }
+  var data = [];
+  for (i = 0; i < bits.length; i += 8) { var v = 0; for (var j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; data.push(v); }
+  var EXP = [], LOG = [], x = 1;
+  for (i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+  function gmul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+  function rsGen(n) { var p = [1];
+    for (var a = 0; a < n; a++) { var q = new Array(p.length + 1).fill(0);
+      for (var b = 0; b < p.length; b++) { q[b] ^= p[b]; q[b + 1] ^= gmul(p[b], EXP[a]); } p = q; }
+    return p; }
+  function rsRemainder(d, gen) { var r = d.concat(new Array(gen.length - 1).fill(0));
+    for (var i = 0; i < d.length; i++) { var f = r[i]; if (!f) continue;
+      for (var j = 0; j < gen.length; j++) r[i + j] ^= gmul(gen[j], f); }
+    return r.slice(d.length); }
+  var per = dataTotal / spec.blocks, blocks = [], gen = rsGen(spec.ec);
+  for (i = 0; i < spec.blocks; i++) { var chunk = data.slice(i * per, (i + 1) * per);
+    blocks.push({ d: chunk, e: rsRemainder(chunk, gen) }); }
+  var code = [];
+  for (i = 0; i < per; i++) blocks.forEach(function (bl) { code.push(bl.d[i]); });
+  for (i = 0; i < spec.ec; i++) blocks.forEach(function (bl) { code.push(bl.e[i]); });
+  var size = 17 + 4 * V, m = [], fn = [];
+  for (i = 0; i < size; i++) { m.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+  function set(r, c, val) { if (r >= 0 && r < size && c >= 0 && c < size) { m[r][c] = val; fn[r][c] = true; } }
+  function finder(r0, c0) { for (var r = -1; r < 8; r++) for (var c = -1; c < 8; c++) {
+    var inside = r >= 0 && r < 7 && c >= 0 && c < 7;
+    var dark = inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+    set(r0 + r, c0 + c, dark ? 1 : 0); } }
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  for (i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0 ? 1 : 0); set(i, 6, i % 2 === 0 ? 1 : 0); }
+  spec.align.forEach(function (r) { spec.align.forEach(function (c) {
+    if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) return;
+    for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++)
+      set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0); }); });
+  set(size - 8, 8, 1);
+  for (i = 0; i < 9; i++) { if (!fn[8][i]) set(8, i, 0); if (!fn[i][8]) set(i, 8, 0); }
+  for (i = 0; i < 8; i++) { if (!fn[8][size - 1 - i]) set(8, size - 1 - i, 0);
+    if (!fn[size - 1 - i][8]) set(size - 1 - i, 8, 0); }
+  var allBits = [];
+  code.forEach(function (b) { for (var k = 7; k >= 0; k--) allBits.push((b >> k) & 1); });
+  for (i = 0; i < spec.rem; i++) allBits.push(0);
+  var bi = 0, upward = true;
+  for (var col = size - 1; col > 0; col -= 2) {
+    if (col === 6) col--;
+    for (var vert = 0; vert < size; vert++) {
+      var row = upward ? size - 1 - vert : vert;
+      for (var dc2 = 0; dc2 < 2; dc2++) { var cc = col - dc2;
+        if (!fn[row][cc]) { var bit = bi < allBits.length ? allBits[bi++] : 0;
+          if ((row + cc) % 2 === 0) bit ^= 1; m[row][cc] = bit; fn[row][cc] = true; } }
+    }
+    upward = !upward;
+  }
+  var fmtData = 0, rem = fmtData;
+  for (i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) ? 1335 : 0);
+  var fmt = ((fmtData << 10) | (rem & 1023)) ^ 21522;
+  function fbit(k) { return (fmt >> k) & 1; }
+  for (i = 0; i <= 5; i++) m[8][i] = fbit(14 - i);
+  m[8][7] = fbit(8); m[8][8] = fbit(7); m[7][8] = fbit(6);
+  for (i = 9; i < 15; i++) m[14 - i][8] = fbit(14 - i);
+  for (i = 0; i < 7; i++) m[size - 1 - i][8] = fbit(14 - i);
+  for (i = 0; i < 8; i++) m[8][size - 8 + i] = fbit(7 - i);
+  m[size - 8][8] = 1;
+  return m;
+}
+function drawQr(canvas, text) {
+  var m = qrMatrix(text), n = m.length, quiet = 2, scale = Math.floor(336 / (n + quiet * 2)) || 4;
+  canvas.width = (n + quiet * 2) * scale; canvas.height = canvas.width;
+  var ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#111";
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+    if (m[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+  return canvas;
+}
+/* ZIP (store, no compression) */
+var CRC_TABLE = null;
+function crc32(bytes) {
+  if (!CRC_TABLE) { CRC_TABLE = []; for (var n = 0; n < 256; n++) { var c = n;
+    for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ (c >>> 1) : c >>> 1; CRC_TABLE[n] = c >>> 0; } }
+  var crc = 4294967295;
+  for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+  return (crc ^ 4294967295) >>> 0;
+}
+function makeZip(entries) {
+  var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+  function u16(v) { return [v & 255, (v >> 8) & 255]; }
+  function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255]; }
+  entries.forEach(function (e) {
+    var name = enc.encode(e.name), data = typeof e.data === "string" ? enc.encode(e.data) : e.data;
+    var crc = crc32(data);
+    var local = new Uint8Array([].concat(u32(67324752), u16(20), u16(2048), u16(0), u16(0), u16(22561),
+      u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0)));
+    chunks.push(local, name, data);
+    central.push(new Uint8Array([].concat(u32(33639248), u16(20), u16(20), u16(2048), u16(0), u16(0),
+      u16(22561), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0),
+      u16(0), u16(0), u32(0), u32(offset))), name);
+    offset += local.length + name.length + data.length;
+  });
+  var cenSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+  var end = new Uint8Array([].concat(u32(101010256), u16(0), u16(0), u16(entries.length),
+    u16(entries.length), u32(cenSize), u32(offset), u16(0)));
+  return new Blob(chunks.concat(central, [end]), { type: "application/zip" });
+}
+function iconCanvas(size, title) {
+  var cv = document.createElement("canvas"); cv.width = size; cv.height = size;
+  var ctx = cv.getContext("2d");
+  ctx.fillStyle = needTheme(); ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#0b2a4a"; ctx.fillRect(0, size * .72, size, size * .28);
+  ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.beginPath();
+  ctx.arc(size * .82, size * .16, size * .30, 0, 7); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "900 " + Math.round(size * .44) + "px system-ui,Arial";
+  ctx.fillText(String(title || "G").trim().charAt(0).toUpperCase() || "G", size / 2, size * .44);
+  ctx.font = "800 " + Math.round(size * .085) + "px system-ui,Arial";
+  var label = String(title || "GADMS").slice(0, 18);
+  ctx.fillText(label, size / 2, size * .78, size * .88);
+  ctx.font = Math.round(size * .11) + "px system-ui,Arial";
+  ctx.fillText("🎮", size / 2, size * .63);
+  return cv;
+}
+function canvasPngBytes(cv) {
+  try { var url = cv.toDataURL("image/png"), b64 = url.split(",")[1];
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out;
+  } catch (e) { var fb = atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=");
+    var o = new Uint8Array(fb.length); for (var j = 0; j < fb.length; j++) o[j] = fb.charCodeAt(j); return o; }
+}
+function pwaIndexHtml(tg) {
+  var html = String(tg.html || "");
+  var head = '<link rel="manifest" href="manifest.json"><meta name="theme-color" content="' + needTheme() +
+    '"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">';
+  var reg = "<scr" + "ipt>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</scr" + "ipt>";
+  if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (mm) { return mm + head; });
+  else html = head + html;
+  if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, reg + "</body>"); else html += reg;
+  return html;
+}
+function pwaFiles(tg) {
+  var manifest = { name: tg.title, short_name: String(tg.title).slice(0, 12), start_url: "index.html",
+    scope: ".", display: "standalone", background_color: "#0b2a4a", theme_color: needTheme(),
+    icons: [{ src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+  var sw = "const C='gadms-game-v50';const F=['index.html','manifest.json','icon-192.png','icon-512.png'];"
+    + "self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));"
+    + "self.addEventListener('activate',e=>e.waitUntil(clients.claim()));"
+    + "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;"
+    + "e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r})"
+    + ".catch(()=>caches.match(e.request).then(m=>m||caches.match('index.html'))))});";
+  var readme = tg.title + " — phone app package (PWA) by GADMS / Branleash\n\n"
+    + "ENGLISH: 1) Upload this whole folder to any hosting (or open index.html to play now). "
+    + "2) Open the link on your phone. 3) Android Chrome: menu ⋮ → Add to Home screen. "
+    + "iPhone Safari: Share → Add to Home Screen. 4) It then opens full-screen like an app and works offline.\n\n"
+    + "URDU: 1) Ye poora folder kisi hosting par lagayein (ya index.html khol kar abhi khelein). "
+    + "2) Link phone par kholein. 3) Android Chrome: menu ⋮ → Add to Home screen. "
+    + "iPhone Safari: Share → Add to Home Screen. 4) Phir ye app ki tarah full-screen khulega aur offline chalega.\n\n"
+    + "Note: Play Store / App Store publish needs store accounts + build server (company phase). "
+    + "Google Play $25 once, Apple $99/year.\n";
+  return [
+    { name: "index.html", data: pwaIndexHtml(tg) },
+    { name: "manifest.json", data: JSON.stringify(manifest, null, 2) },
+    { name: "sw.js", data: sw },
+    { name: "icon-192.png", data: canvasPngBytes(iconCanvas(192, tg.title)) },
+    { name: "icon-512.png", data: canvasPngBytes(iconCanvas(512, tg.title)) },
+    { name: "README.txt", data: readme }
+  ];
+}
+/* Leaderboard */
+var SB_URL = "https://knobvpnvbvdgogkmldby.supabase.co";
+var SB_KEY = "sb_publishable_X6wRW5Z4zvMg-bndKplOcA_s9CcRtIa";
+function scoresAll() { try { return JSON.parse(localStorage.getItem("gadmsScoresV50") || "{}"); } catch (e) { return {}; } }
+function scoresFor(key) { return (scoresAll()[key] || []).slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 10); }
+function addScoreLocal(key, name, score) {
+  name = String(name || "Player").trim().slice(0, 40) || "Player";
+  score = Math.max(0, Math.min(100000000, Math.round(+score || 0)));
+  var all = scoresAll(); all[key] = all[key] || [];
+  all[key].push({ name: name, score: score, at: Date.now() });
+  all[key] = all[key].sort(function (a, b) { return b.score - a.score; }).slice(0, 50);
+  try { localStorage.setItem("gadmsScoresV50", JSON.stringify(all)); } catch (e) {}
+  return scoresFor(key);
+}
+function cloudHeaders() { return { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" }; }
+function cloudFetchScores(key) {
+  return fetch(SB_URL + "/rest/v1/gadms_scores?build_key=eq." + encodeURIComponent(key) +
+    "&select=player_name,score,created_at&order=score.desc&limit=10", { headers: cloudHeaders() })
+    .then(function (r) { if (!r.ok) throw new Error("cloud " + r.status); return r.json(); });
+}
+function cloudAddScore(key, name, score) {
+  return fetch(SB_URL + "/rest/v1/gadms_scores", { method: "POST",
+    headers: Object.assign({ "Prefer": "return=minimal" }, cloudHeaders()),
+    body: JSON.stringify({ build_key: key, player_name: String(name).slice(0, 40),
+      score: Math.max(0, Math.min(100000000, Math.round(+score || 0))) }) })
+    .then(function (r) { if (!r.ok) throw new Error("cloud " + r.status); return true; });
+}
+var cloudRows = null;
+function renderScores() {
+  var tg = needTarget(), key = needSlug(tg.title), box = $("needScores"); if (!box) return;
+  var rows = cloudRows || scoresFor(key).map(function (r) { return { player_name: r.name, score: r.score }; });
+  box.innerHTML = "";
+  if (!rows.length) { var d = document.createElement("div"); d.className = "msg";
+    d.textContent = t("No scores yet — play, then add your score. Be the first on top!",
+                      "ابھی اسکور نہیں — کھیلیں، پھر اپنا اسکور شامل کریں۔ سب سے اوپر پہلے آپ ہوں!");
+    box.appendChild(d); return; }
+  rows.slice(0, 10).forEach(function (r, i) {
+    var row = document.createElement("div"); row.className = "scoreRow";
+    var a = document.createElement("span"); a.textContent = (i + 1) + ". " + r.player_name;
+    var b = document.createElement("span"); b.textContent = r.score;
+    row.appendChild(a); row.appendChild(b); box.appendChild(row);
+  });
+}
+/* Launch + store text */
+function shareText(tg) {
+  return "🎮 " + tg.title + " — mera naya game tayyar hai!\n" + (tg.design || "") +
+    "\nKhelo aur apna score batao. Banaya GADMS by Branleash se — apnay AI ko command do, game tayyar.\n" +
+    "Play: https://gadms.vercel.app/ai-build.html\n\n" +
+    "🎮 " + tg.title + " is ready to play! Made with GADMS by Branleash — command your AI, approve the design, play.";
+}
+function listingText(tg) {
+  var short = (tg.title + " — " + (tg.design || "fun game made with AI")).slice(0, 80);
+  return "STORE LISTING — " + tg.title + "\n\nTitle: " + tg.title + "\nShort description (80 chars): " + short +
+    "\n\nFull description:\n" + tg.title + " is a " + tg.kind + " made with GADMS by Branleash. " +
+    (tg.design || "") + "\n" + (tg.rules || "") +
+    "\n\nHow it was made: the owner commanded their own AI, approved the design and rules, and GADMS tested and built it. " +
+    "Play on phone or computer, works offline after install.\n\nKeywords: " +
+    needSlug(tg.title).replace(/-/g, ", ") + ", game, ai game, branleash, gadms, offline game\n" +
+    "Category: Games\nContains ads: No (until owner enables)\nIn-app purchases: No (until owner enables)\n" +
+    "\nHonest note: AAB/IPA build + store submit need build server and store accounts " +
+    "(Google Play $25 once, Apple Developer $99/year) — company phase.\n";
+}
+function privacyText(tg) {
+  return "PRIVACY POLICY — " + tg.title + "\nLast updated: " + new Date().toISOString().slice(0, 10) + "\n\n" +
+    "This " + tg.kind + " is made with GADMS by Branleash.\n\n" +
+    "Data we collect by default: none. The game runs on your device and works offline.\n" +
+    "Leaderboard (only if you add a score): your chosen player name and score are stored so the top-10 list can show. " +
+    "Do not use your real full name, phone, email or address as player name.\n" +
+    "No location, contacts, camera, microphone or payment data is collected by this build.\n" +
+    "Ads / in-app purchases: none in this build. If the owner enables them later, this policy must be updated before publish.\n" +
+    "Children: a parent/guardian should approve leaderboard name entry for children.\n" +
+    "Contact: the app owner (publisher) shown on the store listing.\n";
+}
+function posterCanvas(tg) {
+  var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, 1080, 1350);
+  g.addColorStop(0, needTheme()); g.addColorStop(1, "#0b2a4a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.beginPath(); ctx.arc(920, 180, 300, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(120, 1180, 260, 0, 7); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff";
+  ctx.font = "900 64px system-ui,Arial"; ctx.fillText("🎮 PLAY NOW", 540, 170);
+  ctx.font = "900 110px system-ui,Arial";
+  var words = String(tg.title).split(/\s+/), lines = [], line = "";
+  words.forEach(function (w) { if ((line + " " + w).trim().length > 14) { lines.push(line.trim()); line = w; } else line += " " + w; });
+  if (line.trim()) lines.push(line.trim());
+  lines.slice(0, 3).forEach(function (ln, i) { ctx.fillText(ln, 540, 330 + i * 125, 980); });
+  ctx.font = "600 44px system-ui,Arial";
+  var design = String(tg.design || "Made with AI · Approved by owner · Tested by GADMS");
+  ctx.fillText(design.slice(0, 52), 540, 330 + Math.min(3, lines.length) * 125 + 30, 940);
+  var qr = document.createElement("canvas"); drawQr(qr, "https://gadms.vercel.app/ai-build.html");
+  ctx.fillStyle = "#fff"; ctx.fillRect(390, 820, 300, 300);
+  ctx.drawImage(qr, 400, 830, 280, 280);
+  ctx.fillStyle = "#fff"; ctx.font = "800 42px system-ui,Arial";
+  ctx.fillText("Scan · Play · Score", 540, 1190);
+  ctx.font = "600 36px system-ui,Arial";
+  ctx.fillText("gadms.vercel.app/ai-build.html", 540, 1250);
+  ctx.font = "700 34px system-ui,Arial";
+  ctx.fillText("GADMS by Branleash — Business, On Your Command", 540, 1310, 980);
+  return cv;
+}
+var needQrDone = false;
+function renderNeed() {
+  var tg = needTarget();
+  var line = $("needTargetLine"); if (!line) return;
+  line.textContent = t("For: ", "اس کے لیے: ") + tg.title + " (" + tg.kind + ") — " +
+    t("approve a build or build Ludo above, then use everything below. This is what AI alone cannot give: phone app, scores, launch and store readiness.",
+      "اوپر بلڈ منظور کریں یا Ludo بنائیں، پھر نیچے سب استعمال کریں۔ یہی وہ ہے جو AI اکیلا نہیں دے سکتا: فون ایپ، اسکور، لانچ اور اسٹور تیاری۔");
+  if (!needQrDone) { var q = document.createElement("canvas"); q.id = "needQrCanvas";
+    drawQr(q, "https://gadms.vercel.app/ai-build.html"); $("needQr").appendChild(q); needQrDone = true; }
+  var cl = $("needCloudLine");
+  if (cl && !cl.dataset.set) cl.textContent = t(
+    "Scores save on this device now. Cloud leaderboard goes live after the owner runs gadms-v50-leaderboard.sql in Supabase — until then this label stays honest.",
+    "اسکور ابھی اس ڈیوائس پر محفوظ ہوتے ہیں۔ کلاؤڈ لیڈر بورڈ مالک کے Supabase میں gadms-v50-leaderboard.sql چلانے کے بعد لائیو ہوگا — تب تک یہ لیبل سچا رہے گا۔");
+  renderScores();
+}
+window.__renderNeed = renderNeed;
+document.addEventListener("click", function () { setTimeout(function () { try { renderNeed(); } catch (e) {} }, 60); });
+window.addEventListener("message", function (e) {
+  var frame = $("sandboxFrame");
+  if (!frame || e.source !== frame.contentWindow) return;
+  var m = e.data || {};
+  if (m.type === "gadms-score" && isFinite(+m.score)) {
+    var name = ($("needName") && $("needName").value.trim()) || "Player";
+    addScoreLocal(needSlug(needTarget().title), name, +m.score);
+    if ($("needScore")) $("needScore").value = Math.round(+m.score);
+    cloudRows = null; renderScores();
+    var cl = $("needCloudLine"); if (cl) { cl.dataset.set = "1";
+      cl.textContent = t("Score received from game ✓ Saved on this device. Cloud goes live after owner SQL.",
+                         "گیم سے اسکور مل گیا ✓ اس ڈیوائس پر محفوظ۔ کلاؤڈ مالک کے SQL کے بعد لائیو ہوگا۔"); }
+  }
+});
+$("needPwa").onclick = function () { var tg = needTarget();
+  dlBlob(makeZip(pwaFiles(tg)), needSlug(tg.title) + "-phone-app.zip"); };
+$("needAddScore").onclick = function () {
+  var tg = needTarget(), key = needSlug(tg.title);
+  var name = $("needName").value.trim() || "Player", score = +$("needScore").value;
+  if (!isFinite(score)) { $("needScore").focus(); return; }
+  addScoreLocal(key, name, score); cloudRows = null; renderScores();
+  cloudAddScore(key, name, score).then(function () {
+    var cl = $("needCloudLine"); cl.dataset.set = "1";
+    cl.textContent = t("Cloud leaderboard LIVE ✓ Score saved online too.", "کلاؤڈ لیڈر بورڈ لائیو ✓ اسکور آن لائن بھی محفوظ۔");
+    return cloudFetchScores(key).then(function (rows) { cloudRows = rows; renderScores(); });
+  }).catch(function () { var cl = $("needCloudLine"); cl.dataset.set = "1";
+    cl.textContent = t("Saved on this device ✓ Cloud not live yet — owner runs gadms-v50-leaderboard.sql in Supabase, then scores go online.",
+                       "اس ڈیوائس پر محفوظ ✓ کلاؤڈ ابھی لائیو نہیں — مالک Supabase میں gadms-v50-leaderboard.sql چلائے، پھر اسکور آن لائن ہوں گے۔"); });
+};
+$("needCloudBtn").onclick = function () {
+  var key = needSlug(needTarget().title);
+  cloudFetchScores(key).then(function (rows) { cloudRows = rows; renderScores();
+    var cl = $("needCloudLine"); cl.dataset.set = "1";
+    cl.textContent = t("Cloud leaderboard LIVE ✓ Showing online top 10.", "کلاؤڈ لیڈر بورڈ لائیو ✓ آن لائن ٹاپ 10 دکھ رہا ہے۔");
+  }).catch(function () { cloudRows = null; renderScores();
+    var cl = $("needCloudLine"); cl.dataset.set = "1";
+    cl.textContent = t("Cloud not live yet — showing this device scores. Owner: run gadms-v50-leaderboard.sql in Supabase SQL Editor.",
+                       "کلاؤڈ ابھی لائیو نہیں — اس ڈیوائس کے اسکور دکھ رہے ہیں۔ مالک: Supabase SQL Editor میں gadms-v50-leaderboard.sql چلائیں۔"); });
+};
+$("needPoster").onclick = function () { var tg = needTarget();
+  dlBlob(new Blob([canvasPngBytes(posterCanvas(tg))], { type: "image/png" }), needSlug(tg.title) + "-poster.png"); };
+$("needShare").onclick = function () { copyText(shareText(needTarget()), $("needLaunchStatus")); };
+$("needSccms").onclick = function () { var tg = needTarget();
+  copyText("SCCMS command: Meri game \"" + tg.title + "\" ke liye 15 second ka trailer video aur poster banao. Design: " +
+    (tg.design || "game theme") + ". Text: PLAY NOW — " + tg.title + ". Link/QR: gadms.vercel.app/ai-build.html. " +
+    "Pehle design dikhao, meri approval ke baad final export karo.", $("needLaunchStatus")); };
+$("needScms").onclick = function () { var tg = needTarget();
+  copyText("SCMS command: Meri game \"" + tg.title + "\" ki launch campaign ka draft banao — sirf opt-in contacts ko, " +
+    "pehle audience count aur cost calculation dikhao, meri approval ke baghair kuch send mat karo. Message: " +
+    shareText(tg).split("\n")[0] + " Play: gadms.vercel.app/ai-build.html", $("needLaunchStatus")); };
+$("needIcon512").onclick = function () { var tg = needTarget();
+  dlBlob(new Blob([canvasPngBytes(iconCanvas(512, tg.title))], { type: "image/png" }), needSlug(tg.title) + "-icon-512.png"); };
+$("needIcon1024").onclick = function () { var tg = needTarget();
+  dlBlob(new Blob([canvasPngBytes(iconCanvas(1024, tg.title))], { type: "image/png" }), needSlug(tg.title) + "-icon-1024.png"); };
+$("needListing").onclick = function () { var tg = needTarget();
+  dlBlob(new Blob([listingText(tg)], { type: "text/plain" }), needSlug(tg.title) + "-store-listing.txt"); };
+$("needPrivacy").onclick = function () { var tg = needTarget();
+  dlBlob(new Blob([privacyText(tg)], { type: "text/plain" }), needSlug(tg.title) + "-privacy-policy.txt"); };
+window.__need = { qrMatrix: qrMatrix, makeZip: makeZip, pwaFiles: pwaFiles, posterCanvas: posterCanvas,
+  listingText: listingText, privacyText: privacyText, shareText: shareText,
+  addScoreLocal: addScoreLocal, scoresFor: scoresFor, needTarget: needTarget, iconCanvas: iconCanvas };
+renderNeed();
+
+
 renderManual(); renderTools(); syncManual();
 loadDrafts();
 })();
 </script>
-<script src="/support.js?v=gadms49"></script>
-<script src="/branleash-hub.js?v=gadms49"></script>
+<script src="/support.js?v=gadms50"></script>
+<script src="/branleash-hub.js?v=gadms50"></script>
 </body></html>

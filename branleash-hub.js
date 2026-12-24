@@ -183,7 +183,7 @@ function mount(){
  html+='<a href="https://gadms.vercel.app/?lang='+encodeURIComponent((function(){try{return localStorage.getItem("lang")||"en"}catch(e){return "en"}})())+'" style="display:block;text-align:center;margin-top:10px;background:#0a7d4f;color:#fff;padding:11px;border-radius:12px;text-decoration:none;font-weight:700">Branleash Hub — GADMS home</a>';
  p.innerHTML=html;
  b.onclick=function(){p.style.display=p.style.display==="none"?"block":"none";};
- if(!document.getElementById("gadmsVersion")){var f=document.createElement("footer");f.id="gadmsVersion";f.style.cssText="text-align:center;padding:18px 14px 150px;color:#43564c;font:600 13px system-ui";f.textContent="GADMS by Branleash \u2014 v49";document.body.appendChild(f);}
+ if(!document.getElementById("gadmsVersion")){var f=document.createElement("footer");f.id="gadmsVersion";f.style.cssText="text-align:center;padding:18px 14px 150px;color:#43564c;font:600 13px system-ui";f.textContent="GADMS by Branleash \u2014 v50";document.body.appendChild(f);}
  document.body.appendChild(p); document.body.appendChild(b);
  gate();
 }
