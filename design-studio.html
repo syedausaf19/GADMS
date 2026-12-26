@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Design Studio — GADMS by Branleash</title>
+<meta name="description" content="Design your game or app yourself inside GADMS — screens, character, buttons, voice — then Approve and GADMS builds, tests and launches it. Same design engine as SCCMS.">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+:root{--brand:#0f766e;--brand2:#115e59;--ink:#12251f;--mut:#4d635c;--line:#cfe8e0;--bg:#f2faf7;--card:#fff;--gold:#b45309}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:18px 20px}
+.hrow{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+h1{margin:0 0 6px;font-size:28px} header p{margin:0;opacity:.94;max-width:760px;line-height:1.5}
+.wrap{max-width:1240px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.tabs a,.tabs button{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;text-decoration:none;cursor:pointer;font-size:15px}
+.tabs .on{background:var(--brand);border-color:var(--brand);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 18px rgba(76,29,149,.06)}
+.card h2{margin:0 0 6px;font-size:21px}.sub{color:var(--mut);line-height:1.55;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{font-weight:800;font-size:13px;display:block;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:76px}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 15px;cursor:pointer;min-height:44px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.gold{background:#f59e0b;border-color:#f59e0b;color:#231300}
+button.small{padding:6px 10px;min-height:36px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.studio{display:grid;grid-template-columns:230px minmax(300px,1fr) 300px;gap:14px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toolgrid button{font-size:13px;padding:9px 6px}
+.screens{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.screens button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stage{display:flex;justify-content:center;padding:8px 0}
+.phone{position:relative;width:min(390px,92vw);aspect-ratio:390/844;border:10px solid #171126;border-radius:42px;overflow:hidden;background:#ddd;box-shadow:0 18px 44px rgba(29,20,48,.28);flex:none}
+.layer{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab;user-select:none;touch-action:none;overflow:hidden;line-height:1.25;padding:4px}
+.layer.sel{outline:3px dashed #f59e0b;outline-offset:2px;z-index:50!important}
+.layer .rz{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;background:#f59e0b;border-radius:6px 0 0 0;cursor:nwse-resize;display:none}
+.layer.sel .rz{display:block}
+.layer img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.barwrap{width:100%;text-align:left}.bartrack{height:16px;background:rgba(0,0,0,.18);border-radius:99px;overflow:hidden}
+.barfill{height:100%;border-radius:99px}
+.lrow{display:flex;align-items:center;gap:5px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fbfaff}
+.lrow.sel{border-color:var(--brand);background:#f1eaff}
+.lrow b{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow button{padding:3px 7px;min-height:30px;font-size:12px;border-radius:7px}
+.grads{display:flex;gap:7px;flex-wrap:wrap}.grads button{width:44px;height:44px;border-radius:11px;padding:0}
+.chars{display:flex;gap:6px;flex-wrap:wrap}.chars button{font-size:24px;padding:5px 9px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px}
+.asset{border:1px solid var(--line);border-radius:11px;padding:6px;text-align:center;background:#fbfaff}
+.asset img{width:100%;height:58px;object-fit:cover;border-radius:8px}
+.asset small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:4px 0}
+.msg{border-radius:12px;padding:12px 14px;line-height:1.55;margin-top:12px;background:#f1eaff;border:1px solid var(--line)}
+.msg.ok{background:#e7f8ee;border-color:#a7e3bc}.msg.warn{background:#fff7e0;border-color:#f2d38a}
+footer{text-align:center;color:var(--mut);padding:22px 14px 110px;line-height:1.7}
+.hubBtn{position:fixed;right:14px;left:auto;z-index:99980;width:min(176px,max(84px,calc(100vw - 306px)));min-height:52px;border:0;border-radius:999px;background:#115e59;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#hubBtn{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+#supportBtn{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.langbtns button.on{background:#fff;color:var(--brand2)}
+[dir="rtl"] .layer{text-align:center}
+@media(max-width:980px){.studio{grid-template-columns:1fr}.phone{width:min(360px,94vw)}}
+</style>
+</head>
+<body>
+<header><div class="hrow"><div>
+<h1 data-en="🎨 Design Studio" data-ur="🎨 ڈیزائن اسٹوڈیو">🎨 Design Studio</h1>
+<p data-en="Design your game or app yourself right here in GADMS — screens, character, colours, buttons, voice. Then Approve, and GADMS builds it, tests it in a locked box, and gives Play + export + phone package. Same design engine as SCCMS: one engine, two doors." data-ur="اپنا گیم یا ایپ یہیں GADMS میں خود ڈیزائن کریں — اسکرینیں، کردار، رنگ، بٹن، آواز۔ پھر منظور کریں، اور GADMS اسے بنائے گا، بند ڈبے میں ٹیسٹ کرے گا، اور Play + ڈاؤن لوڈ + فون پیکج دے گا۔ SCCMS والا ہی ڈیزائن انجن: ایک انجن، دو دروازے۔">Design your game or app yourself right here in GADMS — screens, character, colours, buttons, voice. Then Approve, and GADMS builds it, tests it in a locked box, and gives Play + export + phone package. Same design engine as SCCMS: one engine, two doors.</p>
+</div><div class="btns langbtns" style="margin:0">
+<button id="langEn" class="on" type="button">English</button><button id="langUr" type="button">اردو</button>
+<a href="/ai-build.html" style="color:#fff;font-weight:800;align-self:center" data-en="← AI Build" data-ur="← AI Build">← AI Build</a>
+</div></div></header>
+
+<main class="wrap">
+<nav class="tabs" aria-label="Studios">
+<button class="on" type="button" data-en="🎨 Design Studio" data-ur="🎨 ڈیزائن اسٹوڈیو">🎨 Design Studio</button>
+<a href="/ai-build.html" data-en="🤖 AI Build — approve &amp; play" data-ur="🤖 AI Build — منظور اور کھیلیں">🤖 AI Build — approve &amp; play</a>
+<a href="/designer.html" data-en="🧑 Character &amp; Interface Designer" data-ur="🧑 کردار و انٹرفیس ڈیزائنر">🧑 Character &amp; Interface Designer</a>
+<a href="/graphics.html" data-en="🖼️ Graphics" data-ur="🖼️ گرافکس">🖼️ Graphics</a>
+<a href="#voiceCard" data-en="🎙️ Voice" data-ur="🎙️ آواز">🎙️ Voice</a>
+<a href="https://sccms-one.vercel.app/design-studio.html" data-en="🎬 Content, video &amp; templates — SCCMS" data-ur="🎬 مواد، ویڈیو اور ٹیمپلیٹ — SCCMS">🎬 Content, video &amp; templates — SCCMS</a>
+</nav>
+
+<section class="card">
+<h2 data-en="1 · Your project" data-ur="1 · آپ کا پروجیکٹ">1 · Your project</h2>
+<p class="sub" data-en="Name it, pick game / app / content. Your work saves on this device automatically while you design." data-ur="نام رکھیں، گیم / ایپ / مواد چنیں۔ ڈیزائن کے دوران کام اس ڈیوائس پر خود محفوظ ہوتا رہے گا۔">Name it, pick game / app / content. Your work saves on this device automatically while you design.</p>
+<div class="row">
+<div><label data-en="Project title" data-ur="پروجیکٹ کا نام">Project title</label><input id="pTitle" value="My Game" maxlength="80"></div>
+<div><label data-en="Kind" data-ur="قسم">Kind</label><select id="pKind">
+<option value="game" data-en="Game" data-ur="گیم">Game</option>
+<option value="app" data-en="App" data-ur="ایپ">App</option>
+<option value="content" data-en="Content design" data-ur="مواد ڈیزائن">Content design</option></select></div>
+<div><label data-en="Design summary (for your AI)" data-ur="ڈیزائن خلاصہ (آپ کے AI کے لیے)">Design summary (for your AI)</label><input id="pSummary" placeholder="Bright kids game, big buttons…"></div>
+</div>
+<label data-en="Rules / notes — how should it work?" data-ur="اصول / نوٹ — یہ کیسے چلے؟">Rules / notes — how should it work?</label>
+<textarea id="pRules" placeholder="Tap Play to start. Tap the star to score."></textarea>
+</section>
+
+<section class="card">
+<h2 data-en="2 · Design your screens" data-ur="2 · اپنی اسکرینیں ڈیزائن کریں">2 · Design your screens</h2>
+<p class="sub" data-en="Add screens, tap a tool to place it, drag to move, pull the orange corner to resize. Select a layer to change its text, colour and action." data-ur="اسکرینیں شامل کریں، ٹول دبا کر رکھیں، کھینچ کر ہلائیں، نارنجی کونے سے سائز بدلیں۔ تہہ چن کر متن، رنگ اور عمل بدلیں۔">Add screens, tap a tool to place it, drag to move, pull the orange corner to resize. Select a layer to change its text, colour and action.</p>
+<div class="screens" id="screenTabs"></div>
+<div class="btns" style="margin:0 0 14px">
+<button id="addScreen" type="button" data-en="＋ Add screen" data-ur="＋ اسکرین شامل کریں">＋ Add screen</button>
+<button id="renameScreen" type="button" data-en="✏️ Rename screen" data-ur="✏️ اسکرین کا نام بدلیں">✏️ Rename screen</button>
+<button id="dupScreen" type="button" data-en="⧉ Duplicate screen" data-ur="⧉ اسکرین کی نقل">⧉ Duplicate screen</button>
+<button id="delScreen" type="button" data-en="🗑 Delete screen" data-ur="🗑 اسکرین حذف کریں">🗑 Delete screen</button>
+<button id="undoBtn" type="button" data-en="↩ Undo" data-ur="↩ واپس">↩ Undo</button>
+</div>
+<div class="studio">
+<div class="panel"><h3 data-en="Tools" data-ur="ٹول">Tools</h3>
+<div class="toolgrid" id="tools"></div>
+<h3 style="margin-top:16px" data-en="Character" data-ur="کردار">Character</h3>
+<div class="chars" id="charPick"></div>
+<h3 style="margin-top:16px" data-en="Screen background" data-ur="اسکرین کا پس منظر">Screen background</h3>
+<div class="grads" id="gradPick"></div>
+<label data-en="Background colour" data-ur="پس منظر کا رنگ">Background colour</label>
+<input type="color" id="bgColor" value="#7c3aed">
+<label data-en="Background photo" data-ur="پس منظر کی تصویر">Background photo</label>
+<input type="file" id="bgFile" accept="image/*">
+</div>
+<div><div class="stage"><div class="phone" id="phone" aria-label="Phone design canvas"></div></div>
+<p class="sub" style="text-align:center" data-en="Phone frame 390 × 844 — your design scales to every phone." data-ur="فون فریم 390 × 844 — آپ کا ڈیزائن ہر فون کے مطابق ڈھلے گا۔">Phone frame 390 × 844 — your design scales to every phone.</p></div>
+<div class="panel"><h3 data-en="Selected layer" data-ur="چنی ہوئی تہہ">Selected layer</h3>
+<div id="props"><p class="sub" data-en="Tap any item on the phone to edit it here." data-ur="فون پر کوئی چیز دبائیں، یہاں بدلیں۔">Tap any item on the phone to edit it here.</p></div>
+<h3 style="margin-top:16px" data-en="Layers" data-ur="تہیں">Layers</h3>
+<div id="layerList"></div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-en="3 · Your assets (photos &amp; images)" data-ur="3 · آپ کے اثاثے (تصاویر)">3 · Your assets (photos &amp; images)</h2>
+<p class="sub" data-en="Upload once, use on any screen. Assets travel inside the design packet." data-ur="ایک بار اپ لوڈ کریں، کسی بھی اسکرین پر لگائیں۔ اثاثے ڈیزائن پیکٹ کے ساتھ جائیں گے۔">Upload once, use on any screen. Assets travel inside the design packet.</p>
+<input type="file" id="assetFile" accept="image/*" multiple>
+<div class="assets" id="assetList" style="margin-top:12px"></div>
+<h3 style="margin:18px 0 6px" data-en="Character sprite sheet (for games)" data-ur="کردار اسپرائٹ شیٹ (گیم کے لیے)">Character sprite sheet (for games)</h3>
+<p class="sub" data-en="Pick a character above, then download its animation frames as one transparent PNG + frames list. Honest label: poses are made by moving/turning the character shape — a starting sheet your AI or GADMS can animate." data-ur="اوپر کردار چنیں، پھر اس کے حرکت فریم ایک شفاف PNG + فریم فہرست میں ڈاؤن لوڈ کریں۔ سچا لیبل: پوز کردار کی شکل ہلا/گھما کر بنتے ہیں — ابتدائی شیٹ جسے آپ کا AI یا GADMS حرکت دے سکتا ہے۔">Pick a character above, then download its animation frames as one transparent PNG + frames list.</p>
+<div class="btns">
+<button id="spritePng" type="button" data-en="⬇ Sprite sheet PNG" data-ur="⬇ اسپرائٹ شیٹ PNG">⬇ Sprite sheet PNG</button>
+<button id="spriteJson" type="button" data-en="⬇ Frames list JSON" data-ur="⬇ فریم فہرست JSON">⬇ Frames list JSON</button>
+</div>
+</section>
+
+<section class="card" id="voiceCard">
+<h2 data-en="4 · Voice" data-ur="4 · آواز">4 · Voice</h2>
+<p class="sub" data-en="Write the script — it travels in the packet. Listen with the device voice (preview only), or record your own voice and download it. Urdu AI voice (Pakistani Asad / Uzma) is Coming Soon on prepaid credits — not faked here." data-ur="اسکرپٹ لکھیں — یہ پیکٹ کے ساتھ جائے گا۔ ڈیوائس کی آواز سے سنیں (صرف نمونہ)، یا اپنی آواز ریکارڈ کر کے ڈاؤن لوڈ کریں۔ اردو AI آواز (پاکستانی اسد / عظمیٰ) پیشگی کریڈٹ پر جلد آ رہی ہے — یہاں جھوٹا بٹن نہیں۔">Write the script — it travels in the packet. Listen with the device voice (preview only), or record your own voice and download it. Urdu AI voice (Pakistani Asad / Uzma) is Coming Soon on prepaid credits — not faked here.</p>
+<label data-en="Voice script" data-ur="آواز کا اسکرپٹ">Voice script</label>
+<textarea id="voiceScript" placeholder="Welcome! Tap Play to start."></textarea>
+<div class="btns">
+<button id="ttsBtn" type="button" data-en="🔊 Listen (device voice preview)" data-ur="🔊 سنیں (ڈیوائس آواز نمونہ)">🔊 Listen (device voice preview)</button>
+<button id="recBtn" type="button" data-en="🎙️ Record my voice" data-ur="🎙️ میری آواز ریکارڈ کریں">🎙️ Record my voice</button>
+<button id="recStop" type="button" disabled data-en="⏹ Stop &amp; download" data-ur="⏹ روکیں اور ڈاؤن لوڈ کریں">⏹ Stop &amp; download</button>
+<button disabled type="button" data-en="Urdu AI voice — Coming Soon (credits)" data-ur="اردو AI آواز — جلد آ رہی ہے (کریڈٹ)">Urdu AI voice — Coming Soon (credits)</button>
+</div>
+<p class="sub" id="voiceStatus"></p>
+</section>
+
+<section class="card">
+<h2 data-en="5 · Approve &amp; build in GADMS" data-ur="5 · منظور کریں اور GADMS میں بنائیں">5 · Approve &amp; build in GADMS</h2>
+<p class="sub" data-en="Approve here and GADMS builds the playable game/app from your design, tests it in a locked box, and gives Play + export + phone package — no need to go to SCCMS. The same design packet also opens in SCCMS if you later want posters, trailer or social content for it." data-ur="یہاں منظور کریں اور GADMS آپ کے ڈیزائن سے کھیلنے والا گیم/ایپ بنائے گا، بند ڈبے میں ٹیسٹ کرے گا، اور Play + ڈاؤن لوڈ + فون پیکج دے گا — SCCMS جانا لازم نہیں۔ یہی ڈیزائن پیکٹ بعد میں SCCMS میں بھی کھلتا ہے اگر اس کے پوسٹر، ٹریلر یا سوشل مواد چاہیے ہو۔">GADMS receives your design packet, shows you the screens, and after your Approve builds the playable game/app, tests it in a locked box, and gives Play + export + phone package.</p>
+<div class="btns">
+<button class="gold" id="sendGadms" type="button" data-en="✓ Approve &amp; build — test &amp; play" data-ur="✓ منظور کریں اور بنائیں — ٹیسٹ اور کھیلیں">✓ Approve &amp; build — test &amp; play</button>
+<button id="dlPacket" type="button" data-en="⬇ Download design packet (.json)" data-ur="⬇ ڈیزائن پیکٹ ڈاؤن لوڈ (.json)">⬇ Download design packet (.json)</button>
+<button id="dlProject" type="button" data-en="💾 Download project file" data-ur="💾 پروجیکٹ فائل ڈاؤن لوڈ">💾 Download project file</button>
+<label style="margin:0"><span data-en="Open project file" data-ur="پروجیکٹ فائل کھولیں">Open project file</span>
+<input type="file" id="openProject" accept=".json,application/json"></label>
+</div>
+<div id="sendMsg"></div>
+</section>
+</main>
+<footer>GADMS by Branleash — v51 · <span data-en="Design Studio: design here, approve, play. One design engine, two doors — GADMS and SCCMS. Business, On Your Command." data-ur="ڈیزائن اسٹوڈیو: یہاں ڈیزائن کریں، منظور کریں، کھیلیں۔ ایک ڈیزائن انجن، دو دروازے — GADMS اور SCCMS۔ Business, On Your Command.">Design Studio: design here, approve, play. One design engine, two doors — GADMS and SCCMS. Business, On Your Command.</span></footer>
+<button class="hubBtn" id="hubBtn" type="button" onclick="location.href='/hub.html'">Branleash Hub</button>
+<button class="hubBtn" id="supportBtn" type="button" onclick="location.href='/faq.html'">Support</button>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var LANG=localStorage.getItem("gadms_studio_lang")||"en";
+function t(en,ur){return LANG==="ur"?ur:en}
+function applyLang(){
+  document.documentElement.lang=LANG; document.documentElement.dir=LANG==="ur"?"rtl":"ltr";
+  document.querySelectorAll("[data-en]").forEach(function(el){el.textContent=LANG==="ur"?el.getAttribute("data-ur"):el.getAttribute("data-en")});
+  $("langEn").className=LANG==="en"?"on":""; $("langUr").className=LANG==="ur"?"on":"";
+  renderTools(); renderScreens(); renderPhone(); renderLayers(); renderProps(); renderAssets();
+}
+$("langEn").onclick=function(){LANG="en";localStorage.setItem("gadms_studio_lang","en");applyLang()};
+$("langUr").onclick=function(){LANG="ur";localStorage.setItem("gadms_studio_lang","ur");applyLang()};
+
+var uid=function(p){return p+"_"+Math.random().toString(36).slice(2,9)};
+function mkLayer(type,x,y,w,h,text,extra){
+  var L={id:uid("l"),type:type,x:x,y:y,w:w,h:h,rot:0,opacity:1,text:text||"",font:"system-ui, Arial, sans-serif",
+    size:type==="character"?90:22,color:"#ffffff",bg:"#6d28d9",action:"none",asset:null,value:70,locked:false,hidden:false};
+  if(extra)for(var k in extra)L[k]=extra[k];
+  return L;
+}
+function starter(){
+  return {title:"My Game",kind:"game",summary:"",rules:"",voiceScript:"",assets:[],
+   screens:[
+    {id:"home",name:"Home",w:390,h:844,bg:{type:"gradient",value:"linear-gradient(160deg,#7c3aed,#db2777)"},layers:[
+      mkLayer("character",115,90,160,160,"🦊",{bg:"transparent"}),
+      mkLayer("text",35,280,320,80,"My Game",{size:44,bg:"transparent"}),
+      mkLayer("ui-button",75,420,240,72,"▶ Play",{action:"go:play",bg:"#f59e0b",color:"#231300",size:28})]},
+    {id:"play",name:"Play",w:390,h:844,bg:{type:"gradient",value:"linear-gradient(160deg,#0ea5e9,#22c55e)"},layers:[
+      mkLayer("score-bar",35,40,320,54,"Score",{bg:"#14532d"}),
+      mkLayer("character",125,220,140,140,"⭐",{bg:"transparent",action:"score+1"}),
+      mkLayer("ui-button",75,560,240,72,"⭐ Tap for score",{action:"score+1",bg:"#f59e0b",color:"#231300"}),
+      mkLayer("ui-button",95,660,200,60,"← Home",{action:"go:home",bg:"#1d1430"})]},
+    {id:"result",name:"Result",w:390,h:844,bg:{type:"gradient",value:"linear-gradient(160deg,#f59e0b,#ef4444)"},layers:[
+      mkLayer("text",35,240,320,90,"Well done! 🎉",{size:40,bg:"transparent"}),
+      mkLayer("ui-button",75,440,240,72,"↻ Play again",{action:"go:play",bg:"#ffffff",color:"#7c2d12"})]}
+   ]};
+}
+var P;
+try{P=JSON.parse(localStorage.getItem("gadms_design_studio_v1")||"null")}catch(e){P=null}
+if(!P||!P.screens||!P.screens.length)P=starter();
+var cur=0, selId=null, undoStack=[];
+function screen(){return P.screens[cur]}
+function selLayer(){return screen().layers.find(function(l){return l.id===selId})||null}
+function snapshot(){undoStack.push(JSON.stringify(P));if(undoStack.length>40)undoStack.shift()}
+function save(){
+  P.title=$("pTitle").value;P.kind=$("pKind").value;P.summary=$("pSummary").value;
+  P.rules=$("pRules").value;P.voiceScript=$("voiceScript").value;
+  try{localStorage.setItem("gadms_design_studio_v1",JSON.stringify(P))}catch(e){}
+}
+function syncInputs(){$("pTitle").value=P.title||"";$("pKind").value=P.kind||"game";
+  $("pSummary").value=P.summary||"";$("pRules").value=P.rules||"";$("voiceScript").value=P.voiceScript||""}
+["pTitle","pKind","pSummary","pRules","voiceScript"].forEach(function(id){
+  $(id).addEventListener("input",save);$(id).addEventListener("change",save)});
+
+var TOOLS=[
+ ["text","Aa Text","Aa متن",function(){return mkLayer("text",55,300,280,70,t("Your text","آپ کا متن"),{size:34,bg:"transparent"})}],
+ ["ui-button","🔘 Button","🔘 بٹن",function(){return mkLayer("ui-button",75,430,240,70,t("Tap me","دبائیں"),{bg:"#f59e0b",color:"#231300"})}],
+ ["ui-card","🃏 Card","🃏 کارڈ",function(){return mkLayer("ui-card",45,300,300,150,t("Card title\nDetails here","کارڈ عنوان\nتفصیل یہاں"),{bg:"#ffffff",color:"#1d1430"})}],
+ ["ui-input","⌨️ Input box","⌨️ لکھنے کا خانہ",function(){return mkLayer("ui-input",45,430,300,62,t("Type here…","یہاں لکھیں…"),{bg:"#ffffff",color:"#5b5470"})}],
+ ["shape-rect","▭ Rectangle","▭ مستطیل",function(){return mkLayer("shape-rect",95,320,200,130,"",{bg:"#22c55e"})}],
+ ["shape-circle","● Circle","● دائرہ",function(){return mkLayer("shape-circle",115,320,160,160,"",{bg:"#f59e0b"})}],
+ ["shape-star","★ Star shape","★ ستارہ شکل",function(){return mkLayer("shape-star",115,320,160,160,"",{bg:"#facc15"})}],
+ ["score-bar","🏆 Score bar","🏆 اسکور بار",function(){return mkLayer("score-bar",35,40,320,54,"Score",{bg:"#14532d"})}],
+ ["health-bar","❤️ Health bar","❤️ صحت بار",function(){return mkLayer("health-bar",35,110,320,54,"Health",{bg:"#7f1d1d",value:70})}],
+ ["image","🖼️ Photo","🖼️ تصویر",null]
+];
+function renderTools(){
+  var box=$("tools");box.innerHTML="";
+  TOOLS.forEach(function(tool){
+    var b=document.createElement("button");b.type="button";b.textContent=LANG==="ur"?tool[2]:tool[1];
+    b.onclick=function(){
+      if(tool[0]==="image"){
+        if(!P.assets.length){msg(t("Upload a photo in section 3 first, then tap Use on it.","پہلے حصہ 3 میں تصویر اپ لوڈ کریں، پھر اس پر ”استعمال“ دبائیں۔"),"warn");return}
+        addLayer(mkLayer("image",55,260,280,210,"",{asset:P.assets[0].id,bg:"transparent"}));return;
+      }
+      addLayer(tool[3]());
+    };
+    box.appendChild(b);
+  });
+  var cp=$("charPick");cp.innerHTML="";
+  ["🦊","🐰","🦁","🐼","🤖","🦸","👧","👦","🚗","🏏","⭐","🍎"].forEach(function(e){
+    var b=document.createElement("button");b.type="button";b.textContent=e;b.title=e;
+    b.onclick=function(){addLayer(mkLayer("character",115,240,160,160,e,{bg:"transparent"}))};
+    cp.appendChild(b);
+  });
+  var gp=$("gradPick");gp.innerHTML="";
+  ["linear-gradient(160deg,#7c3aed,#db2777)","linear-gradient(160deg,#0ea5e9,#22c55e)",
+   "linear-gradient(160deg,#f59e0b,#ef4444)","linear-gradient(160deg,#111827,#374151)",
+   "linear-gradient(160deg,#fef3c7,#fde68a)","linear-gradient(160deg,#065f46,#10b981)"].forEach(function(g){
+    var b=document.createElement("button");b.type="button";b.style.background=g;b.title="Background";
+    b.onclick=function(){snapshot();screen().bg={type:"gradient",value:g};save();renderPhone()};
+    gp.appendChild(b);
+  });
+}
+function addLayer(L){snapshot();screen().layers.push(L);selId=L.id;save();renderPhone();renderLayers();renderProps()}
+function renderScreens(){
+  var box=$("screenTabs");box.innerHTML="";
+  P.screens.forEach(function(s,i){
+    var b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+s.name;
+    if(i===cur)b.className="on";
+    b.onclick=function(){cur=i;selId=null;renderScreens();renderPhone();renderLayers();renderProps()};
+    box.appendChild(b);
+  });
+}
+$("addScreen").onclick=function(){snapshot();
+  var n=P.screens.length+1;
+  P.screens.push({id:uid("screen"),name:"Screen "+n,w:390,h:844,
+    bg:{type:"gradient",value:"linear-gradient(160deg,#7c3aed,#0ea5e9)"},layers:[
+    mkLayer("text",35,120,320,80,"Screen "+n,{size:40,bg:"transparent"})]});
+  cur=P.screens.length-1;selId=null;save();renderScreens();renderPhone();renderLayers();renderProps()};
+$("renameScreen").onclick=function(){var n=prompt(t("Screen name","اسکرین کا نام"),screen().name);
+  if(n&&n.trim()){snapshot();screen().name=n.trim().slice(0,40);save();renderScreens();renderProps()}};
+$("dupScreen").onclick=function(){snapshot();
+  var c=JSON.parse(JSON.stringify(screen()));c.id=uid("screen");c.name=screen().name+" copy";
+  c.layers.forEach(function(l){l.id=uid("l")});
+  P.screens.splice(cur+1,0,c);cur++;selId=null;save();renderScreens();renderPhone();renderLayers();renderProps()};
+$("delScreen").onclick=function(){
+  if(P.screens.length<=1){msg(t("A project needs at least one screen.","پروجیکٹ میں کم از کم ایک اسکرین لازم ہے۔"),"warn");return}
+  if(!confirm(t("Delete this screen?","یہ اسکرین حذف کریں؟")))return;
+  snapshot();P.screens.splice(cur,1);cur=Math.max(0,cur-1);selId=null;
+  save();renderScreens();renderPhone();renderLayers();renderProps()};
+$("undoBtn").onclick=function(){var s=undoStack.pop();if(!s)return;
+  P=JSON.parse(s);cur=Math.min(cur,P.screens.length-1);selId=null;syncInputs();save();
+  renderScreens();renderPhone();renderLayers();renderProps();renderAssets()};
+$("bgColor").addEventListener("input",function(){screen().bg={type:"color",value:this.value};save();renderPhone()});
+$("bgFile").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  readAsset(f,function(a){snapshot();screen().bg={type:"image",value:a.id};save();renderPhone();renderAssets()});
+  this.value="";
+});
+function assetById(id){return P.assets.find(function(a){return a.id===id})}
+function layerHTML(L){
+  if(L.type==="image"){var a=assetById(L.asset);
+    return a?'<img alt="" src="'+a.data_url+'">':"🖼️"}
+  if(L.type==="score-bar"||L.type==="health-bar"){
+    var pct=L.type==="health-bar"?Math.max(0,Math.min(100,+L.value||0)):100;
+    var col=L.type==="health-bar"?"#ef4444":"#facc15";
+    return '<div class="barwrap"><b>'+esc(L.text||"")+(L.type==="score-bar"?" 0":"")+'</b>'+
+      '<div class="bartrack"><div class="barfill" style="width:'+pct+'%;background:'+col+'"></div></div></div>';
+  }
+  return esc(L.text||"").replace(/\n/g,"<br>");
+}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderPhone(){
+  var ph=$("phone"),s=screen();ph.innerHTML="";
+  if(s.bg.type==="image"){var a=assetById(s.bg.value);
+    ph.style.background=a?"url("+a.data_url+") center/cover":"#888"}
+  else ph.style.background=s.bg.value;
+  var scale=ph.clientWidth/390||1;
+  s.layers.forEach(function(L,i){
+    if(L.hidden)return;
+    var d=document.createElement("div");d.className="layer"+(L.id===selId?" sel":"");
+    d.dataset.id=L.id;
+    d.style.left=(L.x/390*100)+"%";d.style.top=(L.y/844*100)+"%";
+    d.style.width=(L.w/390*100)+"%";d.style.height=(L.h/844*100)+"%";
+    d.style.opacity=L.opacity;d.style.color=L.color;zIndexFix(d,i);
+    d.style.fontSize=Math.max(10,L.size*scale)+"px";d.style.fontFamily=L.font;d.style.fontWeight="800";
+    if(L.type==="ui-button"){d.style.background=L.bg;d.style.borderRadius="18px";d.style.boxShadow="0 6px 0 rgba(0,0,0,.25)"}
+    else if(L.type==="ui-card"){d.style.background=L.bg;d.style.borderRadius="18px";d.style.boxShadow="0 10px 24px rgba(0,0,0,.18)";d.style.padding="14px"}
+    else if(L.type==="ui-input"){d.style.background=L.bg;d.style.borderRadius="12px";d.style.border="2px solid #c9c2e0";justifyStart(d)}
+    else if(L.type==="shape-rect"){d.style.background=L.bg;d.style.borderRadius="14px"}
+    else if(L.type==="shape-circle"){d.style.background=L.bg;d.style.borderRadius="50%"}
+    else if(L.type==="shape-star"){d.style.background=L.bg;
+      d.style.clipPath="polygon(50% 0,63% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,37% 35%)"}
+    else if(L.type==="score-bar"||L.type==="health-bar"){d.style.background=L.bg;d.style.borderRadius="14px";d.style.padding="8px 12px"}
+    else if(L.type==="character"){d.style.background="transparent"}
+    else if(L.bg&&L.bg!=="transparent")d.style.background=L.bg;
+    if(L.rot)d.style.transform="rotate("+L.rot+"deg)";
+    d.innerHTML=layerHTML(L)+'<span class="rz"></span>';
+    attachDrag(d,L);
+    ph.appendChild(d);
+  });
+  function zIndexFix(d,i){d.style.zIndex=i+1}
+  function justifyStart(d){d.style.justifyContent="flex-start";d.style.padding="0 14px"}
+}
+function attachDrag(d,L){
+  d.addEventListener("pointerdown",function(ev){
+    ev.preventDefault();selId=L.id;
+    document.querySelectorAll(".layer").forEach(function(x){x.classList.toggle("sel",x.dataset.id===selId)});
+    renderLayers();renderProps();
+    if(L.locked)return;
+    var ph=$("phone"),scale=ph.clientWidth/390;
+    var resizing=ev.target.classList.contains("rz");
+    var sx=ev.clientX,sy=ev.clientY,ox=L.x,oy=L.y,ow=L.w,oh=L.h,moved=false;
+    function mv(e){
+      var dx=(e.clientX-sx)/scale,dy=(e.clientY-sy)/scale;
+      if(!moved&&(Math.abs(dx)>2||Math.abs(dy)>2)){snapshot();moved=true}
+      if(resizing){L.w=Math.max(30,Math.min(390-L.x,ow+dx));L.h=Math.max(24,Math.min(844-L.y,oh+dy))}
+      else{L.x=Math.max(-L.w/2,Math.min(390-L.w/2,ox+dx));L.y=Math.max(0,Math.min(844-L.h/2,oy+dy))}
+      d.style.left=(L.x/390*100)+"%";d.style.top=(L.y/844*100)+"%";
+      d.style.width=(L.w/390*100)+"%";d.style.height=(L.h/844*100)+"%";
+    }
+    function up(){window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);
+      if(moved){save();renderPhone();renderProps()}}
+    window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);
+  });
+}
+function renderLayers(){
+  var box=$("layerList");box.innerHTML="";
+  var layers=screen().layers.slice().reverse();
+  if(!layers.length){box.innerHTML='<p class="sub">'+t("No layers yet — tap a tool.","ابھی کوئی تہہ نہیں — ٹول دبائیں۔")+"</p>";return}
+  layers.forEach(function(L){
+    var r=document.createElement("div");r.className="lrow"+(L.id===selId?" sel":"");
+    var b=document.createElement("b");b.textContent=(L.hidden?"🙈 ":"")+(L.locked?"🔒 ":"")+layerName(L);
+    b.onclick=function(){selId=L.id;renderPhone();renderLayers();renderProps()};
+    r.appendChild(b);
+    [["↑",function(){moveLayer(L,1)}],["↓",function(){moveLayer(L,-1)}],
+     [L.hidden?"👁":"🙈",function(){snapshot();L.hidden=!L.hidden;save();renderPhone();renderLayers()}],
+     [L.locked?"🔓":"🔒",function(){snapshot();L.locked=!L.locked;save();renderLayers()}],
+     ["⧉",function(){snapshot();var c=JSON.parse(JSON.stringify(L));c.id=uid("l");c.x+=18;c.y+=18;
+        screen().layers.push(c);selId=c.id;save();renderPhone();renderLayers();renderProps()}],
+     ["🗑",function(){snapshot();screen().layers=screen().layers.filter(function(x){return x.id!==L.id});
+        if(selId===L.id)selId=null;save();renderPhone();renderLayers();renderProps()}]
+    ].forEach(function(pair){
+      var btn=document.createElement("button");btn.type="button";btn.textContent=pair[0];
+      btn.onclick=pair[1];r.appendChild(btn);
+    });
+    box.appendChild(r);
+  });
+}
+function layerName(L){return (L.text||L.type).split("\n")[0].slice(0,26)||L.type}
+function moveLayer(L,dir){snapshot();var a=screen().layers,i=a.indexOf(L),j=i+dir;
+  if(j<0||j>=a.length)return;var tmp=a[i];a[i]=a[j];a[j]=tmp;save();renderPhone();renderLayers()}
+function renderProps(){
+  var box=$("props"),L=selLayer();
+  if(!L){box.innerHTML='<p class="sub">'+t("Tap any item on the phone to edit it here.","فون پر کوئی چیز دبائیں، یہاں بدلیں۔")+"</p>";return}
+  var actions='<option value="none">'+t("No action","کوئی عمل نہیں")+"</option>"+
+    P.screens.map(function(s){return '<option value="go:'+s.id+'">'+t("Go to screen: ","اسکرین پر جائیں: ")+esc(s.name)+"</option>"}).join("")+
+    '<option value="score+1">'+t("Score +1","اسکور +1")+'</option><option value="sound:tap">'+t("Tap sound","دبانے کی آواز")+"</option>";
+  box.innerHTML=
+   '<label>'+t("Text","متن")+'</label><textarea id="prText">'+esc(L.text)+"</textarea>"+
+   '<div class="row"><div><label>'+t("Text colour","متن کا رنگ")+'</label><input type="color" id="prColor" value="'+hex(L.color)+'"></div>'+
+   '<div><label>'+t("Fill colour","بھرنے کا رنگ")+'</label><input type="color" id="prBg" value="'+hex(L.bg)+'"></div></div>'+
+   '<label>'+t("Text size","متن کا سائز")+' <span id="prSizeV">'+L.size+'</span></label><input type="range" id="prSize" min="12" max="110" value="'+L.size+'">'+
+   '<label>'+t("See-through (opacity)","شفافیت")+'</label><input type="range" id="prOp" min="20" max="100" value="'+Math.round(L.opacity*100)+'">'+
+   '<label>'+t("Turn (degrees)","گھماؤ (ڈگری)")+'</label><input type="range" id="prRot" min="-45" max="45" value="'+(L.rot||0)+'">'+
+   (L.type==="health-bar"?'<label>'+t("Health value %","صحت کی قدر ٪")+'</label><input type="range" id="prVal" min="0" max="100" value="'+L.value+'">':"")+
+   '<label>'+t("When tapped (action)","دبانے پر عمل")+'</label><select id="prAction">'+actions+"</select>"+
+   '<p class="sub" style="margin-top:8px">'+t("Position ","جگہ ")+Math.round(L.x)+", "+Math.round(L.y)+" · "+Math.round(L.w)+" × "+Math.round(L.h)+"</p>";
+  $("prAction").value=L.action||"none";
+  var bind=function(id,fn){var el=$(id);if(el)el.addEventListener("input",function(){fn(el);save();renderPhone();renderLayers()})};
+  bind("prText",function(el){L.text=el.value});
+  bind("prColor",function(el){L.color=el.value});
+  bind("prBg",function(el){L.bg=el.value});
+  bind("prSize",function(el){L.size=+el.value;$("prSizeV").textContent=el.value});
+  bind("prOp",function(el){L.opacity=+el.value/100});
+  bind("prRot",function(el){L.rot=+el.value});
+  bind("prVal",function(el){L.value=+el.value});
+  $("prAction").addEventListener("change",function(){snapshot();L.action=this.value;save()});
+}
+function hex(c){return /^#[0-9a-f]{6}$/i.test(c||"")?c:"#6d28d9"}
+function readAsset(file,done){
+  var r=new FileReader();
+  r.onload=function(){
+    var a={id:uid("asset"),name:file.name.slice(0,60),kind:"image",data_url:r.result};
+    P.assets.push(a);save();done(a);
+  };
+  r.readAsDataURL(file);
+}
+$("assetFile").addEventListener("change",function(){
+  var files=[].slice.call(this.files);this.value="";
+  files.forEach(function(f){readAsset(f,function(){renderAssets()})});
+});
+function renderAssets(){
+  var box=$("assetList");box.innerHTML="";
+  if(!P.assets.length){box.innerHTML='<p class="sub">'+t("No assets yet.","ابھی کوئی اثاثہ نہیں۔")+"</p>";return}
+  P.assets.forEach(function(a){
+    var d=document.createElement("div");d.className="asset";
+    d.innerHTML='<img alt="" src="'+a.data_url+'"><small>'+esc(a.name)+"</small>";
+    var use=document.createElement("button");use.type="button";use.className="small";
+    use.textContent=t("Use on screen","اسکرین پر لگائیں");
+    use.onclick=function(){addLayer(mkLayer("image",55,260,280,210,"",{asset:a.id,bg:"transparent"}))};
+    var del=document.createElement("button");del.type="button";del.className="small";del.textContent="🗑";
+    del.onclick=function(){snapshot();P.assets=P.assets.filter(function(x){return x.id!==a.id});
+      save();renderAssets();renderPhone()};
+    d.appendChild(use);d.appendChild(del);box.appendChild(d);
+  });
+}
+/* Sprite sheet */
+function currentChar(){
+  var L=selLayer();
+  if(L&&L.type==="character"&&L.text)return L.text;
+  for(var i=0;i<P.screens.length;i++){var f=P.screens[i].layers.find(function(x){return x.type==="character"});
+    if(f)return f.text}
+  return "🦊";
+}
+var POSES=[["idle",0,0,1,1],["bounce",0,-16,1,1],["jump",0,-34,1.05,1],["land",0,6,1.08,.9],
+ ["lean-left",-8,0,1,1],["lean-right",8,0,1,1],["flip",0,0,1,-1],["celebrate",0,-22,1.15,1]];
+function spriteCanvas(){
+  var c=document.createElement("canvas");c.width=128*POSES.length;c.height=128;
+  var x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+  x.font="92px system-ui, Arial";x.textAlign="center";x.textBaseline="middle";
+  POSES.forEach(function(p,i){
+    x.save();x.translate(i*128+64+p[1],70+p[2]);x.scale(p[4]*p[3],p[3]);
+    if(p[0]==="lean-left")x.rotate(-.18);if(p[0]==="lean-right")x.rotate(.18);
+    x.fillText(currentChar(),0,0);x.restore();
+  });
+  return c;
+}
+$("spritePng").onclick=function(){
+  spriteCanvas().toBlob(function(b){download(b,slug(P.title)+"-sprite-sheet.png")},"image/png")};
+$("spriteJson").onclick=function(){
+  var meta={character:currentChar(),frame_width:128,frame_height:128,cols:POSES.length,rows:1,
+    frames:POSES.map(function(p,i){return{name:p[0],x:i*128,y:0,w:128,h:128}}),
+    note:"Poses made by moving/turning the character shape in SCCMS Design Studio."};
+  download(new Blob([JSON.stringify(meta,null,2)],{type:"application/json"}),slug(P.title)+"-sprite-frames.json")};
+/* Voice */
+$("ttsBtn").onclick=function(){
+  var s=$("voiceScript").value.trim();
+  if(!s){$("voiceStatus").textContent=t("Write the script first.","پہلے اسکرپٹ لکھیں۔");return}
+  if(!("speechSynthesis" in window)){$("voiceStatus").textContent=t("This browser has no device voice.","اس براؤزر میں ڈیوائس آواز نہیں۔");return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(s);
+  u.lang=/[\u0600-\u06FF]/.test(s)?"ur-PK":"en-US";u.rate=.92;
+  speechSynthesis.speak(u);
+  $("voiceStatus").textContent=t("Playing device-voice preview. This preview cannot be saved as a file — record your own voice below, or Urdu AI voice comes with credits.",
+    "ڈیوائس آواز کا نمونہ چل رہا ہے۔ یہ نمونہ فائل میں محفوظ نہیں ہوتا — نیچے اپنی آواز ریکارڈ کریں، یا اردو AI آواز کریڈٹ سے آئے گی۔");
+};
+var recorder=null,recChunks=[];
+$("recBtn").onclick=function(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){
+    $("voiceStatus").textContent=t("Recording is not available in this browser.","اس براؤزر میں ریکارڈنگ دستیاب نہیں۔");return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recChunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+    recorder.onstop=function(){
+      stream.getTracks().forEach(function(tr){tr.stop()});
+      download(new Blob(recChunks,{type:recorder.mimeType||"audio/webm"}),slug(P.title)+"-voice.webm");
+      $("voiceStatus").textContent=t("Your voice file downloaded. Keep it with your project.","آپ کی آواز کی فائل ڈاؤن لوڈ ہو گئی۔ پروجیکٹ کے ساتھ رکھیں۔");
+    };
+    recorder.start();$("recBtn").disabled=true;$("recStop").disabled=false;
+    $("voiceStatus").textContent=t("Recording… speak now.","ریکارڈ ہو رہا ہے… اب بولیں۔");
+  }).catch(function(){
+    $("voiceStatus").textContent=t("Microphone permission was not given, so nothing was recorded.","مائیک کی اجازت نہیں ملی، اس لیے کچھ ریکارڈ نہیں ہوا۔")});
+};
+$("recStop").onclick=function(){if(recorder&&recorder.state!=="inactive")recorder.stop();
+  $("recBtn").disabled=false;$("recStop").disabled=true};
+/* Packet */
+function buildPacket(){
+  save();
+  var palette=[];
+  P.screens.forEach(function(s){s.layers.forEach(function(L){
+    [L.color,L.bg].forEach(function(c){if(/^#/.test(c||"")&&palette.indexOf(c)<0)palette.push(c)})})});
+  return {packet_version:1,kind:P.kind,title:P.title||"Untitled design",
+    design_summary:P.summary||"",rules_notes:P.rules||"",
+    screens:P.screens.map(function(s){return{id:s.id,name:s.name,w:390,h:844,
+      background:{type:s.bg.type,value:s.bg.value},
+      layers:s.layers.filter(function(l){return !l.hidden}).map(function(L){return{
+        id:L.id,type:L.type,x:Math.round(L.x),y:Math.round(L.y),w:Math.round(L.w),h:Math.round(L.h),
+        rot:L.rot||0,opacity:L.opacity,text:L.text,font:L.font,size:L.size,color:L.color,bg:L.bg,
+        action:L.action||"none",asset:L.asset||null,value:L.value}})}}),
+    assets:P.assets.map(function(a){return{id:a.id,name:a.name,kind:a.kind,data_url:a.data_url}}),
+    palette:palette,fonts:["system-ui"],
+    voice:{script:P.voiceScript||"",voice:"ur-PK-Asad (Coming Soon on credits)",audio_asset:null},
+    source:"manual",created_by:"gadms",created_at:new Date().toISOString()};
+}
+function slug(x){return String(x||"design").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50)||"design"}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function msg(html,cls){$("sendMsg").innerHTML='<div class="msg '+(cls||"")+'">'+html+"</div>"}
+$("dlPacket").onclick=function(){
+  download(new Blob([JSON.stringify(buildPacket(),null,2)],{type:"application/json"}),
+    slug(P.title)+"-design-packet.json");
+  msg(t("Design packet downloaded. Open GADMS AI Build and import this file under “Design Packet from SCCMS”.",
+        "ڈیزائن پیکٹ ڈاؤن لوڈ ہو گیا۔ GADMS AI Build کھولیں اور یہ فائل ”SCCMS سے ڈیزائن پیکٹ“ میں درآمد کریں۔"),"ok")};
+$("dlProject").onclick=function(){save();
+  download(new Blob([JSON.stringify(P,null,2)],{type:"application/json"}),slug(P.title)+"-gadms-project.json")};
+$("openProject").addEventListener("change",function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var p=JSON.parse(r.result);
+    if(p.packet_version===1&&p.screens){ /* packet back into studio */
+      P={title:p.title,kind:p.kind,summary:p.design_summary,rules:p.rules_notes,
+         voiceScript:(p.voice||{}).script||"",assets:p.assets||[],
+         screens:p.screens.map(function(s){return{id:s.id,name:s.name,w:390,h:844,
+           bg:s.background,layers:s.layers.map(function(L){return Object.assign(
+             mkLayer(L.type,L.x,L.y,L.w,L.h,L.text),L,{locked:false,hidden:false})})}})};
+    }else if(p.screens){P=p}else throw new Error("bad file");
+    cur=0;selId=null;syncInputs();save();applyLang();
+    msg(t("Project opened. Keep designing.","پروجیکٹ کھل گیا۔ ڈیزائن جاری رکھیں۔"),"ok");
+  }catch(e){msg(t("That file could not be opened as a project.","وہ فائل پروجیکٹ کے طور پر نہیں کھل سکی۔"),"warn")}};
+  r.readAsText(f);
+});
+$("sendGadms").onclick=function(){
+  var packet=buildPacket();save();
+  try{localStorage.setItem("gadms_design_packet_pending",JSON.stringify(packet))}
+  catch(e){
+    download(new Blob([JSON.stringify(packet,null,2)],{type:"application/json"}),
+      slug(P.title)+"-design-packet.json");
+    msg(t("This design is too large to hand over inside the browser, so the packet file downloaded instead. Import it in AI Build under \u201cDesign Packet from SCCMS\u201d.",
+          "یہ ڈیزائن براؤزر کے اندر دینے کے لیے بڑا ہے، اس لیے پیکٹ فائل ڈاؤن لوڈ ہو گئی۔ اسے AI Build میں درآمد کریں۔"),"warn");
+    setTimeout(function(){location.href="/ai-build.html"},900);return;
+  }
+  msg(t("✓ Approved. Opening AI Build — check your screens once more, then Approve to build, test and play.",
+        "✓ منظور۔ AI Build کھل رہا ہے — اسکرینیں ایک بار پھر دیکھیں، پھر منظور کر کے بنائیں، ٹیسٹ کریں اور کھیلیں۔"),"ok");
+  setTimeout(function(){location.href="/ai-build.html"},500);
+};
+window.addEventListener("resize",renderPhone);
+syncInputs();applyLang();
+window.DesignStudio={getProject:function(){save();return P},buildPacket:buildPacket,
+  addLayer:addLayer,mkLayer:mkLayer,setScreen:function(i){cur=i;renderScreens();renderPhone();renderLayers();renderProps()}};
+</script>
+</body>
+</html>

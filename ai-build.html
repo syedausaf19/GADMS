@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Build — Tell AI, Approve, Play — GADMS by Branleash</title>
 <meta name="description" content="Tell AI what game you imagine, see design samples, approve or ask for changes, then play. Or make everything yourself in Manual Studio — same project, both paths.">
-<link rel="manifest" href="/manifest.json?v=gadms50"><link rel="icon" href="/icon-gadms-32.png?v=gadms50">
+<link rel="manifest" href="/manifest.json?v=gadms51"><link rel="icon" href="/icon-gadms-32.png?v=gadms51">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef6f1;color:#12261b}
 header{background:linear-gradient(135deg,#0a7d4f,#0b2a4a);color:#fff;padding:22px 18px}
@@ -139,6 +139,30 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 <div id="savedBuilds"></div>
 </section>
 
+
+<section class="card" id="packetCard">
+<h2 id="packetTitle" data-en="🎨 Design Packet from SCCMS" data-ur="🎨 SCCMS سے ڈیزائن پیکٹ">🎨 Design Packet from SCCMS</h2>
+<p class="sub" data-en="Designed it yourself in SCCMS Design Studio? If you were signed in there, it is already under My AI Drafts above. Or import the packet file here. GADMS shows your screens, and after your Approve it builds the playable game/app and tests it in the locked box. You can also design right here in GADMS — same engine, no need to go to SCCMS." data-ur="SCCMS ڈیزائن اسٹوڈیو میں خود ڈیزائن کیا؟ وہاں سائن ان تھے تو یہ اوپر My AI Drafts میں موجود ہے۔ یا پیکٹ فائل یہاں درآمد کریں۔ GADMS آپ کی اسکرینیں دکھائے گا، اور منظوری کے بعد کھیلنے والا گیم/ایپ بنا کر بند ڈبے میں ٹیسٹ کرے گا۔ آپ یہیں GADMS میں بھی ڈیزائن کر سکتے ہیں — وہی انجن، SCCMS جانا لازم نہیں۔">Designed it yourself in SCCMS Design Studio? If you were signed in there, it is already under My AI Drafts above. Or import the packet file here.</p>
+<div class="btns">
+<a href="/design-studio.html" style="font-weight:800" data-en="🎨 Design here in GADMS (Design Studio)" data-ur="🎨 یہیں GADMS میں ڈیزائن کریں (ڈیزائن اسٹوڈیو)">🎨 Design here in GADMS (Design Studio)</a>
+</div>
+<div class="row">
+<div><label data-en="Import packet file (.json)" data-ur="پیکٹ فائل درآمد کریں (.json)">Import packet file (.json)</label>
+<input type="file" id="packetFile" accept=".json,application/json"></div>
+<div><label data-en="Or paste packet" data-ur="یا پیکٹ چسپاں کریں">Or paste packet</label>
+<textarea id="packetPaste" rows="3" placeholder="{&quot;packet_version&quot;:1,...}"></textarea></div>
+</div>
+<div class="btns"><button id="packetPasteBtn" type="button" data-en="Open pasted packet" data-ur="چسپاں پیکٹ کھولیں">Open pasted packet</button></div>
+<p class="sub" id="packetMeta"></p>
+<p id="packetSummary"></p>
+<div id="packetPreview"></div>
+<p class="note" id="packetStatus"></p>
+<div class="btns">
+<button class="gold" id="packetApprove" type="button" data-en="✓ Approve — build & test" data-ur="✓ منظور — بنائیں اور ٹیسٹ کریں">✓ Approve — build &amp; test</button>
+<button id="packetChange" type="button" data-en="✏️ Change design" data-ur="✏️ ڈیزائن بدلیں">✏️ Change design</button>
+</div>
+</section>
+
 <section class="card" id="aiCard" hidden>
 <h2 data-en="🤖 Make with AI" data-ur="🤖 AI سے بنوائیں">🤖 Make with AI</h2>
 <p class="sub" data-en="Write in your own words — English, Urdu or Roman Urdu. Describe the design in your mind." data-ur="اپنے الفاظ میں لکھیں — انگریزی، اردو یا رومن اردو۔ اپنے ذہن کا ڈیزائن بیان کریں۔">Write in your own words — English, Urdu or Roman Urdu. Describe the design in your mind.</p>
@@ -258,7 +282,7 @@ footer{text-align:center;color:#4b6255;padding:18px;font-size:14px}
 </div>
 </section>
 </main>
-<footer id="gadmsVersion">GADMS by Branleash — v50 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
+<footer id="gadmsVersion">GADMS by Branleash — v51 · <span data-en="AI Build: tell AI or make it yourself — approve, play." data-ur="AI Build: AI کو بتائیں یا خود بنائیں — منظور کریں، کھیلیں۔">AI Build: tell AI or make it yourself — approve, play.</span></footer>
 
 <script id="ludo-engine">
 /* Ludo rules engine — pure logic, no DOM. Token progress: -1 = home yard,
@@ -1053,13 +1077,18 @@ function loadDrafts() {
           }
           box.innerHTML = "";
           rows.forEach(function (d) {
+            var isPacket = d.action === "design_packet" && d.payload && d.payload.design_packet;
             var isBuild = d.action === "submit_build" && d.payload && d.payload.build_code;
             var row = document.createElement("div"); row.className = "draft" + (isBuild ? " build" : "");
             var tx = document.createElement("div");
             var b = document.createElement("b");
-            b.textContent = (isBuild ? "🤖 " : "") + (d.title || "Untitled draft");
+            b.textContent = (isPacket ? "🎨 " : isBuild ? "🤖 " : "") + (d.title || "Untitled draft");
             var s = document.createElement("small");
-            s.textContent = isBuild
+            s.textContent = isPacket
+              ? t("Your SCCMS design packet — GADMS will show the screens, then build & test after your Approve · ",
+                  "آپ کا SCCMS ڈیزائن پیکٹ — GADMS اسکرینیں دکھائے گا، منظوری کے بعد بنائے اور ٹیسٹ کرے گا · ") +
+                new Date(d.created_at).toLocaleString()
+              : isBuild
               ? t("Your AI sent a " + ((d.payload.kind || d.module) === "app" ? "app" : "game") + " — GADMS will run and test it in a locked box · ",
                   "آپ کے AI نے " + ((d.payload.kind || d.module) === "app" ? "ایپ" : "گیم") + " بھیجی ہے — GADMS بند ڈبے میں چلا کر ٹیسٹ کرے گا · ") +
                 new Date(d.created_at).toLocaleString()
@@ -1068,10 +1097,14 @@ function loadDrafts() {
             tx.appendChild(b); tx.appendChild(s);
             var btn = document.createElement("button");
             btn.className = "primary"; btn.type = "button";
-            btn.textContent = isBuild
+            btn.textContent = isPacket
+              ? t("Open — check design & build", "کھولیں — ڈیزائن دیکھیں اور بنائیں")
+              : isBuild
               ? t("Open — test & play", "کھولیں — ٹیسٹ کریں اور کھیلیں")
               : t("Open — approve & play", "کھولیں — منظور کریں اور کھیلیں");
-            btn.onclick = function () { if (isBuild) openBuild(d); else draftToSettings(d); };
+            btn.onclick = function () {
+              if (isPacket) openPacket(d.payload.design_packet, t("From your SCCMS Design Studio","آپ کے SCCMS ڈیزائن اسٹوڈیو سے"));
+              else if (isBuild) openBuild(d); else draftToSettings(d); };
             row.appendChild(tx); row.appendChild(btn); box.appendChild(row);
           });
         });
@@ -1750,7 +1783,7 @@ function buildStandaloneHtml() {
     "<div class=\"log\" id=\"logBox\"></div>" +
     "<div class=\"btns\"><button class=\"gold\" id=\"exportBtn\" type=\"button\">⬇ Export this game file</button></div>" +
     "</div></div></section></main>" +
-    "<footer>GADMS by Branleash — v50 · Ludo</footer>";
+    "<footer>GADMS by Branleash — v51 · Ludo</footer>";
   var open = "<" + "script>", close = "<" + "/script>";
   return "<!DOCTYPE html>\n<html lang=\"" + lang + "\"><head><meta charset=\"utf-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -2161,10 +2194,231 @@ window.__need = { qrMatrix: qrMatrix, makeZip: makeZip, pwaFiles: pwaFiles, post
 renderNeed();
 
 
+
+/* ---------- v51: Design Packet from SCCMS (design there, coding here) ---------- */
+var currentPacket = null;
+function packetEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function validatePacket(p){
+  if(!p||typeof p!=="object")return t("This is not a design packet file.","یہ ڈیزائن پیکٹ فائل نہیں ہے۔");
+  if(p.packet_version!==1)return t("This packet version is not supported here.","یہ پیکٹ شکل یہاں نہیں چلتی۔");
+  if(!Array.isArray(p.screens)||!p.screens.length)return t("The packet has no screens.","پیکٹ میں کوئی اسکرین نہیں۔");
+  for(var i=0;i<p.screens.length;i++){
+    if(!p.screens[i]||!Array.isArray(p.screens[i].layers))
+      return t("A screen in the packet is broken.","پیکٹ کی ایک اسکرین خراب ہے۔");
+  }
+  return "";
+}
+function packetLayerStyle(L){
+  var st="position:absolute;left:"+(L.x/390*100)+"%;top:"+(L.y/844*100)+"%;width:"+(L.w/390*100)+
+    "%;height:"+(L.h/844*100)+"%;opacity:"+(L.opacity==null?1:L.opacity)+
+    ";color:"+(L.color||"#fff")+";font-weight:800;display:flex;align-items:center;justify-content:center;"+
+    "text-align:center;overflow:hidden;line-height:1.25;padding:4px;box-sizing:border-box;";
+  if(L.type==="ui-button")st+="background:"+(L.bg||"#f59e0b")+";border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer;border:0;font:inherit;";
+  else if(L.type==="ui-card")st+="background:"+(L.bg||"#fff")+";border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:14px;";
+  else if(L.type==="ui-input")st+="background:"+(L.bg||"#fff")+";border-radius:12px;border:2px solid #c9c2e0;justify-content:flex-start;padding:0 14px;";
+  else if(L.type==="shape-rect")st+="background:"+(L.bg||"#22c55e")+";border-radius:14px;";
+  else if(L.type==="shape-circle")st+="background:"+(L.bg||"#f59e0b")+";border-radius:50%;";
+  else if(L.type==="shape-star")st+="background:"+(L.bg||"#facc15")+";clip-path:polygon(50% 0,63% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,37% 35%);";
+  else if(L.type==="score-bar"||L.type==="health-bar")st+="background:"+(L.bg||"#14532d")+";border-radius:14px;padding:8px 12px;";
+  else if(L.bg&&L.bg!=="transparent")st+="background:"+L.bg+";";
+  if(L.rot)st+="transform:rotate("+L.rot+"deg);";
+  return st;
+}
+function packetLayerInner(p,L,score){
+  if(L.type==="image"){
+    var a=(p.assets||[]).find(function(x){return x.id===L.asset});
+    return a?'<img alt="" style="width:100%;height:100%;object-fit:cover" src="'+a.data_url+'">':"🖼️";
+  }
+  if(L.type==="score-bar"||L.type==="health-bar"){
+    var pct=L.type==="health-bar"?Math.max(0,Math.min(100,+L.value||0)):100;
+    var col=L.type==="health-bar"?"#ef4444":"#facc15";
+    var label=packetEsc(L.text||"")+(L.type==="score-bar"?' <span data-score>0</span>':"");
+    return '<div style="width:100%;text-align:left"><b>'+label+'</b><div style="height:14px;background:rgba(0,0,0,.18);border-radius:99px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+';border-radius:99px"></div></div></div>';
+  }
+  return packetEsc(L.text||"").replace(/\n/g,"<br>");
+}
+function renderPacketPreview(p){
+  var box=$("packetPreview");box.innerHTML="";
+  var wrap=document.createElement("div");
+  wrap.style.cssText="display:flex;gap:14px;flex-wrap:wrap;justify-content:center";
+  p.screens.forEach(function(s){
+    var col=document.createElement("div");col.style.textAlign="center";
+    var ph=document.createElement("div");
+    ph.style.cssText="position:relative;width:195px;height:422px;border:6px solid #171126;border-radius:26px;overflow:hidden;flex:none";
+    if(s.background&&s.background.type==="image"){
+      var a=(p.assets||[]).find(function(x){return x.id===s.background.value});
+      ph.style.background=a?"url("+a.data_url+") center/cover":"#888";
+    }else ph.style.background=(s.background&&s.background.value)||"#7c3aed";
+    s.layers.forEach(function(L,i){
+      var d=document.createElement("div");
+      d.style.cssText=packetLayerStyle(L)+"z-index:"+(i+1)+";font-size:"+Math.max(8,(L.size||22)/2)+"px;font-family:system-ui,Arial,sans-serif";
+      d.innerHTML=packetLayerInner(p,L);
+      ph.appendChild(d);
+    });
+    var cap=document.createElement("b");cap.textContent=s.name||s.id;
+    col.appendChild(ph);col.appendChild(cap);wrap.appendChild(col);
+  });
+  box.appendChild(wrap);
+}
+function openPacket(p,sourceLabel){
+  var err=validatePacket(p);
+  var st=$("packetStatus");
+  if(err){st.textContent="❌ "+err;return false}
+  currentPacket=p;
+  $("packetCard").hidden=false;
+  $("packetTitle").textContent="🎨 "+(p.title||"Design packet");
+  $("packetMeta").textContent=(sourceLabel||"")+" · "+
+    (p.kind==="app"?t("App","ایپ"):p.kind==="content"?t("Content design","مواد ڈیزائن"):t("Game","گیم"))+
+    " · "+p.screens.length+" "+t("screens","اسکرینیں")+" · "+
+    ((p.assets||[]).length)+" "+t("assets","اثاثے");
+  $("packetSummary").textContent=[p.design_summary,p.rules_notes,
+    p.voice&&p.voice.script?t("Voice script: ","آواز اسکرپٹ: ")+p.voice.script:""]
+    .filter(Boolean).join(" — ");
+  renderPacketPreview(p);
+  st.textContent=t("Check your screens. Approve builds the playable version and tests it in the locked box. Change sends you back to SCCMS Design Studio — your design stays saved there.",
+    "اپنی اسکرینیں دیکھیں۔ منظوری سے کھیلنے والی شکل بنے گی اور بند ڈبے میں ٹیسٹ ہوگی۔ تبدیلی آپ کو واپس SCCMS ڈیزائن اسٹوڈیو لے جائے گی — ڈیزائن وہاں محفوظ رہے گا۔");
+  $("packetCard").scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
+}
+function __packetRuntime(){
+  var P=window.__PACKET__,score=0,cur=0;
+  var root=document.getElementById("app");
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function beep(f){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    var ctx=beep._c||(beep._c=new C());var o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=f||660;o.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
+    o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
+  function asset(id){return (P.assets||[]).filter(function(a){return a.id===id})[0]}
+  function inner(L){
+    if(L.type==="image"){var a=asset(L.asset);
+      return a?'<img alt="" style="width:100%;height:100%;object-fit:cover" src="'+a.data_url+'">':"🖼️"}
+    if(L.type==="score-bar"||L.type==="health-bar"){
+      var pct=L.type==="health-bar"?Math.max(0,Math.min(100,+L.value||0)):100;
+      var col=L.type==="health-bar"?"#ef4444":"#facc15";
+      return '<div style="width:100%;text-align:left"><b>'+esc(L.text||"")+
+        (L.type==="score-bar"?' <span data-score>'+score+"</span>":"")+
+        '</b><div style="height:14px;background:rgba(0,0,0,.18);border-radius:99px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+';border-radius:99px"></div></div></div>';
+    }
+    return esc(L.text||"").replace(/\n/g,"<br>");
+  }
+  function style(L,scale){
+    var st="position:absolute;left:"+(L.x/390*100)+"%;top:"+(L.y/844*100)+"%;width:"+(L.w/390*100)+
+      "%;height:"+(L.h/844*100)+"%;opacity:"+(L.opacity==null?1:L.opacity)+";color:"+(L.color||"#fff")+
+      ";font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;"+
+      "overflow:hidden;line-height:1.25;padding:4px;box-sizing:border-box;font-family:system-ui,Arial,sans-serif;"+
+      "font-size:"+Math.max(11,(L.size||22)*scale)+"px;";
+    if(L.type==="ui-button")st+="background:"+(L.bg||"#f59e0b")+";border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer;border:0;";
+    else if(L.type==="ui-card")st+="background:"+(L.bg||"#fff")+";border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.18);padding:14px;";
+    else if(L.type==="shape-rect")st+="background:"+(L.bg||"#22c55e")+";border-radius:14px;";
+    else if(L.type==="shape-circle")st+="background:"+(L.bg||"#f59e0b")+";border-radius:50%;";
+    else if(L.type==="shape-star")st+="background:"+(L.bg||"#facc15")+";clip-path:polygon(50% 0,63% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,37% 35%);";
+    else if(L.type==="score-bar"||L.type==="health-bar")st+="background:"+(L.bg||"#14532d")+";border-radius:14px;padding:8px 12px;";
+    else if(L.bg&&L.bg!=="transparent")st+="background:"+L.bg+";";
+    if(L.rot)st+="transform:rotate("+L.rot+"deg);";
+    if(L.action&&L.action!=="none")st+="cursor:pointer;";
+    return st;
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(P.screens.length-1,i));
+    var s=P.screens[cur];
+    root.innerHTML="";
+    var ph=document.createElement("div");
+    var w=Math.min(430,window.innerWidth||390),h=Math.min(844*w/390,window.innerHeight||844);
+    ph.style.cssText="position:relative;width:"+w+"px;height:"+h+"px;margin:auto;overflow:hidden";
+    if(s.background&&s.background.type==="image"){var a=asset(s.background.value);
+      ph.style.background=a?"url("+a.data_url+") center/cover":"#888"}
+    else ph.style.background=(s.background&&s.background.value)||"#7c3aed";
+    var scale=w/390;
+    s.layers.forEach(function(L,idx){
+      var d;
+      if(L.type==="ui-input"){
+        d=document.createElement("input");d.type="text";d.placeholder=L.text||"";
+        d.style.cssText=style(L,scale)+"z-index:"+(idx+1)+";background:"+(L.bg||"#fff")+
+          ";border-radius:12px;border:2px solid #c9c2e0;text-align:left;padding:0 14px;justify-content:flex-start";
+      }else{
+        d=document.createElement(L.type==="ui-button"?"button":"div");
+        if(L.type==="ui-button")d.type="button";
+        d.style.cssText=style(L,scale)+"z-index:"+(idx+1);
+        d.innerHTML=inner(L);
+      }
+      d.setAttribute("data-layer",L.id||"");
+      if(L.action&&L.action!=="none"){
+        d.addEventListener("click",function(){
+          if(L.action.indexOf("go:")===0){
+            var target=L.action.slice(3),ti=-1;
+            P.screens.forEach(function(sc,si){if(sc.id===target)ti=si});
+            beep(520);if(ti>=0)show(ti);
+          }else if(L.action==="score+1"){
+            score++;beep(880);
+            root.querySelectorAll("[data-score]").forEach(function(el){el.textContent=score});
+            try{parent.postMessage({type:"gadms-score",score:score},"*")}catch(e){}
+          }else if(L.action==="sound:tap")beep(660);
+        });
+      }
+      ph.appendChild(d);
+    });
+    root.appendChild(ph);
+    document.title=P.title||"Design";
+  }
+  window.addEventListener("resize",function(){show(cur)});
+  show(0);
+}
+function packetRuntimeHtml(p){
+  var json=JSON.stringify(p).replace(/</g,"\\u003c");
+  return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\">"+
+   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+
+   "<title>"+packetEsc(p.title||"Design")+"</title>"+
+   "<style>body{margin:0;background:#171126;font-family:system-ui,Arial,sans-serif}"+
+   "button{font:inherit}</style></head><body><div id=\"app\"></div>"+
+   "<scr"+"ipt>window.__PACKET__="+json+";</scr"+"ipt>"+
+   "<scr"+"ipt>("+__packetRuntime.toString()+")();</scr"+"ipt>"+
+   "</body></html>";
+}
+$("packetApprove").onclick=function(){
+  if(!currentPacket)return;
+  var p=currentPacket;
+  openBuild({id:null,title:p.title||"Design packet",module:p.kind||"game",
+    payload:{title:p.title,kind:p.kind==="app"?"app":"game",
+      design_summary:p.design_summary||t("Designed by you in SCCMS Design Studio.","آپ کا SCCMS ڈیزائن اسٹوڈیو میں بنایا ہوا ڈیزائن۔"),
+      rules_summary:p.rules_notes||"",build_code:packetRuntimeHtml(p)}});
+  $("buildBadge").textContent=t("🎨 Your SCCMS design — built by GADMS","🎨 آپ کا SCCMS ڈیزائن — GADMS نے بنایا");
+};
+$("packetChange").onclick=function(){
+  $("packetStatus").textContent=t("Opening SCCMS Design Studio — your design is saved there on this device. Change it, then send the packet again.",
+    "SCCMS ڈیزائن اسٹوڈیو کھل رہا ہے — آپ کا ڈیزائن اس ڈیوائس پر وہاں محفوظ ہے۔ بدلیں، پھر پیکٹ دوبارہ بھیجیں۔");
+  window.open("https://sccms-one.vercel.app/design-studio.html","_blank");
+};
+function importPacketText(txt){
+  var p;try{p=JSON.parse(txt)}catch(e){
+    $("packetStatus").textContent="❌ "+t("That file is not readable JSON.","وہ فائل پڑھی نہیں جا سکی۔");
+    $("packetCard").hidden=false;return}
+  if(p&&p.payload&&p.payload.design_packet)p=p.payload.design_packet;
+  openPacket(p,t("Imported from SCCMS packet file","SCCMS پیکٹ فائل سے درآمد"));
+}
+$("packetFile").addEventListener("change",function(){
+  var f=this.files[0];this.value="";if(!f)return;
+  var r=new FileReader();r.onload=function(){importPacketText(r.result)};r.readAsText(f);
+});
+$("packetPasteBtn").onclick=function(){
+  var v=$("packetPaste").value.trim();
+  if(!v){$("packetStatus").textContent=t("Paste the packet first.","پہلے پیکٹ چسپاں کریں۔");return}
+  importPacketText(v);
+};
+window.__packet={openPacket:openPacket,packetRuntimeHtml:packetRuntimeHtml,validatePacket:validatePacket};
+
+try{
+  var pendingPacket=localStorage.getItem("gadms_design_packet_pending");
+  if(pendingPacket){
+    localStorage.removeItem("gadms_design_packet_pending");
+    var pp=JSON.parse(pendingPacket);
+    setTimeout(function(){openPacket(pp,t("Designed here in GADMS Design Studio","یہیں GADMS ڈیزائن اسٹوڈیو میں بنایا ہوا"))},50);
+  }
+}catch(e){}
 renderManual(); renderTools(); syncManual();
 loadDrafts();
 })();
 </script>
-<script src="/support.js?v=gadms50"></script>
-<script src="/branleash-hub.js?v=gadms50"></script>
+<script src="/support.js?v=gadms51"></script>
+<script src="/branleash-hub.js?v=gadms51"></script>
 </body></html>
